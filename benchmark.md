@@ -1,7 +1,8 @@
 # TurboBench Silesia Corpus x86_64 aarch64 risc-v64
 
 <!-- bench-views:platform-nav --> **All** · [linux-aarch64](bench_linux-aarch64/benchmark_CSize.md) · [linux-riscv64](bench_linux-riscv64/benchmark_CSize.md) · [linux-x86_64](bench_linux-x86-64/benchmark_CSize.md) · [macos-aarch64](bench_macos-aarch64/benchmark_CSize.md) · [macos-aarch64 (2)](bench_macos-aarch64_2/benchmark_CSize.md) · [windows-x86_64](bench_windows-x86-64/benchmark_CSize.md) · [windows-x86_64 (2)](bench_windows-x86-64_2/benchmark_CSize.md) · [windows-x86_64 (3)](bench_windows-x86-64_3/benchmark_CSize.md)
-## Platform: linux-aarch64
+
+## Platform: [linux-aarch64](bench_linux-aarch64/benchmark_CSize.md)
 #### TurboBench: 2026.11.27 07:22 - ARM Neoverse-N2 (bold = pareto)  MB=1.000.000
 
 |C Size|ratio%|C MB/s|D MB/s|Rank|Name|File|
@@ -50,8 +51,7 @@
 |130490328|61.57%|601.45|$\color{green}{\textbf{6035.98}}$|1👑|$\color{green}{\textbf{aceapex\\_fast 1}}$|silesia.tar|
 |211947520|100.00%|$\color{green}{\textbf{20198.94}}$|$\color{green}{\textbf{20495.84}}$|43|$\color{green}{\textbf{memcpy}}$|silesia.tar|
 
-<!-- bench-views:platform-nav --> **All** · [linux-aarch64](bench_linux-aarch64/benchmark_CSize.md) · [linux-riscv64](bench_linux-riscv64/benchmark_CSize.md) · [linux-x86_64](bench_linux-x86-64/benchmark_CSize.md) · [macos-aarch64](bench_macos-aarch64/benchmark_CSize.md) · [macos-aarch64 (2)](bench_macos-aarch64_2/benchmark_CSize.md) · [windows-x86_64](bench_windows-x86-64/benchmark_CSize.md) · [windows-x86_64 (2)](bench_windows-x86-64_2/benchmark_CSize.md) · [windows-x86_64 (3)](bench_windows-x86-64_3/benchmark_CSize.md)
-## Platform: linux-riscv64
+## Platform: [linux-riscv64](bench_linux-riscv64/benchmark_CSize.md)
 #### TurboBench: 2026.11.27 09:44 - Scaleway EM-RV1-C4M16S128-A (bold = pareto)  MB=1.000.000
 
 |C Size|ratio%|C MB/s|D MB/s|Rank|Name|File|
@@ -84,8 +84,7 @@
 |130490328|61.57%|25.43|$\color{green}{\textbf{249.25}}$|10|$\color{green}{\textbf{aceapex\\_fast 1}}$|silesia.tar|
 |211947520|100.00%|$\color{green}{\textbf{3153.93}}$|$\color{green}{\textbf{3221.63}}$|27|$\color{green}{\textbf{memcpy}}$|silesia.tar|
 
-<!-- bench-views:platform-nav --> **All** · [linux-aarch64](bench_linux-aarch64/benchmark_CSize.md) · [linux-riscv64](bench_linux-riscv64/benchmark_CSize.md) · [linux-x86_64](bench_linux-x86-64/benchmark_CSize.md) · [macos-aarch64](bench_macos-aarch64/benchmark_CSize.md) · [macos-aarch64 (2)](bench_macos-aarch64_2/benchmark_CSize.md) · [windows-x86_64](bench_windows-x86-64/benchmark_CSize.md) · [windows-x86_64 (2)](bench_windows-x86-64_2/benchmark_CSize.md) · [windows-x86_64 (3)](bench_windows-x86-64_3/benchmark_CSize.md)
-## Platform: linux-x86_64
+## Platform: [linux-x86_64](bench_linux-x86-64/benchmark_CSize.md)
 #### TurboBench: 2026.11.27 07:35 - AMD EPYC 7763 64-Core Processor (bold = pareto)  MB=1.000.000
 
 |C Size|ratio%|C MB/s|D MB/s|Rank|Name|File|
@@ -135,8 +134,7 @@
 |130490328|61.57%|591.38|$\color{green}{\textbf{9663.85}}$|1👑|$\color{green}{\textbf{aceapex\\_fast 1}}$|silesia.tar|
 |211947520|100.00%|$\color{green}{\textbf{20517.67}}$|$\color{green}{\textbf{20442.47}}$|44|$\color{green}{\textbf{memcpy}}$|silesia.tar|
 
-<!-- bench-views:platform-nav --> **All** · [linux-aarch64](bench_linux-aarch64/benchmark_CSize.md) · [linux-riscv64](bench_linux-riscv64/benchmark_CSize.md) · [linux-x86_64](bench_linux-x86-64/benchmark_CSize.md) · [macos-aarch64](bench_macos-aarch64/benchmark_CSize.md) · [macos-aarch64 (2)](bench_macos-aarch64_2/benchmark_CSize.md) · [windows-x86_64](bench_windows-x86-64/benchmark_CSize.md) · [windows-x86_64 (2)](bench_windows-x86-64_2/benchmark_CSize.md) · [windows-x86_64 (3)](bench_windows-x86-64_3/benchmark_CSize.md)
-## Platform: macos-aarch64
+## Platform: [macos-aarch64](bench_macos-aarch64/benchmark_CSize.md)
 #### TurboBench: 2026.11.27 07:17 - Apple M1 (Virtual) (bold = pareto)  MB=1.000.000
 
 |C Size|ratio|C MB/s|D MB/s|Rank|Name|File|
@@ -185,8 +183,7 @@
 |130490328|61.57%|784.23|$\color{green}{\textbf{12109.21}}$|1👑|$\color{green}{\textbf{aceapex\\_fast 1}}$|silesia.tar|
 |211947520|100.00%|$\color{green}{\textbf{24222.57}}$|$\color{green}{\textbf{23432.56}}$|43|$\color{green}{\textbf{memcpy}}$|silesia.tar|
 
-<!-- bench-views:platform-nav --> **All** · [linux-aarch64](bench_linux-aarch64/benchmark_CSize.md) · [linux-riscv64](bench_linux-riscv64/benchmark_CSize.md) · [linux-x86_64](bench_linux-x86-64/benchmark_CSize.md) · [macos-aarch64](bench_macos-aarch64/benchmark_CSize.md) · [macos-aarch64 (2)](bench_macos-aarch64_2/benchmark_CSize.md) · [windows-x86_64](bench_windows-x86-64/benchmark_CSize.md) · [windows-x86_64 (2)](bench_windows-x86-64_2/benchmark_CSize.md) · [windows-x86_64 (3)](bench_windows-x86-64_3/benchmark_CSize.md)
-## Platform: macos-aarch64
+## Platform: [macos-aarch64 (2)](bench_macos-aarch64_2/benchmark_CSize.md)
 #### TurboBench: 2026.11.27 07:44 - Apple M1 (Virtual) (bold = pareto)  MB=1.000.000
 
 |C Size|ratio|C MB/s|D MB/s|Rank|Name|File|
@@ -215,8 +212,7 @@
 |54572811|25.75%|15.56|42.02|19|bzip2|silesia.tar|
 |211947520|100.00%|$\color{green}{\textbf{21983.98}}$|$\color{green}{\textbf{22244.70}}$|23|$\color{green}{\textbf{memcpy}}$|silesia.tar|
 
-<!-- bench-views:platform-nav --> **All** · [linux-aarch64](bench_linux-aarch64/benchmark_CSize.md) · [linux-riscv64](bench_linux-riscv64/benchmark_CSize.md) · [linux-x86_64](bench_linux-x86-64/benchmark_CSize.md) · [macos-aarch64](bench_macos-aarch64/benchmark_CSize.md) · [macos-aarch64 (2)](bench_macos-aarch64_2/benchmark_CSize.md) · [windows-x86_64](bench_windows-x86-64/benchmark_CSize.md) · [windows-x86_64 (2)](bench_windows-x86-64_2/benchmark_CSize.md) · [windows-x86_64 (3)](bench_windows-x86-64_3/benchmark_CSize.md)
-## Platform: windows-x86_64
+## Platform: [windows-x86_64](bench_windows-x86-64/benchmark_CSize.md)
 #### TurboBench: 2026.11.27 07:21 - INTEL(R) XEON(R) PLATINUM 8573C (bold = pareto)  MB=1.000.000
 
 |C Size|ratio%|C MB/s|D MB/s|Rank|Name|File|
@@ -266,8 +262,7 @@
 |130490328|61.57%|691.11|$\color{green}{\textbf{7399.89}}$|1👑|$\color{green}{\textbf{aceapex\\_fast 1}}$|silesia.tar|
 |211947520|100.00%|$\color{green}{\textbf{14890.23}}$|$\color{green}{\textbf{14571.85}}$|44|$\color{green}{\textbf{memcpy}}$|silesia.tar|
 
-<!-- bench-views:platform-nav --> **All** · [linux-aarch64](bench_linux-aarch64/benchmark_CSize.md) · [linux-riscv64](bench_linux-riscv64/benchmark_CSize.md) · [linux-x86_64](bench_linux-x86-64/benchmark_CSize.md) · [macos-aarch64](bench_macos-aarch64/benchmark_CSize.md) · [macos-aarch64 (2)](bench_macos-aarch64_2/benchmark_CSize.md) · [windows-x86_64](bench_windows-x86-64/benchmark_CSize.md) · [windows-x86_64 (2)](bench_windows-x86-64_2/benchmark_CSize.md) · [windows-x86_64 (3)](bench_windows-x86-64_3/benchmark_CSize.md)
-## Platform: windows-x86_64
+## Platform: [windows-x86_64 (2)](bench_windows-x86-64_2/benchmark_CSize.md)
 #### TurboBench: 2026.11.27 07:46 - INTEL(R) XEON(R) PLATINUM 8573C (bold = pareto)  MB=1.000.000
 
 |C Size|ratio%|C MB/s|D MB/s|Rank|Name|File|
@@ -296,8 +291,7 @@
 |54572811|25.75%|13.62|34.91|18|bzip2|silesia.tar|
 |211947520|100.00%|$\color{green}{\textbf{15377.46}}$|$\color{green}{\textbf{16149.61}}$|23|$\color{green}{\textbf{memcpy}}$|silesia.tar|
 
-<!-- bench-views:platform-nav --> **All** · [linux-aarch64](bench_linux-aarch64/benchmark_CSize.md) · [linux-riscv64](bench_linux-riscv64/benchmark_CSize.md) · [linux-x86_64](bench_linux-x86-64/benchmark_CSize.md) · [macos-aarch64](bench_macos-aarch64/benchmark_CSize.md) · [macos-aarch64 (2)](bench_macos-aarch64_2/benchmark_CSize.md) · [windows-x86_64](bench_windows-x86-64/benchmark_CSize.md) · [windows-x86_64 (2)](bench_windows-x86-64_2/benchmark_CSize.md) · [windows-x86_64 (3)](bench_windows-x86-64_3/benchmark_CSize.md)
-## Platform: windows-x86_64
+## Platform: [windows-x86_64 (3)](bench_windows-x86-64_3/benchmark_CSize.md)
 #### TurboBench: 2026.11.27 07:56 - INTEL(R) XEON(R) PLATINUM 8573C (bold = pareto)  MB=1.000.000
 
 |C Size|ratio%|C MB/s|D MB/s|Rank|Name|File|

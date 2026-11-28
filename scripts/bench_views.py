@@ -233,6 +233,15 @@ def benchmark_column_links(columns: list[dict]) -> list[str]:
     return [benchmark_column_file(col["header"]) for col in columns]
 
 
+def platform_name_from_heading(text: str) -> str:
+    """Strip optional [label](url) and duplicate suffix from a ## Platform line."""
+    raw = text.strip()
+    linked = re.match(r"\[([^\]]+)\]\([^)]+\)", raw)
+    if linked:
+        raw = linked.group(1)
+    return re.sub(r"\s+\(\d+\)\s*$", "", raw.strip())
+
+
 def platform_dir_slug(platform: str, seen: dict[str, int]) -> tuple[str, str]:
     """Return (directory name bench_*, nav label). One entry per table block."""
     key = re.sub(r"[^a-z0-9]+", "-", platform.lower()).strip("-") or "platform"
@@ -259,7 +268,7 @@ def parse_benchmark_sections(text: str) -> tuple[list[str], list[dict], list[str
         if not match:
             i += 1
             continue
-        platform = match.group(1).strip()
+        platform = platform_name_from_heading(match.group(1))
         i += 1
         chunk: list[str] = []
         while i < len(lines) and not _PLATFORM_HEAD.match(lines[i]):
@@ -687,6 +696,9 @@ def build_benchmark(
         all_parts.append(title)
         all_parts.append("")
 
+    all_parts.append(platform_nav_line(catalog, "all", from_system_dir=False))
+    all_parts.append("")
+
     for sec in sections:
         header = sec["header"]
         rows = sec["rows"]
@@ -697,8 +709,8 @@ def build_benchmark(
             default_i = 0
         ordered = rows  # C Size order as in TurboBench source
 
-        all_parts.append(platform_nav_line(catalog, "all", from_system_dir=False))
-        all_parts.append(f"## Platform: {sec['platform']}")
+        home = f"{sec['dir_name']}/benchmark_CSize.md"
+        all_parts.append(f"## Platform: [{sec['nav_label']}]({home})")
         pre = "\n".join(preamble).strip()
         if pre:
             all_parts.append(pre)

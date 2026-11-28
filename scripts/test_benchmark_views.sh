@@ -17,10 +17,11 @@ python3 scripts/bench_views.py "$TBOUT/benchmark.md" --benchmark --out-dir "$TBO
 grep -q '**All**' "$TBOUT/benchmark.md"
 grep -q 'linux-aarch64 (2)' "$TBOUT/benchmark.md"
 nav_count="$(grep -c 'bench-views:platform-nav' "$TBOUT/benchmark.md" || true)"
-if [[ "$nav_count" -ne 2 ]]; then
-  echo "expected 2 platform nav lines, got $nav_count" >&2
+if [[ "$nav_count" -ne 1 ]]; then
+  echo "expected 1 platform nav line at top, got $nav_count" >&2
   exit 1
 fi
+grep -q '## Platform: \[linux-aarch64\]' "$TBOUT/benchmark.md"
 
 test -f "$TBOUT/bench_linux-aarch64/benchmark_CSize.md"
 test -f "$TBOUT/bench_linux-aarch64_2/benchmark_CSize.md"

@@ -83,7 +83,7 @@ python3 scripts/bench_views.py benchmark.md --benchmark
 
 | Output | Role |
 |--------|------|
-| `benchmark.md` | **All** view: platform nav before each table, plain column headers (no sort links), no charts |
+| `benchmark.md` | **All** view: one platform nav at the top; each `## Platform:` heading links to that block’s `benchmark_CSize.md`; plain column headers, no charts |
 | `bench_<slug>/benchmark_CSize.md` | Default C Size order + sortable headers + charts |
 | `bench_<slug>/benchmark_*.md` | Other sorts (`benchmark_ratio.md`, `benchmark_CMBs.md`, …) |
 | `bench_<slug>/charts/*.png` | Charts for that platform block only |
