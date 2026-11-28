@@ -14,6 +14,7 @@ Uses a tiny fixture (no codec build required):
 ```bash
 python3 -m pip install -r scripts/requirements.txt   # once
 ./scripts/test_bench_views.sh
+./scripts/test_benchmark_views.sh
 ```
 
 ## MICRO benchmark workflow
@@ -70,7 +71,26 @@ Commit step (separate job or same bot commit as `benchmark.md`):
           git add turbobench_/micro*.md turbobench_/charts/
 ```
 
-For **Silesia** / root `benchmark.md`, extend the same pattern per platform artifact (`--stem silesia` etc.) before concatenation; multi-section `benchmark.md` may need a dedicated `--stem` per platform in a follow-up.
+## Multi-platform `benchmark.md`
+
+When the source contains `## Platform: …` sections (root Silesia report), use **`--benchmark`** (auto-detected in `enhance_bench_md.sh`):
+
+```bash
+python3 scripts/bench_views.py benchmark.md --benchmark
+# or
+./scripts/enhance_bench_md.sh benchmark.md --benchmark
+```
+
+| Output | Role |
+|--------|------|
+| `benchmark.md` | **All** view: platform nav before each table, plain column headers (no sort links), no charts |
+| `bench_<slug>/benchmark_CSize.md` | Default C Size order + sortable headers + charts |
+| `bench_<slug>/benchmark_*.md` | Other sorts (`benchmark_ratio.md`, `benchmark_CMBs.md`, …) |
+| `bench_<slug>/charts/*.png` | Charts for that platform block only |
+
+Duplicate platforms (`## Platform: macos-aarch64` twice, three `windows-x86_64`, …) get one nav entry each (`macos-aarch64 (2)`, …) and directories `bench_macos-aarch64_2`, etc.
+
+Re-run is idempotent (platform nav and generated blocks are stripped first).
 
 ## Dependencies
 
