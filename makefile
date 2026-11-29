@@ -707,7 +707,7 @@ endif
 
 ifneq ($(if $(wildcard miniz/.),$(if $(filter 0,$(MINIZ)),,1)),)
 PLG_FLAGS+=-D_MINIZ -I$(BUILD)/miniz
-MINIZ_SRCS := $(wildcard miniz/*.*)
+MINIZ_SRCS := $(wildcard miniz/*.[ch]) $(wildcard miniz/CMakeLists.txt) 
 MINIZ_LIB = $(BUILD)/miniz/libminiz.a
 $(MINIZ_LIB): $(MINIZ_SRCS)
 	$(CMAKE) -S miniz -B $(BUILD)/miniz -DCMAKE_INSTALL_PREFIX=$(BUILD) -DPROJECT_NAME=tb -DCMAKE_C_COMPILER=$(CC) && make -C $(BUILD)/miniz
