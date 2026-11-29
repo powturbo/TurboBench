@@ -676,6 +676,85 @@ typedef struct {
 } plug_t;
 
 //****************************************************** Rank Aggregation ************************************************************
+#include <stdio.h>
+
+static const char *const emojis[] = {
+    /* Circles (1–9) */
+    "\xF0\x9F\x94\xB4",  /* red */
+    "\xF0\x9F\x9F\xA0",  /* orange */
+    "\xF0\x9F\x9F\xA1",  /* yellow */
+    "\xF0\x9F\x9F\xA2",  /* green */
+    "\xF0\x9F\x94\xB5",  /* blue */
+    "\xF0\x9F\x9F\xA3",  /* purple */
+    "\xF0\x9F\x9F\xA4",  /* brown */
+    "\xE2\x9A\xAB",      /* black */
+    "\xE2\x9A\xAA",      /* white */
+
+    /* Squares (10–18) */
+    "\xF0\x9F\x9F\xA5",  /* red */
+    "\xF0\x9F\x9F\xA7",  /* orange */
+    "\xF0\x9F\x9F\xA8",  /* yellow */
+    "\xF0\x9F\x9F\xA9",  /* green */
+    "\xF0\x9F\x9F\xA6",  /* blue */
+    "\xF0\x9F\x9F\xAA",  /* purple */
+    "\xF0\x9F\x9F\xAB",  /* brown */
+    "\xE2\xAC\x9B",      /* black */
+    "\xE2\xAC\x9C",      /* white */
+
+    /* Hearts (19–30) */
+    "\xE2\x9D\xA4\xEF\xB8\x8F",  /* red */
+    "\xF0\x9F\xA7\xA1",          /* orange */
+    "\xF0\x9F\x92\x9B",          /* yellow */
+    "\xF0\x9F\x92\x9A",          /* green */
+    "\xF0\x9F\x92\x99",          /* blue */
+    "\xF0\x9F\x92\x9C",          /* purple */
+    "\xF0\x9F\xA4\x8E",          /* brown */
+    "\xF0\x9F\x96\xA4",          /* black */
+    "\xF0\x9F\xA4\x8D",          /* white */
+    "\xF0\x9F\xA9\xB5",          /* light blue */
+    "\xF0\x9F\xA9\xB6",          /* gray */
+    "\xF0\x9F\xA9\xB7",          /* pink */
+
+    /* Other colorful emoji (31–50) */
+    "\xF0\x9F\x91\x91",          /* crown */
+    "\xF0\x9F\x92\x8E",          /* gem */
+    "\xF0\x9F\x8C\x88",          /* rainbow */
+    "\xF0\x9F\x94\xA5",          /* fire */
+    "\xE2\x9D\x84\xEF\xB8\x8F",  /* snowflake */
+    "\xF0\x9F\x8C\xBA",          /* hibiscus */
+    "\xF0\x9F\x8C\xB8",          /* cherry blossom */
+    "\xF0\x9F\x8C\xBB",          /* sunflower */
+    "\xF0\x9F\x8D\x80",          /* four-leaf clover */
+    "\xF0\x9F\x8D\x81",          /* maple leaf */
+    "\xF0\x9F\x8D\x87",          /* grapes */
+    "\xF0\x9F\xAB\x90",          /* blueberries */
+    "\xF0\x9F\x8D\x93",          /* strawberry */
+    "\xF0\x9F\x8D\x8A",          /* tangerine */
+    "\xF0\x9F\x8D\x8B",          /* lemon */
+    "\xF0\x9F\xA5\x91",          /* avocado */
+    "\xF0\x9F\x8D\x91",          /* peach */
+    "\xF0\x9F\xA6\x8B",          /* butterfly */
+    "\xF0\x9F\x90\x9E",          /* ladybug */
+    "\xF0\x9F\xA6\x9C"           /* parrot */
+};
+
+#define EMOJI_COUNT (sizeof(emojis) / sizeof(emojis[0]))
+typedef struct { char *name, *emoji; } emoji_t;
+#define EMOJI_COUNT 50
+static int emojinum, emojiidx,emojiflag;
+static emoji_t emoji[EMOJI_COUNT];
+static void emojireset() { emojinum = emojiidx = 0; }
+
+static char *emojiget(char *name) {
+  if(!emojiflag) return "";
+  for(int i = 0; i < emojinum; i++)
+    if(!strcmp(emoji[i].name, name)) return emoji[i].emoji;
+  if(emojinum >= EMOJI_COUNT) return "";
+  emoji[emojinum].name  = name;
+  emoji[emojinum].emoji = emojis[emojiidx++];
+  return emoji[emojinum++].emoji;
+}
+
 #define MEDAL_KRONE  "\xF0\x9F\x91\x91"   /* 👑 U+1F451 */
 #define MEDAL_CUP    "\xF0\x9F\x8F\x86"   /* 🏆 U+1F3C6 */
 #define MEDAL_GOLD   "\xF0\x9F\xA5\x87"   /* 🥇 */
@@ -1255,6 +1334,7 @@ void plugprth(FILE *f, int fmt, char *t) {
       fprintf(f,"#### %s (bold = pareto)  MB=1.000.000\n", s);
       break;
   }
+  emojireset();
 }
 
 void plugprtf(FILE *f, int fmt) {
@@ -1373,27 +1453,27 @@ void plugprt(plug_t *plug, unsigned long long totinlen, char *finame, int fmt, d
         fprintf(f, "%12"PRId64" %s%s%9.2f%s %s%9.2f%s %s%3d%s%s   ",
           plug->len, sratio, c?BOLDB:"", tc, c?BOLDE:"",  d?BOLDB:"", td, d?BOLDE:"", n?BOLDB:"", score, score<MEDALMAX?medal[score]:"  ", n?BOLDE:"", n?BOLDB:"", name, n?BOLDE:"");
         if(memout) fprintf(f, "%9llu %9llu %9llu %9llu ", plug->memc, plug->stkc, plug->memd, plug->stkd);   
-        fprintf(f, "%s%-16s%s%s\n", n?BOLDB:"", name, n?BOLDE:"", finame);
+        fprintf(f, "%s%s%-16s%s%s\n", n?BOLDB:"", emojiget(plug->s), name, n?BOLDE:"", finame);
           #endif
       }
       else
-        fprintf(f,"%12"PRId64" %s   %9.2f   %9.2f %3d   %-32s %s\n", plug->len, sratio, tc, td, score, name, finame);
+        fprintf(f,"%12"PRId64" %s   %9.2f   %9.2f %3d   %s%-32s %s\n", plug->len, sratio, tc, td, score, emojiget(plug->s), name, finame);
       break;
     case FMT_VBULLETIN:
-      fprintf(f, "%12"PRId64"|%s|%s%9.2f%s|%s%9.2f%s|%s%-16s%s|%s\n",
-        plug->len, sratio, c?"[B]":"", tc, c?"[/B]":"",  d?"[B]":"", td, d?"[/B]":"", n?"[B]":"", name, n?"[/B]":"", finame);
+      fprintf(f, "%12"PRId64"|%s|%s%9.2f%s|%s%9.2f%s|%s%s%-16s%s|%s\n",
+        plug->len, sratio, c?"[B]":"", tc, c?"[/B]":"",  d?"[B]":"", td, d?"[/B]":"", n?"[B]":"", emojiget(plug->s), name, n?"[/B]":"", finame);
       break;
     case FMT_VBULLETIN2:
-      fprintf(f, "%12"PRId64" %s   %s%9.2f%s   %s%9.2f%s %s%-16s%s%s\n",
-        plug->len, sratio, c?"[B]":"", tc, c?"[/B]":"",  d?"[B]":"", td, d?"[/B]":"", n?"[B]":"", name, n?"[/B]":"", finame);
+      fprintf(f, "%12"PRId64" %s   %s%9.2f%s   %s%9.2f%s %s%s%-16s%s%s\n",
+        plug->len, sratio, c?"[B]":"", tc, c?"[/B]":"",  d?"[B]":"", td, d?"[/B]":"", n?"[B]":"", emojiget(plug->s), name, n?"[/B]":"", finame);
       break;
     case FMT_HTMLT:
-      fprintf(f, "%12"PRId64" %s   %s%9.2f%s   %s%9.2f%s %s%-16s%s%s\n",
-        plug->len, sratio, c?"<b>":"", tc, c?"</b>":"",  d?"<b>":"", td, d?"</b>":"", n?"<b>":"", name, n?"</b>":"", finame);
+      fprintf(f, "%12"PRId64" %s   %s%9.2f%s   %s%9.2f%s %s%s%-16s%s%s\n",
+        plug->len, sratio, c?"<b>":"", tc, c?"</b>":"",  d?"<b>":"", td, d?"</b>":"", n?"<b>":"", emojiget(plug->s), name, n?"</b>":"", finame);
       break;
     case FMT_HTML:
-      fprintf(f, "<tr><td align=\"right\">%11"PRId64"</td><td align=\"right\">%s</td><td align=\"right\">%s%9.2f%s</td><td align=\"right\">%s%9.2f%s</td><td>%s%-16s%s</td><td align=\"right\">%"PRIu64"</td><td align=\"right\">%"PRIu64"</td><td>%s</td></tr>\n",
-        plug->len, sratio, c?"<b>":"", tc, c?"</b>":"",  d?"<b>":"", td, d?"</b>":"", n?"<b>":"", name, n?"</b>":"",
+      fprintf(f, "<tr><td align=\"right\">%11"PRId64"</td><td align=\"right\">%s</td><td align=\"right\">%s%9.2f%s</td><td align=\"right\">%s%9.2f%s</td><td>%s%-16s%s</td><td align=\"right\">%"PRIu64"</td><td align=\"right\">%"PRIu64"</td><td>%s%s</td></tr>\n",
+        plug->len, sratio, c?"<b>":"", tc, c?"</b>":"",  d?"<b>":"", td, d?"</b>":"", n?"<b>":"", emojiget(plug->s), name, n?"</b>":"",
         plug->memc, plug->memd,
         finame);
       break;
@@ -1402,13 +1482,13 @@ void plugprt(plug_t *plug, unsigned long long totinlen, char *finame, int fmt, d
       #define MD_E "}}$"
       for(p = name, q=sname; *p; p++,q++) { if(*p == '_') { *q++ = '\\'; *q++ = '\\'; } *q = *p; } *q = 0;
       if(memout)
-        fprintf(f, "|%"PRIu64"|%s|%s%.2f%s|%s%.2f%s|%d%s|%llu|%llu|%llu|%llu|%s%s%s|%s|\n", plug->len, sratio, c?MD_B:"",  tc, c?MD_E:"",    d?MD_B:"",  td, d?MD_E:"", score, score<MEDALMAX?medal[score]:" ", 
-                      plug->memc, plug->stkc, plug->memd, plug->stkd, n?MD_B:"",  n?sname:name, n?MD_E:"",   finame);
+        fprintf(f, "|%"PRIu64"|%s|%s%.2f%s|%s%.2f%s|%d%s|%llu|%llu|%llu|%llu|%s%s%s%s|%s|\n", plug->len, sratio, c?MD_B:"",  tc, c?MD_E:"",    d?MD_B:"",  td, d?MD_E:"", score, score<MEDALMAX?medal[score]:" ", 
+                      plug->memc, plug->stkc, plug->memd, plug->stkd, n?MD_B:"",  emojiget(plug->s), n?sname:name, n?MD_E:"",   finame);
       else        
         fprintf(f, "|%"PRId64"|%s|%s%.2f%s|%s%.2f%s|%d%s|%s%s%s|%s|\n", plug->len, sratio, c?MD_B:"",  tc, c?MD_E:"",    d?MD_B:"",  td, d?MD_E:"", score, score<MEDALMAX?medal[score]:" ",  n?MD_B:"",  n?sname:name, n?MD_E:"",   finame); 
     } break;
-    case FMT_CSV:    fprintf(f,"%12"PRId64",%11"PRId64",%s,%9.2f,%9.2f,%-16s,%s\n",       totinlen, plug->len, sratio, tc, td, name, finame);  break;
-    case FMT_TSV:    fprintf(f,"%12"PRId64"\t%11"PRId64"\t%s\t%9.2f\t%9.2f\t%-16s\t%s\n", totinlen, plug->len, sratio, tc, td, name, finame);  break;
+    case FMT_CSV:    fprintf(f,"%12"PRId64",%11"PRId64",%s,%9.2f,%9.2f,%s%-16s,%s\n",       totinlen, plug->len, sratio, tc, td, emojiget(plug->s), name, finame);  break;
+    case FMT_TSV:    fprintf(f,"%12"PRId64"\t%11"PRId64"\t%s\t%9.2f\t%9.2f\t%s%-16s\t%s\n", totinlen, plug->len, sratio, tc, td, emojiget(plug->s), name, finame);  break;
       break;
   }
 }
