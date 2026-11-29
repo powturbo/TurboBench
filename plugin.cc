@@ -2875,7 +2875,7 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
 
 //=== K =============================================================================================================================
       #if _KANZI
-    case P_KANZI: { size_t bsize = (q = strchr(prm,'b'))?argtoi(q+(q[1]=='='?2:1), MB):0; bsize = CLAMP(bsize, 0, (1<<30)); printf("bsize=%zu ", bsize/1024);fflush(stdout); return kanzi_compress((char *)in, inlen, (char *)out, outsize, threads?threads:1, lev, bsize); }
+    case P_KANZI: { size_t bsize = (q = strchr(prm,'b'))?argtoi(q+(q[1]=='='?2:1), MB):0; bsize = CLAMP(bsize, 0, (1<<30)); return kanzi_compress((char *)in, inlen, (char *)out, outsize, threads?threads:1, lev, bsize); }
       #endif
       
 //=== L =============================================================================================================================
