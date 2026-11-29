@@ -715,17 +715,14 @@ LIBS += $(MINIZ_LIB)
 endif
 
 ifneq ($(if $(wildcard minlz/.),$(if $(filter 0,$(MINLZ)),,1)),)
-PLG_FLAGS+=-D_MINLZ
+PLG_FLAGS+=-D_MINLZ -I$(BUILD)/minlz
 MINLZ_SRCS := $(wildcard turbobench_/minlz/*.*)
-MINLZ_LIB = turbobench_/minlz/libmlz.a
+MINLZ_LIB = $(BUILD)/minlz/libmlz.a
 $(MINLZ_LIB): $(MINLZ_SRCS)
-	cd turbobench_/minlz && go get minlz-cbind && go build -buildmode=c-archive -o libmlz.a .
+	@mkdir -p $(BUILD)/minlz
+	go -C turbobench_/minlz get minlz-cbind
+	go -C turbobench_/minlz build -buildmode=c-archive -o $(abspath $@) .
 LIBS += $(MINLZ_LIB)
-endif
-
-ifneq ($(wildcard turbobench_/minlz-c/.),)
-PLG_FLAGS+=-D_MINLZC
-OB+=$(call obj,turbobench_/minlz-c/minlz.o)
 endif
 
 ifneq ($(if $(wildcard misa77/.),$(if $(filter 0,$(MISA77)),,1)),)
