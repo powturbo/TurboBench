@@ -1013,21 +1013,21 @@ unsigned IguanaDecomp(const unsigned char *source, unsigned source_size, unsigne
 #include "kanzi-cpp/src/api/Decompressor.hpp"
 
 // derived from lzbench
-int64_t kanzi_compress(char *inbuf, size_t insize, char *outbuf, size_t outsize, int threads, int lev) {
+int64_t kanzi_compress(char *inbuf, size_t insize, char *outbuf, size_t outsize, int threads, int lev, size_t bsize) {
   std::string entropy;
   std::string transform;
   kanzi::uint szBlock;
   switch (lev) {
-    case 0: transform = "NONE";                      entropy = "NONE";    szBlock =  4 * 1024 * 1024; break;
-    case 1: transform = "LZX";                       entropy = "NONE";    szBlock =  4 * 1024 * 1024; break;
-    case 2: transform = "DNA+LZ";                    entropy = "HUFFMAN"; szBlock =  4 * 1024 * 1024; break;
-    case 3: transform = "TEXT+UTF+PACK+MM+LZX";      entropy = "HUFFMAN"; szBlock =  4 * 1024 * 1024; break;
-    case 4: transform = "TEXT+UTF+EXE+PACK+MM+ROLZ"; entropy = "NONE";    szBlock =  4 * 1024 * 1024; break;
-    case 5: transform = "TEXT+UTF+BWT+RANK+ZRLT";    entropy = "ANS0";    szBlock =  4 * 1024 * 1024; break;
-    case 6: transform = "TEXT+UTF+BWT+SRT+ZRLT";     entropy = "FPAQ";    szBlock =  8 * 1024 * 1024; break;
-    case 7: transform = "LZP+TEXT+UTF+BWT+LZP";      entropy = "CM";      szBlock = 16 * 1024 * 1024; break;
-    case 8: transform = "EXE+RLT+TEXT+UTF+DNA";      entropy = "TPAQ";    szBlock = 16 * 1024 * 1024; break;
-    case 9: transform = "EXE+RLT+TEXT+UTF+DNA";      entropy = "TPAQX";   szBlock = 32 * 1024 * 1024; break;
+    case 0: transform = "NONE";                      entropy = "NONE";    szBlock = bsize?bsize: 4 * 1024 * 1024; break;
+    case 1: transform = "LZX";                       entropy = "NONE";    szBlock = bsize?bsize: 4 * 1024 * 1024; break;
+    case 2: transform = "DNA+LZ";                    entropy = "HUFFMAN"; szBlock = bsize?bsize: 4 * 1024 * 1024; break;
+    case 3: transform = "TEXT+UTF+PACK+MM+LZX";      entropy = "HUFFMAN"; szBlock = bsize?bsize: 4 * 1024 * 1024; break;
+    case 4: transform = "TEXT+UTF+EXE+PACK+MM+ROLZ"; entropy = "NONE";    szBlock = bsize?bsize: 4 * 1024 * 1024; break;
+    case 5: transform = "TEXT+UTF+BWT+RANK+ZRLT";    entropy = "ANS0";    szBlock = bsize?bsize: 4 * 1024 * 1024; break;
+    case 6: transform = "TEXT+UTF+BWT+SRT+ZRLT";     entropy = "FPAQ";    szBlock = bsize?bsize: 8 * 1024 * 1024; break;
+    case 7: transform = "LZP+TEXT+UTF+BWT+LZP";      entropy = "CM";      szBlock = bsize?bsize:16 * 1024 * 1024; break;
+    case 8: transform = "EXE+RLT+TEXT+UTF+DNA";      entropy = "TPAQ";    szBlock = bsize?bsize:16 * 1024 * 1024; break;
+    case 9: transform = "EXE+RLT+TEXT+UTF+DNA";      entropy = "TPAQX";   szBlock = bsize?bsize:32 * 1024 * 1024; break;
     default:  return -1;
   }
   ofixedbuf buf(outbuf, outsize);
@@ -2875,7 +2875,7 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
 
 //=== K =============================================================================================================================
       #if _KANZI
-    case P_KANZI: return kanzi_compress((char *)in, inlen, (char *)out, outsize, threads?threads:1, lev);
+    case P_KANZI: { size_t bsize = (q = strchr(prm,'b'))?argtoi(q+(q[1]=='='?2:1), MB):0; bsize = CLAMP(bsize, 0, (1<<30)); printf("bsize=%zu ", bsize/1024);fflush(stdout); return kanzi_compress((char *)in, inlen, (char *)out, outsize, threads?threads:1, lev, bsize); }
       #endif
       
 //=== L =============================================================================================================================
