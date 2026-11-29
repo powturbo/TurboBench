@@ -11,6 +11,7 @@ STEM=""
 OUT_DIR=""
 INPUT=""
 SKIP_PIP=0
+BENCHMARK=0
 
 usage() {
   sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'
@@ -21,11 +22,13 @@ Options:
   --out-dir DIR     Where to write micro.md, micro_*.md, charts/ (default: turbobench_)
   --turbobench PATH Path to turbobench binary (default: ./turbobench)
   --skip-pip        Do not run pip install (deps already present)
+  --benchmark       Multi-platform benchmark.md (also auto-detected from ## Platform:)
   -h, --help        This text
 
 Examples:
   ./scripts/enhance_bench_md.sh data@MICRO.tbb --stem micro --out-dir turbobench_
   ./scripts/enhance_bench_md.sh data.md --stem micro --out-dir turbobench_
+  ./scripts/enhance_bench_md.sh benchmark.md --benchmark
 EOF
 }
 
@@ -35,6 +38,7 @@ while [[ $# -gt 0 ]]; do
     --out-dir) OUT_DIR="$2"; shift 2 ;;
     --turbobench) TURBOBENCH="$2"; shift 2 ;;
     --skip-pip) SKIP_PIP=1; shift ;;
+    --benchmark) BENCHMARK=1; shift ;;
     -h|--help) usage; exit 0 ;;
     -*) echo "Unknown option: $1" >&2; usage >&2; exit 2 ;;
     *)
@@ -96,6 +100,14 @@ if [[ "$SKIP_PIP" -eq 0 ]]; then
   fi
 fi
 
-python3 "$ROOT/scripts/bench_views.py" "$RAW" --stem "$STEM" --out-dir "$OUT_DIR"
+if [[ "$BENCHMARK" -eq 0 ]] && grep -q '^## Platform:' "$RAW" 2>/dev/null; then
+  BENCHMARK=1
+fi
 
-echo "Done. Open ${OUT_DIR}/${STEM}.md"
+if [[ "$BENCHMARK" -eq 1 ]]; then
+  python3 "$ROOT/scripts/bench_views.py" "$RAW" --benchmark --out-dir "$(dirname "$RAW")"
+  echo "Done. Open ${RAW} (All view); per-system views under bench_*/"
+else
+  python3 "$ROOT/scripts/bench_views.py" "$RAW" --stem "$STEM" --out-dir "$OUT_DIR"
+  echo "Done. Open ${OUT_DIR}/${STEM}.md"
+fi
