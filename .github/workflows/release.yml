@@ -96,7 +96,7 @@ jobs:
           if [ "${{ matrix.os }}" = "ubuntu-24.04-riscv" ]; then
             make STATIC=1 AOCL=0 BLOSC=0 BROTLI=0 FLZMA=0 GLZA=0 KANZI=0 LIZARD=0 LZFSE=0 LZHAM=0 LZO=0 LZRAVEN=0 LZSA=0 MINIZ=0 MS_COMPRESS=0 OPENZL=0 OPENMP=0 PIVCO=0 RUST=0 WZIP=0 XZ=0
           else
-            make STATIC=1 PHAZ=0 KANZI=0
+            make STATIC=1 PHAZ=0
           fi
       - name: Benchmark (Linux)
         if: matrix.platform == 'linux' 
@@ -137,7 +137,7 @@ jobs:
           echo "$(brew --prefix llvm)/bin" >> $GITHUB_PATH
       - name: Build (macOS)
         if: matrix.platform == 'macos'
-        run: make KANZI=0
+        run: make
       - name: Benchmark (macOS)
         if: matrix.platform == 'macos'
         run: |
@@ -179,7 +179,7 @@ jobs:
         run: |
           gcc --version
           clang --version || true
-          make STATIC=1 PHAZ=0 KANZI=0
+          make STATIC=1 PHAZ=0
       - name: Benchmark (Windows)
         if: matrix.platform == 'windows'
         shell: msys2 {0}
