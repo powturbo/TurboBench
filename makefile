@@ -715,14 +715,12 @@ LIBS += $(MINIZ_LIB)
 endif
 
 ifneq ($(if $(wildcard minlz/.),$(if $(filter 0,$(MINLZ)),,1)),)
-#ifneq ($(OS),Windows)
 PLG_FLAGS+=-D_MINLZ
 MINLZ_SRCS := $(wildcard turbobench_/minlz/*.*)
 MINLZ_LIB = turbobench_/minlz/libmlz.a
 $(MINLZ_LIB): $(MINLZ_SRCS)
 	cd turbobench_/minlz && go get minlz-cbind && go build -buildmode=c-archive -o libmlz.a .
 LIBS += $(MINLZ_LIB)
-#endif
 endif
 
 ifneq ($(wildcard turbobench_/minlz-c/.),)
