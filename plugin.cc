@@ -2171,7 +2171,7 @@ struct plugs plugs[] = {
   { P_MINIZ,         "miniz",         _MINIZ,      "miniz",                       "1,2,3,4,5,6,7,8,9" },
   { P_MINLZ,         "minlz",         _MINLZ,      "minlz",                       "0,1,2,3,4,5,6,7,8,9" },
   { P_MINLZC,        "minlzc",        _MINLZ,      "minlz-c",                     "0,1,2,3,4,5,6,7,8,9" },
-  { P_MISA77,        "misa77",        _MISA77,     "misa77",                      "1,2,3,4,5,11,12,13" },
+  { P_MISA77,        "misa77",        _MISA77,     "misa77",                      "1,2,3,4,5,6,11,12,13" },
   { P_MSCOMPRESS,    "mscompress",    _MSCOMPRESS, "ms-compress",                 "2,3,4" },
   { P_MWLZ,          "mwlz",          _MWLZ,       "mwlz",                        "" },
   { P_MZIP,          "mzip",          _MZIP,       "mzip",                        "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22" },
