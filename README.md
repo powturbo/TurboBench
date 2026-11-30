@@ -52,7 +52,7 @@ Tired of misleading benchmarks with I/O overhead, cache effects, and CPU throttl
   + type "./turbobench -h" for help
 
 ### Benchmark:
-- [Compression Benchmark](https://github.com/powturbo/TurboBench/blob/master/benchmark.md)
+- [Compression Benchmark](https://github.com/powturbo/TurboBench/blob/master/turbobench_/benchmark.md)
 - [Micro Benchmark - constrained systems](https://github.com/powturbo/TurboBench/blob/master/turbobench_/micro.md)
 
 ### TurboBench vs LzBench
@@ -391,5 +391,5 @@ Tired of misleading benchmarks with I/O overhead, cache effects, and CPU throttl
 Acknowledgements:
 - [seb3773](https://github.com/seb3773) - Contribution enhancing the Markdown benchmark views (multi-sort pages + PNG charts)
 
-Last update: 28 NOV 2026
+Last update: 30 NOV 2026
 
