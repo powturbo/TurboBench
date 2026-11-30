@@ -1012,22 +1012,22 @@ unsigned IguanaDecomp(const unsigned char *source, unsigned source_size, unsigne
 #include "kanzi-cpp/src/util/fixedbuf.hpp"
 #include "kanzi-cpp/src/api/Decompressor.hpp"
 
-// derived from lzbench
 int64_t kanzi_compress(char *inbuf, size_t insize, char *outbuf, size_t outsize, int threads, int lev, size_t bsize) {
   std::string entropy;
   std::string transform;
   kanzi::uint szBlock;
   switch (lev) {
-    case 0: transform = "NONE";                      entropy = "NONE";    szBlock = bsize?bsize: 4 * 1024 * 1024; break;
-    case 1: transform = "LZX";                       entropy = "NONE";    szBlock = bsize?bsize: 4 * 1024 * 1024; break;
-    case 2: transform = "DNA+LZ";                    entropy = "HUFFMAN"; szBlock = bsize?bsize: 4 * 1024 * 1024; break;
-    case 3: transform = "TEXT+UTF+PACK+MM+LZX";      entropy = "HUFFMAN"; szBlock = bsize?bsize: 4 * 1024 * 1024; break;
-    case 4: transform = "TEXT+UTF+EXE+PACK+MM+ROLZ"; entropy = "NONE";    szBlock = bsize?bsize: 4 * 1024 * 1024; break;
-    case 5: transform = "TEXT+UTF+BWT+RANK+ZRLT";    entropy = "ANS0";    szBlock = bsize?bsize: 4 * 1024 * 1024; break;
-    case 6: transform = "TEXT+UTF+BWT+SRT+ZRLT";     entropy = "FPAQ";    szBlock = bsize?bsize: 8 * 1024 * 1024; break;
-    case 7: transform = "LZP+TEXT+UTF+BWT+LZP";      entropy = "CM";      szBlock = bsize?bsize:16 * 1024 * 1024; break;
-    case 8: transform = "EXE+RLT+TEXT+UTF+DNA";      entropy = "TPAQ";    szBlock = bsize?bsize:16 * 1024 * 1024; break;
-    case 9: transform = "EXE+RLT+TEXT+UTF+DNA";      entropy = "TPAQX";   szBlock = bsize?bsize:32 * 1024 * 1024; break;
+    case  0: transform = "NONE";                      entropy = "NONE";    szBlock = bsize?bsize: 4 * 1024 * 1024; break;
+    case  1: transform = "LZX";                       entropy = "NONE";    szBlock = bsize?bsize: 4 * 1024 * 1024; break;
+    case  2: transform = "DNA+LZ";                    entropy = "HUFFMAN"; szBlock = bsize?bsize: 4 * 1024 * 1024; break;
+    case  3: transform = "TEXT+UTF+PACK+MM+LZX";      entropy = "HUFFMAN"; szBlock = bsize?bsize: 4 * 1024 * 1024; break;
+    case  4: transform = "TEXT+UTF+EXE+PACK+MM+ROLZ"; entropy = "NONE";    szBlock = bsize?bsize: 4 * 1024 * 1024; break;
+    case  5: transform = "TEXT+UTF+BWT+RANK+ZRLT";    entropy = "ANS0";    szBlock = bsize?bsize: 4 * 1024 * 1024; break;
+    case  6: transform = "TEXT+UTF+BWT+SRT+ZRLT";     entropy = "FPAQ";    szBlock = bsize?bsize: 8 * 1024 * 1024; break;
+    case  7: transform = "LZP+TEXT+UTF+BWT+LZP";      entropy = "CM";      szBlock = bsize?bsize:16 * 1024 * 1024; break;
+    case  8: transform = "EXE+RLT+TEXT+UTF+DNA";      entropy = "TPAQ";    szBlock = bsize?bsize:16 * 1024 * 1024; break;
+    case 10: transform = "LZPX+TEXT+UTF+BWT";          entropy = "CM";      szBlock = bsize?bsize:16 * 1024 * 1024; break;
+    case  9: transform = "EXE+RLT+TEXT+UTF+DNA";      entropy = "TPAQX";   szBlock = bsize?bsize:32 * 1024 * 1024; break;
     default:  return -1;
   }
   ofixedbuf buf(outbuf, outsize);
@@ -2084,236 +2084,234 @@ HUF_PUBLIC_API size_t HUF_decompress(void* dst,  size_t originalSize, const void
   
 //------------------------------------------------- registry -------------------------------------------------------------------------------------------------
 struct plugs plugs[] = {
-  { P_ACE,           "aceapex",       _ACEAPEX,   "aceapex",                     "1,2,3,4/t#" },
-  { P_ACEFAST,       "aceapex_fast",  _ACEAPEX,   "aceapex fast",                "1,2,3,4,5,6,7,8/t#" },
-//{ P_ACECUDA,       "aceapex_cuda",  _ACEAPEX,   "aceapex cuda",                "1,2" },
-  { P_AOCL_LZ4,      "aocl-lz4",      _AOCL,      "AMD aocl-compression lz4",    "0,1,2,3,4,5,6,7,8,9,10,11,12" },
-  { P_AOCL_LZMA,     "aocl-lzma",     _AOCL,      "AMD aocl-compression lzma",   "1,2,3,4,5,6,7,8,9" },
-  { P_AOCL_BZIP2,    "aocl-bzip2",    _AOCL,      "AMD aocl-compression bzip2",  "" },
-  { P_AOCL_SNAPPY,   "aocl-snappy",   _AOCL,      "AMD aocl-compression snappy", "" },
-  { P_AOCL_ZLIB,     "aocl-zlib",     _AOCL,      "AMD aocl-compression zlib",   "1,2,3,4,5,6,7,8,9" },
-  { P_AOCL_ZSTD,     "aocl-zstd",     _AOCL,      "AMD aocl-compression zstd",   "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,-1,-2,-3,-4,-5,-6,-7,-8,-9,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/d#" },
-  { P_BCM,           "bcm",           _BCM,       "bcm / bwt",                   "" },
-  { P_BLARIS,        "blaris",        _BLARIS,    "blaris",                      "1,2,3,4,5,6,7,8,9" },
-  { P_BPC,           "bpc",           _BPC,       "bit plane compression",       "" },
-  { P_BRIEFLZ,       "brieflz",       _BRIEFLZ,   "BriefLz",                     "1,3,6,9" },
-  { P_BROTLI,        "brotli",        _BROTLI,    "Brotli",                      "0,1,2,3,4,5,6,7,8,9,10,11/d#:V"},
-  { P_BWTSATAN,      "bwtsatan",      _BWTSATAN,  "BwtSatan",                    "0,3,4,5,6,7,8,9/m#:lzp length,P:utf8, V:verbose, Z:force lzp, s:bwt16" }, 
-  { P_BZ2_NG,        "bz2-ng",        _BZ2_NG,    "Bz2-ng",                       "" },
-  { P_BZIP2,         "bzip2",         _BZIP2,     "Bzip2",                       "" },
-  { P_BZIP3,         "bzip3",         _BZIP3,     "Bzip3",                       "0,16,32,64,128,256,512/b#:level 0 blocksize in Mib{16}" },
+  { P_ACE,           "aceapex",       _ACEAPEX,    "aceapex",                     "1,2,3,4/t#" },
+  { P_ACEFAST,       "aceapex_fast",  _ACEAPEX,    "aceapex fast",                "1,2,3,4,5,6,7,8/t#" }, //{ P_ACECUDA,       "aceapex_cuda",  _ACEAPEX,    "aceapex cuda",                "1,2" },
+  { P_AOCL_LZ4,      "aocl-lz4",      _AOCL,       "AMD aocl-compression lz4",    "0,1,2,3,4,5,6,7,8,9,10,11,12" },
+  { P_AOCL_LZMA,     "aocl-lzma",     _AOCL,       "AMD aocl-compression lzma",   "1,2,3,4,5,6,7,8,9" },
+  { P_AOCL_BZIP2,    "aocl-bzip2",    _AOCL,       "AMD aocl-compression bzip2",  "" },
+  { P_AOCL_SNAPPY,   "aocl-snappy",   _AOCL,       "AMD aocl-compression snappy", "" },
+  { P_AOCL_ZLIB,     "aocl-zlib",     _AOCL,       "AMD aocl-compression zlib",   "1,2,3,4,5,6,7,8,9" },
+  { P_AOCL_ZSTD,     "aocl-zstd",     _AOCL,       "AMD aocl-compression zstd",   "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,-1,-2,-3,-4,-5,-6,-7,-8,-9,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/d#" },
+  { P_BCM,           "bcm",           _BCM,        "bcm / bwt",                   "" },
+  { P_BLARIS,        "blaris",        _BLARIS,     "blaris",                      "1,2,3,4,5,6,7,8,9" },
+  { P_BPC,           "bpc",           _BPC,        "bit plane compression",       "" },
+  { P_BRIEFLZ,       "brieflz",       _BRIEFLZ,    "BriefLz",                     "1,3,6,9" },
+  { P_BROTLI,        "brotli",        _BROTLI,     "Brotli",                      "0,1,2,3,4,5,6,7,8,9,10,11/d#:V"},
+  { P_BWTSATAN,      "bwtsatan",      _BWTSATAN,   "BwtSatan",                    "0,3,4,5,6,7,8,9/m#:lzp length,P:utf8, V:verbose, Z:force lzp, s:bwt16" }, 
+  { P_BZ2_NG,        "bz2-ng",        _BZ2_NG,     "Bz2-ng",                      "" },
+  { P_BZIP2,         "bzip2",         _BZIP2,      "Bzip2",                       "" },
+  { P_BZIP3,         "bzip3",         _BZIP3,      "Bzip3",                       "0,16,32,64,128,256,512/b#:level 0 blocksize in Mib{16}" },
 
-  { P_BLOSC_LZ,      "blosc2-lz",      _BLOSC,     "c-blosc2 lz",                 "0/bu#SBDdbst#" }, // b:blocksize size:u1,u2,u4,u8 / Filter1 = S:shuffle B:bitshuffle D:byte delta / filter2 = d:delta b:byte delta s:shuffle  
-  { P_BLOSC_LZ4,     "blosc2-lz4",     _BLOSC,     "c-blosc2 lz4",                "0,1,2,3,4,5,6,7,8,9,10,11,12,-1,-2,-3,-4,-5,-6,-7,-8,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/bu#SBDdbst#" },
-  { P_BLOSC_LZ4HC,   "blosc2-lz4hc",   _BLOSC,     "c-blosc2 lz4hc",              "1,2,3,4,5,6,7,8,9,10,11,12/bu#SBDdbst#" },
-  { P_BLOSC_ZLIB,    "blosc2-zlib",    _BLOSC,     "c-blosc2 zlib-ng",            "1,2,3,4,5,6,7,8,9/bu#SBDdbst#" },
-  { P_BLOSC_ZSTD,    "blosc2-zstd",    _BLOSC,     "c-blosc2 zstd",               "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,-1,-2,-3,-4,-5,-6,-7,-8,-9,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/bu#SBDdbst#" },
+  { P_BLOSC_LZ,      "blosc2-lz",     _BLOSC,      "c-blosc2 lz",                 "0/bu#SBDdbst#" }, // b:blocksize size:u1,u2,u4,u8 / Filter1 = S:shuffle B:bitshuffle D:byte delta / filter2 = d:delta b:byte delta s:shuffle  
+  { P_BLOSC_LZ4,     "blosc2-lz4",    _BLOSC,      "c-blosc2 lz4",                "0,1,2,3,4,5,6,7,8,9,10,11,12,-1,-2,-3,-4,-5,-6,-7,-8,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/bu#SBDdbst#" },
+  { P_BLOSC_LZ4HC,   "blosc2-lz4hc",  _BLOSC,      "c-blosc2 lz4hc",              "1,2,3,4,5,6,7,8,9,10,11,12/bu#SBDdbst#" },
+  { P_BLOSC_ZLIB,    "blosc2-zlib",   _BLOSC,      "c-blosc2 zlib-ng",            "1,2,3,4,5,6,7,8,9/bu#SBDdbst#" },
+  { P_BLOSC_ZSTD,    "blosc2-zstd",   _BLOSC,      "c-blosc2 zstd",               "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,-1,-2,-3,-4,-5,-6,-7,-8,-9,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/bu#SBDdbst#" },
   
-  { P_CHAMELEON,     "chameleon",     _CHAMELEON, "Chameleon",                   "1,2" },
-  { P_CRLZP,         "crlzp",         _CRES,        "CR lzp",                    "0,1,2" },
+  { P_CHAMELEON,     "chameleon",     _CHAMELEON,  "Chameleon",                   "1,2" },
+  { P_CRLZP,         "crlzp",         _CRES,       "CR lzp",                      "0,1,2" },
 
-  { P_CSC,           "csc",           _CSC,       "CSC",                         "1,2,3,4,5" },
-  { P_CLICKHOUSE,    "lz4_ch",        _CLICKHOUSE,"lz4 Clickhouse",              "1,2,3,4,5,6,7,8,9,10,11,12,-1,-2,-3,-4,-5,-6,-7,-8,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/MfsB#" },
+  { P_CSC,           "csc",           _CSC,        "CSC",                         "1,2,3,4,5" },
+  { P_CLICKHOUSE,    "lz4_ch",        _CLICKHOUSE, "lz4 Clickhouse",              "1,2,3,4,5,6,7,8,9,10,11,12,-1,-2,-3,-4,-5,-6,-7,-8,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/MfsB#" },
   
-  { P_DENSITY,       "density",       _DENSITY,   "Density",                     "1,2,3" },
-  { P_DOBOZ,         "doboz",         _DOBOZ,     "Doboz",                       "" },  //crash on windows
+  { P_DENSITY,       "density",       _DENSITY,    "Density",                     "1,2,3" },
+  { P_DOBOZ,         "doboz",         _DOBOZ,      "Doboz",                       "" },  //crash on windows
   
-  { P_FASTLZ,        "fastlz",        _FASTLZ,    "FastLz",                      "1,2" },
-  { P_FLZMA2,        "flzma2",        _FLZMA2,    "Fast-lzma2",                  "0,1,2,3,4,5,6,7,8,9,10,11/mt#" },
+  { P_FASTLZ,        "fastlz",        _FASTLZ,     "FastLz",                      "1,2" },
+  { P_FLZMA2,        "flzma2",        _FLZMA2,     "Fast-lzma2",                  "0,1,2,3,4,5,6,7,8,9,10,11/mt#" },
   
-  { P_GIPFELI,       "gipfeli",       _GIPFELI,   "Gipfeli",                     "" },
-  { P_GLZA,          "glza",          _GLZA,      "glza",                        "" },
-//{ P_GLYD,          "glyd",          _GLYD,      "glyd",                        "0,1,2,3,4,5,6" }, // DEFAULT 0,,FAST 1, TURBO 2, MAX 3, ULTRA 4, COLD 5, MAX_LONG 6 /* max with the 128 MB long-distance matcher
-  { P_GLYD,          "glyd",          _GLYD,      "glyd",                        "0,1,2" },
-  { P_GLYDP,         "glyd_par",      _GLYD,      "glyd parallel",               "0,1,2" },
+  { P_GIPFELI,       "gipfeli",       _GIPFELI,    "Gipfeli",                     "" },
+  { P_GLZA,          "glza",          _GLZA,       "glza",                        "" },
+  { P_GLYD,          "glyd",          _GLYD,       "glyd",                        "0,1,2" },
+  { P_GLYDP,         "glyd_par",      _GLYD,       "glyd parallel",               "0,1,2" },
 
-  { P_HEATSHRINK,    "heatshrink",    _HEATSHRINK,"heatshrink",                  "0,1,2,3,4" },
+  { P_HEATSHRINK,    "heatshrink",    _HEATSHRINK, "heatshrink",                  "0,1,2,3,4" },
   
-  { P_IC,            "ic",            _TURBOPFOR,        "TurboPFor",                   "3,4,5,6,7,8,9,10,11" },
-  { P_IGUANA,        "iguana",        _IGUANA,    "iguana",                      "" },
-  { P_ISA_L,         "igzip",         _ISA_L,     "igzip",                       "0,1,2,3" },
+  { P_IC,            "ic",            _TURBOPFOR,  "TurboPFor",                   "3,4,5,6,7,8,9,10,11" },
+  { P_IGUANA,        "iguana",        _IGUANA,     "iguana",                      "" },
+  { P_ISA_L,         "igzip",         _ISA_L,      "igzip",                       "0,1,2,3" },
   
-  { P_KANZI,         "kanzi",         _KANZI,     "kanzi",                       "0,1,2,3,4,5,6,7,8,9/T#" }, //0:none|none 1:lzx|none 2:dna+lz|huffman 3: 4:text+utf+exe+pack+mm+rolz|none 5:text+utf+bwt+rank+zrlt|ans0 6:text+utf+bwt+srt+zrlt|fpaq 7:lzp+text+utf+bwt+lzp|cm 8:exe+rlt+text+utf+dna|tpaq 9:exe+rlt+text+utf+dna|tpaqx",
+  { P_KANZI,         "kanzi",         _KANZI,      "kanzi",                       "0,1,2,3,4,5,6,7,8,9,10/t#" }, //0:none|none 1:lzx|none 2:dna+lz|huffman 3: 4:text+utf+exe+pack+mm+rolz|none 5:text+utf+bwt+rank+zrlt|ans0 6:text+utf+bwt+srt+zrlt|fpaq 7:lzp+text+utf+bwt+lzp|cm 8:exe+rlt+text+utf+dna|tpaq 9:exe+rlt+text+utf+dna|tpaqx",
   
-  { P_LIB,           "sdefl",         _LIB,       "lib:sdefl/sinfl",             "0,1,2,3,4,6,7,8"},
-  { P_LIBBSC,        "bsc",           _LIBBSC,    "libbsc/bsc",                  "0,3,4,5,6,7,8/H:Hashsize M:Minlen P:Disable preprocessing t:Multithreading e# encoder (e0,e1,e2)"}, // Multithreading w. parameter t
-  { P_LIBBSCC,       "bscqlfc",       _LIBBSC,    "libbsc/bsc",                  "1,2"},
-  { P_LIBDEFLATE,    "libdeflate",    _LIBDEFLATE,"libdeflate",                  "1,2,3,4,5,6,7,8,9,12/dg"},
-  { P_LIBLZF,        "lzf",           _LIBLZF,    "LibLZF",                      "" },
-  { P_LIBLZG,        "lzg",           _LIBLZG,    "LibLzg",                      "1,2,3,4,5,6,7,8,9" }, //"https://gitorious.org/liblzg" BLOCKSIZE must be < 64MB
-  { P_LZRAVEN,       "lzraven",       _LZRAVEN,   "lzraven",                     "" },
-  { P_LIZARD,        "lizard",        _LIZARD,    "Lizard",                      "10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49" },
-  { P_LZ0,           "lz0",           _LZ0,       "lz0",                         "1,2,3,4,5,6,7,8,9" },
-  { P_ZX0,           "zx0",           _ZX0,       "zx0",                         "" },
-  { P_LZ4,           "lz4",           _LZ4,       "Lz4",                         "0,1,2,3,4,5,6,7,8,9,10,11,12,-1,-2,-3,-4,-5,-6,-7,-8,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/t#MfsB#" },
-  { P_LZ4ULTRA,      "lz4ultra",      _LZ4ULTRA,  "Lz4ultra",                    "9,10,11,12/z" },
-  { P_LZAV,          "lzav",          _LZAV,      "lzav",                        "1,2" },
-  { P_LZFSE,         "lzfse",         _LZFSE,     "lzfse",                       "" },  
-  { P_LZFSEA,        "lzfsea",        _LZFSEA,    "lzfsea",                      "" },
-  { P_LZJODY,        "lzjody",        _LZJODY,    "lzjody",                      "" },
-  { P_LZHAM,         "lzham",         _LZHAM,     "Lzham",                       "1,2,3,4/t#:fb#:x#" },
-  { P_LZLIB,         "lzlib",         _LZLIB,     "Lzlib",                       "1,2,3,4,5,6,7,8,9/d#:fb#" },
-  { P_LZMAT,         "lzmat",         _LZMAT,     "Lzmat",                       "" },
-  { P_LZMA,          "lzma",          _LZMA,      "Lzma",                        "0,1,2,3,4,5,6,7,8,9/d#:fb#:lp#:lc#:pb#:a#:mt#" },
-  { P_LZO1b,         "lzo1b",         _LZO,       "Lzo",                         "1,9,99,999" },
-  { P_LZO1c,         "lzo1c",         _LZO,       "Lzo",                         "1,9,99,999" },
-  { P_LZO1f,         "lzo1f",         _LZO,       "Lzo",                         "1,999" },
-  { P_LZO1x,         "lzo1x",         _LZO,       "Lzo",                         "1,11,12,15,999" },
-  { P_LZO1y,         "lzo1y",         _LZO,       "Lzo",                         "1,999" },
-  { P_LZO1z,         "lzo1z",         _LZO,       "Lzo",                         "999" },
-  { P_LZO2a,         "lzo2a",         _LZO,       "Lzo",                         "999" },
-  { P_LZOMA,         "lzoma",         _LZOMA,     "lzoma",                       "1,2,3,4,5,6,7,8,9" },
-  { P_LZSA,          "lzsa",          _LZSA,      "lzsa",                        "9/f#cr" },
-  { P_LZSSE2,        "lzsse2",        _LZSSE,     "lzsse",                       "1,2,3,4,5,6,7,8,9,12,16,17"},
-  { P_LZSSE4,        "lzsse4",        _LZSSE,     "lzsse",                       "0,1,2,3,4,5,6,7,8,9,12,16,17"},
-  { P_LZSSE8,        "lzsse8",        _LZSSE,     "lzsse",                       "0,1,2,3,4,5,6,7,8,9,12,16,17"},
+  { P_LIB,           "sdefl",         _LIB,        "lib:sdefl/sinfl",             "0,1,2,3,4,6,7,8"},
+  { P_LIBBSC,        "bsc",           _LIBBSC,     "libbsc/bsc",                  "0,3,4,5,6,7,8/H:Hashsize M:Minlen P:Disable preprocessing t:Multithreading e# encoder (e0,e1,e2)"}, // Multithreading w. parameter t
+  { P_LIBBSCC,       "bscqlfc",       _LIBBSC,     "libbsc/bsc",                  "1,2"},
+  { P_LIBDEFLATE,    "libdeflate",    _LIBDEFLATE, "libdeflate",                  "1,2,3,4,5,6,7,8,9,12/dg"},
+  { P_LIBLZF,        "lzf",           _LIBLZF,     "LibLZF",                      "" },
+  { P_LIBLZG,        "lzg",           _LIBLZG,     "LibLzg",                      "1,2,3,4,5,6,7,8,9" }, //"https://gitorious.org/liblzg" BLOCKSIZE must be < 64MB
+  { P_LZRAVEN,       "lzraven",       _LZRAVEN,    "lzraven",                     "" },
+  { P_LIZARD,        "lizard",        _LIZARD,     "Lizard",                      "10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49" },
+  { P_LZ0,           "lz0",           _LZ0,        "lz0",                         "1,2,3,4,5,6,7,8,9" },
+  { P_ZX0,           "zx0",           _ZX0,        "zx0",                         "" },
+  { P_LZ4,           "lz4",           _LZ4,        "Lz4",                         "0,1,2,3,4,5,6,7,8,9,10,11,12,-1,-2,-3,-4,-5,-6,-7,-8,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/t#MfsB#" },
+  { P_LZ4ULTRA,      "lz4ultra",      _LZ4ULTRA,   "Lz4ultra",                    "9,10,11,12/z" },
+  { P_LZAV,          "lzav",          _LZAV,       "lzav",                        "1,2" },
+  { P_LZFSE,         "lzfse",         _LZFSE,      "lzfse",                       "" },  
+  { P_LZFSEA,        "lzfsea",        _LZFSEA,     "lzfsea",                      "" },
+  { P_LZJODY,        "lzjody",        _LZJODY,     "lzjody",                      "" },
+  { P_LZHAM,         "lzham",         _LZHAM,      "Lzham",                       "1,2,3,4/t#:fb#:x#" },
+  { P_LZLIB,         "lzlib",         _LZLIB,      "Lzlib",                       "1,2,3,4,5,6,7,8,9/d#:fb#" },
+  { P_LZMAT,         "lzmat",         _LZMAT,      "Lzmat",                       "" },
+  { P_LZMA,          "lzma",          _LZMA,       "Lzma",                        "0,1,2,3,4,5,6,7,8,9/d#:fb#:lp#:lc#:pb#:a#:mt#" },
+  { P_LZO1b,         "lzo1b",         _LZO,        "Lzo",                         "1,9,99,999" },
+  { P_LZO1c,         "lzo1c",         _LZO,        "Lzo",                         "1,9,99,999" },
+  { P_LZO1f,         "lzo1f",         _LZO,        "Lzo",                         "1,999" },
+  { P_LZO1x,         "lzo1x",         _LZO,        "Lzo",                         "1,11,12,15,999" },
+  { P_LZO1y,         "lzo1y",         _LZO,        "Lzo",                         "1,999" },
+  { P_LZO1z,         "lzo1z",         _LZO,        "Lzo",                         "999" },
+  { P_LZO2a,         "lzo2a",         _LZO,        "Lzo",                         "999" },
+  { P_LZOMA,         "lzoma",         _LZOMA,      "lzoma",                       "1,2,3,4,5,6,7,8,9" },
+  { P_LZSA,          "lzsa",          _LZSA,       "lzsa",                        "9/f#cr" },
+  { P_LZSSE2,        "lzsse2",        _LZSSE,      "lzsse",                       "1,2,3,4,5,6,7,8,9,12,16,17"},
+  { P_LZSSE4,        "lzsse4",        _LZSSE,      "lzsse",                       "0,1,2,3,4,5,6,7,8,9,12,16,17"},
+  { P_LZSSE8,        "lzsse8",        _LZSSE,      "lzsse",                       "0,1,2,3,4,5,6,7,8,9,12,16,17"},
 
-  { P_MBROTLI,       "mbrotli",       _MBROTLI,   "mbrotli",                     "0,1,2,3,4,5,6,7,8,9,10,11/d#:V"},
-  { P_MEMLZ,         "memlz",         _MEMLZ,     "memlz",                       "" },
-  { P_MINIZ,         "miniz",         _MINIZ,     "miniz",                       "1,2,3,4,5,6,7,8,9" },
-  { P_MINLZ,         "minlz",         _MINLZ,     "minlz",                       "0,1,2,3,4,5,6,7,8,9" },
-  { P_MINLZC,        "minlzc",        _MINLZ,     "minlz-c",                     "0,1,2,3,4,5,6,7,8,9" },
-  { P_MISA77,        "misa77",        _MISA77,    "misa77",                      "0,1,2,3,4,5,-1" },
-  { P_MSCOMPRESS,    "mscompress",    _MSCOMPRESS,"ms-compress",                 "2,3,4" },
-  { P_MWLZ,          "mwlz",          _MWLZ,      "mwlz",                        "" },
-  { P_MZIP,          "mzip",          _MZIP,      "mzip",                        "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22" },
-  { P_MZSTD,         "mzstd",         _MZSTD,     "mzstd",                       "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,-1,-2,-3,-4,-5,-6,-7,-8,-9,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/d#" },
+  { P_MBROTLI,       "mbrotli",       _MBROTLI,    "mbrotli",                     "0,1,2,3,4,5,6,7,8,9,10,11/d#:V"},
+  { P_MEMLZ,         "memlz",         _MEMLZ,      "memlz",                       "" },
+  { P_MINIZ,         "miniz",         _MINIZ,      "miniz",                       "1,2,3,4,5,6,7,8,9" },
+  { P_MINLZ,         "minlz",         _MINLZ,      "minlz",                       "0,1,2,3,4,5,6,7,8,9" },
+  { P_MINLZC,        "minlzc",        _MINLZ,      "minlz-c",                     "0,1,2,3,4,5,6,7,8,9" },
+  { P_MISA77,        "misa77",        _MISA77,     "misa77",                      "0,1,2,3,4,5,-1" },
+  { P_MSCOMPRESS,    "mscompress",    _MSCOMPRESS, "ms-compress",                 "2,3,4" },
+  { P_MWLZ,          "mwlz",          _MWLZ,       "mwlz",                        "" },
+  { P_MZIP,          "mzip",          _MZIP,       "mzip",                        "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22" },
+  { P_MZSTD,         "mzstd",         _MZSTD,      "mzstd",                       "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,-1,-2,-3,-4,-5,-6,-7,-8,-9,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/d#" },
 
-  { P_NZ1,           "nz1",           _NZ1,       "nz1 nanozip 1",               "" },
+  { P_NZ1,           "nz1",           _NZ1,        "nz1 nanozip 1",               "" },
  
-  { P_ORZ,           "orz",           _ORZ,       "orz",                         "0,1,2" },
-  { P_OPENZL_U8,     "openzl_u8",     _OPENZL,    "openzl u8",                   "" },
-  { P_OPENZL_I8,     "openzl_i8",     _OPENZL,    "openzl i8",                   "" },
-  { P_OPENZL_U16,    "openzl_le_u16", _OPENZL,    "openzl u16",                  "" },
-  { P_OPENZL_I16,    "openzl_le_i16", _OPENZL,    "openzl i16",                  "" },
-  { P_OPENZL_U32,    "openzl_le_u32", _OPENZL,    "openzl u32",                  "" },
-  { P_OPENZL_I32,    "openzl_le_i32", _OPENZL,    "openzl i32",                  "" },
-  { P_OPENZL_U64,    "openzl_le_u64", _OPENZL,    "openzl u64",                  "" },
-  { P_OPENZL_I64,    "openzl_le_i64", _OPENZL,    "openzl i64",                  "" },
-  { P_OPENZL_SERIAL, "openzl_serial", _OPENZL,    "openzl serial",               "" },
-  { P_OPENZL_GENERIC,"openzl_generic",_OPENZL,    "openzl generic",              "" },
-  { P_OPENZL_ZSTD,   "openzl_zstd",   _OPENZL,    "openzl zstd",                 "1,2,3,4,5,6,8,10,12,14,16,18,20,22,-1,-2,-3,-4,-5,-6,-7,-8,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99" },
-  { P_OPENZL_LZ4,    "openzl_lz4",    _OPENZL,    "openzl lz4",                  "1,2,3,4,5,6,7,8,9,10,11,12,-1,-2,-3,-4,-5,-6,-7,-8,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99" }, 
-  { P_OPENZL_TP,     "openzl_tp",     _OPENZL,    "openzl transpose",            "2,4,8" },
-  { P_OPENZL_CSV,    "openzl_csv",    _OZLCSV,    "openzl csv",                  "1,2,3,4,5,6,7,8,9 / b#:blocksize in MiB W:Without header s#:separator N:Null aware" },
-  { P_PCODECI8,      "pcodec_i8",     _PCODEC,    "pcodec_i8",                   "0,1,2,3,4,5,6,7,8,9,10,11,12" },
-  { P_PCODECU8,      "pcodec_u8",     _PCODEC,    "pcodec_u8",                   "0,1,2,3,4,5,6,7,8,9,10,11,12" },
-  { P_PCODECI16,     "pcodec_i16",    _PCODEC,    "pcodec_i16",                  "0,1,2,3,4,5,6,7,8,9,10,11,12" },
-  { P_PCODECU16,     "pcodec_u16",    _PCODEC,    "pcodec_u16",                  "0,1,2,3,4,5,6,7,8,9,10,11,12" },
-  { P_PCODECF16,     "pcodec_f16",    _PCODEC,    "pcodec_f16",                  "0,1,2,3,4,5,6,7,8,9,10,11,12" },
-  { P_PCODECI32,     "pcodec_i32",    _PCODEC,    "pcodec_i32",                  "0,1,2,3,4,5,6,7,8,9,10,11,12" },
-  { P_PCODECU32,     "pcodec_u32",    _PCODEC,    "pcodec_u32",                  "0,1,2,3,4,5,6,7,8,9,10,11,12" },
-  { P_PCODECF32,     "pcodec_f32",    _PCODEC,    "pcodec_f32",                  "0,1,2,3,4,5,6,7,8,9,10,11,12" },
-  { P_PCODECI64,     "pcodec_i64",    _PCODEC,    "pcodec_i64",                  "0,1,2,3,4,5,6,7,8,9,10,11,12" },
-  { P_PCODECU64,     "pcodec_u64",    _PCODEC,    "pcodec_u64",                  "0,1,2,3,4,5,6,7,8,9,10,11,12" },
-  { P_PCODECF64,     "pcodec_f64",    _PCODEC,    "pcodec_f64",                  "0,1,2,3,4,5,6,7,8,9,10,11,12" },
-  { P_PHAZ,          "phaz",          _PHAZ,      "PivCo-Huffman/zstd",          "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22" },  // level = zstd level
-  { P_PITHY,         "pithy",         _PITHY,     "Pithy",                       "0,1,2,3,4,5,6,7,8,9" }, 
-  { P_PULSAR,        "pulsar",        _PULSAR,    "pulsar",                      "" },
-  { P_PYSAP,         "sap",           _PYSAP,     "sap",                         "0,1,2" },
+  { P_ORZ,           "orz",           _ORZ,        "orz",                         "0,1,2" },
+  { P_OPENZL_U8,     "openzl_u8",     _OPENZL,     "openzl u8",                   "" },
+  { P_OPENZL_I8,     "openzl_i8",     _OPENZL,     "openzl i8",                   "" },
+  { P_OPENZL_U16,    "openzl_le_u16", _OPENZL,     "openzl u16",                  "" },
+  { P_OPENZL_I16,    "openzl_le_i16", _OPENZL,     "openzl i16",                  "" },
+  { P_OPENZL_U32,    "openzl_le_u32", _OPENZL,     "openzl u32",                  "" },
+  { P_OPENZL_I32,    "openzl_le_i32", _OPENZL,     "openzl i32",                  "" },
+  { P_OPENZL_U64,    "openzl_le_u64", _OPENZL,     "openzl u64",                  "" },
+  { P_OPENZL_I64,    "openzl_le_i64", _OPENZL,     "openzl i64",                  "" },
+  { P_OPENZL_SERIAL, "openzl_serial", _OPENZL,     "openzl serial",               "" },
+  { P_OPENZL_GENERIC,"openzl_generic",_OPENZL,     "openzl generic",              "" },
+  { P_OPENZL_ZSTD,   "openzl_zstd",   _OPENZL,     "openzl zstd",                 "1,2,3,4,5,6,8,10,12,14,16,18,20,22,-1,-2,-3,-4,-5,-6,-7,-8,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99" },
+  { P_OPENZL_LZ4,    "openzl_lz4",    _OPENZL,     "openzl lz4",                  "1,2,3,4,5,6,7,8,9,10,11,12,-1,-2,-3,-4,-5,-6,-7,-8,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99" }, 
+  { P_OPENZL_TP,     "openzl_tp",     _OPENZL,     "openzl transpose",            "2,4,8" },
+  { P_OPENZL_CSV,    "openzl_csv",    _OZLCSV,     "openzl csv",                  "1,2,3,4,5,6,7,8,9 / b#:blocksize in MiB W:Without header s#:separator N:Null aware" },
+  { P_PCODECI8,      "pcodec_i8",     _PCODEC,     "pcodec_i8",                   "0,1,2,3,4,5,6,7,8,9,10,11,12" },
+  { P_PCODECU8,      "pcodec_u8",     _PCODEC,     "pcodec_u8",                   "0,1,2,3,4,5,6,7,8,9,10,11,12" },
+  { P_PCODECI16,     "pcodec_i16",    _PCODEC,     "pcodec_i16",                  "0,1,2,3,4,5,6,7,8,9,10,11,12" },
+  { P_PCODECU16,     "pcodec_u16",    _PCODEC,     "pcodec_u16",                  "0,1,2,3,4,5,6,7,8,9,10,11,12" },
+  { P_PCODECF16,     "pcodec_f16",    _PCODEC,     "pcodec_f16",                  "0,1,2,3,4,5,6,7,8,9,10,11,12" },
+  { P_PCODECI32,     "pcodec_i32",    _PCODEC,     "pcodec_i32",                  "0,1,2,3,4,5,6,7,8,9,10,11,12" },
+  { P_PCODECU32,     "pcodec_u32",    _PCODEC,     "pcodec_u32",                  "0,1,2,3,4,5,6,7,8,9,10,11,12" },
+  { P_PCODECF32,     "pcodec_f32",    _PCODEC,     "pcodec_f32",                  "0,1,2,3,4,5,6,7,8,9,10,11,12" },
+  { P_PCODECI64,     "pcodec_i64",    _PCODEC,     "pcodec_i64",                  "0,1,2,3,4,5,6,7,8,9,10,11,12" },
+  { P_PCODECU64,     "pcodec_u64",    _PCODEC,     "pcodec_u64",                  "0,1,2,3,4,5,6,7,8,9,10,11,12" },
+  { P_PCODECF64,     "pcodec_f64",    _PCODEC,     "pcodec_f64",                  "0,1,2,3,4,5,6,7,8,9,10,11,12" },
+  { P_PHAZ,          "phaz",          _PHAZ,       "PivCo-Huffman/zstd",          "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22" },  // level = zstd level
+  { P_PITHY,         "pithy",         _PITHY,      "Pithy",                       "0,1,2,3,4,5,6,7,8,9" }, 
+  { P_PULSAR,        "pulsar",        _PULSAR,     "pulsar",                      "" },
+  { P_PYSAP,         "sap",           _PYSAP,      "sap",                         "0,1,2" },
   
-  { P_QUICKLZ,       "quicklz",       _QUICKLZ,   "Quicklz",                     "1,2,3" },
+  { P_QUICKLZ,       "quicklz",       _QUICKLZ,    "Quicklz",                     "1,2,3" },
   
-  { P_FIRETRAIL,     "firetrail",     _FIRETRAIL, "firetrail",                   "0,1,-1"},
-  { P_SHRINKER,      "shrinker",      _SHRINKER,  "Shrinker",                    "", 0, (1<<26) },
-  { P_SHOCO,         "shoco",         _SHOCO,     "Shoco",                       "" },
-  { P_LIBSLZ,        "slz",           _LIBSLZ,    "libslz",                      "1,2,3,4" },
-  { P_SMAZ,          "smaz",          _SMAZ,      "smaz",                        "" },
-  { P_SNAPPY,        "snappy",        _SNAPPY,    "Snappy",                      ""  },
-  { P_SNAPPY_C,      "snappy_c",      _SNAPPY_C,  "Snappy-c",                    "" },
-  { P_SMALLZ4,       "smallz4",       _SMALLZ4,   "SmalLz4",                     "6,7,8,9,10,11,12/z" },
-  { P_SZSTD,         "szstd",         _SZSTD,     "szstd",                       "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,-1,-2,-3,-4,-5,-6,-7,-8,-9,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/d#" },
+  { P_FIRETRAIL,     "firetrail",     _FIRETRAIL,  "firetrail",                   "0,1,-1"},
+  { P_SHRINKER,      "shrinker",      _SHRINKER,   "Shrinker",                    "", 0, (1<<26) },
+  { P_SHOCO,         "shoco",         _SHOCO,      "Shoco",                       "" },
+  { P_LIBSLZ,        "slz",           _LIBSLZ,     "libslz",                      "1,2,3,4" },
+  { P_SMAZ,          "smaz",          _SMAZ,       "smaz",                        "" },
+  { P_SNAPPY,        "snappy",        _SNAPPY,     "Snappy",                      ""  },
+  { P_SNAPPY_C,      "snappy_c",      _SNAPPY_C,   "Snappy-c",                    "" },
+  { P_SMALLZ4,       "smallz4",       _SMALLZ4,    "SmalLz4",                     "6,7,8,9,10,11,12/z" },
+  { P_SZSTD,         "szstd",         _SZSTD,      "szstd",                       "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,-1,-2,-3,-4,-5,-6,-7,-8,-9,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/d#" },
   
-  { P_TAMP,          "tamp",          _TAMP,      "tamp",                        "8,9,10,11,12,13,14,15" },
-  { P_TCOBS,         "tcobs",         _TCOBS,     "tcobs",                       "" },
-  { P_TINYUZ,        "tinyuz",        _TINYUZ,    "tinyuz",                      "0,1,2,3,4" },
-  { P_TORNADO,       "tornado",       _TORNADO,   "Tornado",                     "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16" },
-  { P_TOVYCT,        "tvct",          _TOVYCT,    "tovyCT",                      "" },
-  { P_TSQ,           "tsq",           _TSQ,       "turbosqueeze",                "0,1,2,3,4,5,6,7" },
+  { P_TAMP,          "tamp",          _TAMP,       "tamp",                        "8,9,10,11,12,13,14,15" },
+  { P_TCOBS,         "tcobs",         _TCOBS,      "tcobs",                       "" },
+  { P_TINYUZ,        "tinyuz",        _TINYUZ,     "tinyuz",                      "0,1,2,3,4" },
+  { P_TORNADO,       "tornado",       _TORNADO,    "Tornado",                     "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16" },
+  { P_TOVYCT,        "tvct",          _TOVYCT,     "tovyCT",                      "" },
+  { P_TSQ,           "tsq",           _TSQ,        "turbosqueeze",                "0,1,2,3,4,5,6,7" },
   
-  { P_UNISHOX2,      "unishox2",      _UNISHOX2,  "unishox2",                    "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16" },
-  { P_UNISHOX3,      "unishox3",      _UNISHOX3,  "unishox3",                    "" },
+  { P_UNISHOX2,      "unishox2",      _UNISHOX2,   "unishox2",                    "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16" },
+  { P_UNISHOX3,      "unishox3",      _UNISHOX3,   "unishox3",                    "" },
   
-  { P_WFLZ,          "wflz",          _WFLZ,      "wfLZ",                        "1,2" },
-  { P_WLZ4,          "wlz4",          _WZIP,      "wlz4",                        "" },
-  { P_WLZ4FAST,      "wlz4fast",      _WZIP,      "wlz4",                        "1,2,3,4,5,6,7,8,9,10,12,16,20,24,32,48,64,99" },
-  { P_WLZ4HC,        "wlz4hc",        _WZIP,      "wlz4",                        "0,1,2,3,4,5,6,7,8,9,10,11,12" },
-  { P_WZIP,          "wzip",          _WZIP,      "wzip",                        "0,1,2,3,4,5,6,7,8,9,10,11,12,13/t#" },
+  { P_WFLZ,          "wflz",          _WFLZ,       "wfLZ",                        "1,2" },
+  { P_WLZ4,          "wlz4",          _WZIP,       "wlz4",                        "" },
+  { P_WLZ4FAST,      "wlz4fast",      _WZIP,       "wlz4",                        "1,2,3,4,5,6,7,8,9,10,12,16,20,24,32,48,64,99" },
+  { P_WLZ4HC,        "wlz4hc",        _WZIP,       "wlz4",                        "0,1,2,3,4,5,6,7,8,9,10,11,12" },
+  { P_WZIP,          "wzip",          _WZIP,       "wzip",                        "0,1,2,3,4,5,6,7,8,9,10,11,12,13/t#" },
   
-  { P_XPACK,         "xpack",         _XPACK,     "xpack",                       "1,2,3,4,5,6,7,8,9" },
-  { P_XZ,            "xz",            _XZ,        "xz",                          "0,1,2,3,4,5,6,7,8,9/d#:fb#:lp#:lc#:pb#:a#:mt#" },
+  { P_XPACK,         "xpack",         _XPACK,      "xpack",                       "1,2,3,4,5,6,7,8,9" },
+  { P_XZ,            "xz",            _XZ,         "xz",                          "0,1,2,3,4,5,6,7,8,9/d#:fb#:lp#:lc#:pb#:a#:mt#" },
   
-  { P_YALZ77,        "yalz77",        _YALZ77,    "Yalz77",                      "1,6,12" },
-  { P_YAPPY,         "yappy",         _YAPPY,     "Yappy",                       "" },//crash windows
+  { P_YALZ77,        "yalz77",        _YALZ77,     "Yalz77",                      "1,6,12" },
+  { P_YAPPY,         "yappy",         _YAPPY,      "Yappy",                       "" },//crash windows
 
   
-  { P_ZLIB,          "zlib",          _ZLIB,      "zlib",                        "1,2,3,4,5,6,7,8,9" },
-  { P_ZLIB_NG,       "zlib-ng",       _ZLIB_NG,   "zlib-ng",                     "1,2,3,4,5,6,7,8,9" },
-  { P_ZLIB_RS,       "zlib-rs",       _ZLIB_RS,   "zlib-rs",                     "1,2,3,4,5,6,7,8,9" },
-  { P_ZLIB_TURBO,    "zlib-turbo",    _ZLIB_TURBO,"zlib-turbo",                  "1,2,3,4,5,6,7,8,9,10,11,12/t#" },
-  { P_ZLING,         "zling",         _ZLING,     "Libzling",                    "0,1,2,3,4" },
-  { P_ZOPFLI,        "zopfli",        _ZOPFLI,    "zopfli",                      ""},
-  { P_ZSTD,          "zstd",          _ZSTD,      "zstd",                        "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,-1,-2,-3,-4,-5,-6,-7,-8,-9,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/d#" },
-  { P_ZXC,           "zxc",           _ZXC,       "zxc",                         "1,2,3,4,5,6,7" },
-  { P_ZPAQ,          "zpaq",          _ZPAQ,      "libzpaq",                     "0,1,2,3,4,5" }, // multithreading with lev 2 or 3
+  { P_ZLIB,          "zlib",          _ZLIB,       "zlib",                        "1,2,3,4,5,6,7,8,9" },
+  { P_ZLIB_NG,       "zlib-ng",       _ZLIB_NG,    "zlib-ng",                     "1,2,3,4,5,6,7,8,9" },
+  { P_ZLIB_RS,       "zlib-rs",       _ZLIB_RS,    "zlib-rs",                     "1,2,3,4,5,6,7,8,9" },
+  { P_ZLIB_TURBO,    "zlib-turbo",    _ZLIB_TURBO, "zlib-turbo",                  "1,2,3,4,5,6,7,8,9,10,11,12/t#" },
+  { P_ZLING,         "zling",         _ZLING,      "Libzling",                    "0,1,2,3,4" },
+  { P_ZOPFLI,        "zopfli",        _ZOPFLI,     "zopfli",                      ""},
+  { P_ZSTD,          "zstd",          _ZSTD,       "zstd",                        "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,-1,-2,-3,-4,-5,-6,-7,-8,-9,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/d#" },
+  { P_ZXC,           "zxc",           _ZXC,        "zxc",                         "1,2,3,4,5,6,7" },
+  { P_ZPAQ,          "zpaq",          _ZPAQ,       "libzpaq",                     "0,1,2,3,4,5" }, // multithreading with lev 2 or 3
 
 //------------------------------------------------------------------
-  { P_MCPY,          "imemcpy",     _MEMCPY,    "inline memcpy",                 "" },
-  { P_LMCPY,         "memcpy",      _MEMCPY,    "library memcpy",                "" },
-  { P_AOM,           "AOM",         _AOM,       "AV1 Entropy coder",             ""},
-  { P_DAALA,         "Daala",       _DAALA,     "DAALA Entropy Coder",           ""},
-  { P_BCMEC,         "bcmec",       _BCM,       "bcm Entropy Coder",             "" },
-  { P_FPC,           "fpc",         _FPC,       "Fast Prefix Coder",             "0,8,9,10,11,12,16,32,48,63" },
-  { P_FREQTAB,       "freqtab",     _FREQTAB,   "FreqTable v2.E. shelwien",      "" },
-  { P_FSC,           "fsc",         _FSC,       "Finite State Coder",            "", E_ANS },
-  { P_FSE,           "fse",         _FSE,       "Finite State Entropy",          "", E_ANS },
-  { P_FSEH,          "fsehuf",      _FSEHUF,    "Zstd Huffman Coding",           "", E_HUF },
-  { P_FPAQC,         "fpaqc",       _FPAQC,     "Asymmetric Binary Coder",       "" },
-  { P_SHRC,          "fpaq0p_sh",   _SHRC,      "Bitwise RC",                    "" },
-  { P_SHRCV,         "vecrc_sh",    _VECRC,     "Bitwise vector RC",             "" },
-  { P_FASTHF,        "FastHF",      _FASTHF,    "Fast HF",                       "" },
-  { P_FASTARI,       "FastAri",     _FASTARI,   "FastAri",                       "" },
-  { P_FASTAC,        "FastAC",      _FASTAC,    "Fast AC",                       "" },
-  { P_GANSR,         "rygrans",     _GANS,      "Ryg rANS",                      "", E_ANS },
-  { P_GANSW,         "rygranssse",  _GANS,      "Ryg rANS",                      "", E_ANS },
-  { P_JAC,           "arith_static",_JAC,       "Range Coder/J.Bonfield",        "", E_ANS},
-  { P_FQZ0,          "fqz0",        _FQZ0,      "FQZ/PPMD Range Coder",          ""},
-  { P_MARLIN,        "Marlin",      _MARLIN,    "Marlin Entropy coder",          ""},
-  { P_NIBRANS,       "nibrans",     _NIBRANS,   "nibrans",                       ""},
-  { P_OODLE,         "oodle",       _OODLE,     "Oodle 8:Kraken 9:Mermaid 11:Selkie 12:Hydra 13:Leviathan", "01,02,03,04,05,06,07,08,09,11,12,13,14,15,16,17,18,19,21,22,23,24,25,26,27,28,29,41,42,43,44,45,46,47,48,49,51,52,53,54,55,56,57,58,59,61,62,63,64,65,66,67,68,69,71,72,73,74,75,76,77,78,79,81,82,83,84,85,86,87,88,89,-81,-82,-83,91,92,93,94,95,96,97,98,99,-91,-92,-93,101,102,103,104,105,106,107,108,109,111,112,113,114,115,116,117,118,119,-111,-112,-113,121,122,123,124,125,126,127,128,129,131,132,133,134,135,136,137,138,139" },
-  { P_OODLE_HUF,     "oodle_huf",   _OODLE_EC,  "Oodle Huffman/tans",            "", E_HUF },
-  { P_OODLE_ANS,     "oodle_tans",  _OODLE_EC,  "Oodle tans",                    "", E_ANS },
-  { P_PIVCOHUF,      "pivco",       _PIVCOHUF,  "PivCo-Huffman",                 "0,1", E_HUF },  // 0=PH, 1=PHA (ANS-gated bitmaps)
-  { P_POLHF,         "polar",       _POLHF,     "Polar Codes",                   "" },
-  { P_PPMDEC,        "ppmdec",      _PPMDEC,    "PPMD Range Coder",              ""},
-  { P_RECIPARITH,    "recip_arith", _RECIPARITH,"recip arith",                   "" },
-  { P_RGC,           "rgc",         _RGC,       "rgc entropy coder",             "" },
-  { P_SSERC,        "sserc",       _SSERC,     "sserangecoder",                  "", E_ANS },
-  { P_SUBOTIN,      "subotin",     _SUBOTIN,   "subotin RC",                     "" },
-  { P_TORNADOHF,    "tornado_huff",_TORNADO,   "Tornado Huf",                    "" },
-  { P_TURBORC,      "TurboRC",     _TURBORC,   "Turbo Range Coder",              "1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20,56,90,100,101/e#s" }, 
-  { P_ZLIBH,        "zlibh",       _ZLIB,      "zlib Huffmann",                  "8,9,10,11,12,13,14,15,16,32" },
-  { P_ZRLE,         "zlibrle",     _ZLIB,      "zlib rle",                       "" },
+  { P_MCPY,          "imemcpy",       _MEMCPY,     "inline memcpy",               "" },
+  { P_LMCPY,         "memcpy",        _MEMCPY,     "library memcpy",              "" },
+  { P_AOM,           "AOM",           _AOM,        "AV1 Entropy coder",           ""},
+  { P_DAALA,         "Daala",         _DAALA,      "DAALA Entropy Coder",         ""},
+  { P_BCMEC,         "bcmec",         _BCM,        "bcm Entropy Coder",           "" },
+  { P_FPC,           "fpc",           _FPC,        "Fast Prefix Coder",           "0,8,9,10,11,12,16,32,48,63" },
+  { P_FREQTAB,       "freqtab",       _FREQTAB,    "FreqTable v2.E. shelwien",    "" },
+  { P_FSC,           "fsc",           _FSC,        "Finite State Coder",          "", E_ANS },
+  { P_FSE,           "fse",           _FSE,        "Finite State Entropy",        "", E_ANS },
+  { P_FSEH,          "fsehuf",        _FSEHUF,     "Zstd Huffman Coding",         "", E_HUF },
+  { P_FPAQC,         "fpaqc",         _FPAQC,      "Asymmetric Binary Coder",     "" },
+  { P_SHRC,          "fpaq0p_sh",     _SHRC,       "Bitwise RC",                  "" },
+  { P_SHRCV,         "vecrc_sh",      _VECRC,      "Bitwise vector RC",           "" },
+  { P_FASTHF,        "FastHF",        _FASTHF,     "Fast HF",                     "" },
+  { P_FASTARI,       "FastAri",       _FASTARI,    "FastAri",                     "" },
+  { P_FASTAC,        "FastAC",        _FASTAC,     "Fast AC",                     "" },
+  { P_GANSR,         "rygrans",       _GANS,       "Ryg rANS",                    "", E_ANS },
+  { P_GANSW,         "rygranssse",    _GANS,       "Ryg rANS",                    "", E_ANS },
+  { P_JAC,           "arith_static",  _JAC,        "Range Coder/J.Bonfield",      "", E_ANS},
+  { P_FQZ0,          "fqz0",          _FQZ0,       "FQZ/PPMD Range Coder",        ""},
+  { P_MARLIN,        "Marlin",        _MARLIN,     "Marlin Entropy coder",        ""},
+  { P_NIBRANS,       "nibrans",       _NIBRANS,    "nibrans",                     ""},
+  { P_OODLE,         "oodle",         _OODLE,      "Oodle 8:Kraken 9:Mermaid 11:Selkie 12:Hydra 13:Leviathan", "01,02,03,04,05,06,07,08,09,11,12,13,14,15,16,17,18,19,21,22,23,24,25,26,27,28,29,41,42,43,44,45,46,47,48,49,51,52,53,54,55,56,57,58,59,61,62,63,64,65,66,67,68,69,71,72,73,74,75,76,77,78,79,81,82,83,84,85,86,87,88,89,-81,-82,-83,91,92,93,94,95,96,97,98,99,-91,-92,-93,101,102,103,104,105,106,107,108,109,111,112,113,114,115,116,117,118,119,-111,-112,-113,121,122,123,124,125,126,127,128,129,131,132,133,134,135,136,137,138,139" },
+  { P_OODLE_HUF,     "oodle_huf",     _OODLE_EC,   "Oodle Huffman/tans",          "", E_HUF },
+  { P_OODLE_ANS,     "oodle_tans",    _OODLE_EC,   "Oodle tans",                  "", E_ANS },
+  { P_PIVCOHUF,      "pivco",         _PIVCOHUF,   "PivCo-Huffman",               "0,1", E_HUF },  // 0=PH, 1=PHA (ANS-gated bitmaps)
+  { P_POLHF,         "polar",         _POLHF,      "Polar Codes",                 "" },
+  { P_PPMDEC,        "ppmdec",        _PPMDEC,     "PPMD Range Coder",            ""},
+  { P_RECIPARITH,    "recip_arith",   _RECIPARITH, "recip arith",                 "" },
+  { P_RGC,           "rgc",           _RGC,        "rgc entropy coder",           "" },
+  { P_SSERC,        "sserc",          _SSERC,      "sserangecoder",               "", E_ANS },
+  { P_SUBOTIN,      "subotin",        _SUBOTIN,    "subotin RC",                  "" },
+  { P_TORNADOHF,    "tornado_huff",   _TORNADO,    "Tornado Huf",                 "" },
+  { P_TURBORC,      "TurboRC",        _TURBORC,    "Turbo Range Coder",           "1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20,56,90,100,101/e#s" }, 
+  { P_ZLIBH,        "zlibh",          _ZLIB,       "zlib Huffmann",               "8,9,10,11,12,13,14,15,16,32" },
+  { P_ZRLE,         "zlibrle",        _ZLIB,       "zlib rle",                    "" },
 
   //---- Encoding ------
-  { P_RLES,         "srle",        _TURBORLE,  "TurboRLE ESC",                   "0,8,16,32,64" },
-  { P_RLET,         "trle",        _TURBORLE,  "TurboRLE",                       "" },
-  { P_RLEM,         "mrle",        _MRLE,      "Mespostine RLE",                 "" },
+  { P_RLES,         "srle",           _TURBORLE,   "TurboRLE ESC",                "0,8,16,32,64" },
+  { P_RLET,         "trle",           _TURBORLE,   "TurboRLE",                    "" },
+  { P_RLEM,         "mrle",           _MRLE,       "Mespostine RLE",              "" },
 
-  { P_HRLELE,       "hrlele",      _HRLE,      "Hypersonic-RLE rle8_low_entropy","8" },
-  { P_HRLEM,        "hrlem",       _HRLE,      "Hypersonic-RLE rle8m",           "8/S#:subsection" },
-  { P_HRLE,         "hrle",        _HRLE,      "Hypersonic-RLE rle8_single/rle8_multi", "8,16,24,32,48,64/s:single" },
-  { P_HRLESH,       "hrlesh",      _HRLE,      "Hypersonic-RLE rle8_sh",         "8" },
-  { P_HRLEMMTF,     "hrlemmtf",    _HRLE,      "Hypersonic-RLE rle8_mmtf128",    "128" },
-  /*{ P_HRLEXMMTF,    "hrlexmmtf",   _HRLE,      "8 bit RLE",               "128,256" },
-  { P_HRLEU,        "hrleu",       _HRLE,      "8 bit RLE",               "8/s:single)" },*/
+  { P_HRLELE,       "hrlele",         _HRLE,       "Hypersonic-RLE rle8_low_entropy","8" },
+  { P_HRLEM,        "hrlem",          _HRLE,       "Hypersonic-RLE rle8m",        "8/S#:subsection" },
+  { P_HRLE,         "hrle",           _HRLE,       "Hypersonic-RLE rle8s/rle8m",  "8,16,24,32,48,64/s:single" },
+  { P_HRLESH,       "hrlesh",         _HRLE,       "Hypersonic-RLE rle8_sh",      "8" },
+  { P_HRLEMMTF,     "hrlemmtf",       _HRLE,       "Hypersonic-RLE rle8_mmtf128", "128" },
+  /*{ P_HRLEXMMTF,    "hrlexmmtf",   _HRLE,        "8 bit RLE",               "128,256" },
+  { P_HRLEU,        "hrleu",       _HRLE,          "8 bit RLE",               "8/s:single)" },*/
 
   //----- Transform -----
-  { P_DIVBWT,       "divbwt",      _DIVBWT,    "bwt libdivsufsort","" },
-  { P_LIBBSCBWT,    "bscbwt",      _LIBBSC,    "bwt libbsc",                     "0" },
-  { P_LIBBSCLZP,    "bsclzp",      _LIBBSC,    "lzp libbsc",                     "0" },
-  { P_ST,           "st",          _LIBBSC,    "st  libbsc",                     "3,4,5,6,7,8" },
-  { P_BRC,          "brc",         _BRC,       "Behemoth-Rank-Coding",           "0,1" },
+  { P_DIVBWT,       "divbwt",         _DIVBWT,     "bwt libdivsufsort",           "" },
+  { P_LIBBSCBWT,    "bscbwt",         _LIBBSC,     "bwt libbsc",                  "0" },
+  { P_LIBBSCLZP,    "bsclzp",         _LIBBSC,     "lzp libbsc",                  "0" },
+  { P_ST,           "st",             _LIBBSC,     "st  libbsc",                  "3,4,5,6,7,8" },
+  { P_BRC,          "brc",            _BRC,        "Behemoth-Rank-Coding",        "0,1" },
 //{ P_MYCODEC,   "mycodec",     _MYCODEC,  "0",        "My codec",             "           ",      "",        "" },   // Example for your codec
     #ifdef _LZ
   #include "../lz/x/beplugr.h"
@@ -2826,7 +2824,6 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
         case 1: return glyd_compress_max_parallel(  (const uint8_t*)in, inlen, out, outsize);
         case 2: return glyd_compress_ultra_parallel((const uint8_t*)in, inlen, out, outsize);
       }
-    //case P_GLYD: { uint8_t *pout; size_t cs=0; glyd_compress2((const uint8_t*)in, inlen, lev, 0, threads, &pout, &cs); return cs; 
       #endif
 
 //=== H =============================================================================================================================
