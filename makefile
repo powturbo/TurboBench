@@ -347,13 +347,14 @@ ifneq ($(if $(wildcard firetrail/.),$(if $(filter 0,$(FIRETRAIL)),,1)),)
 ifneq ($(OS), Windows)
 ifneq ($(OS), Darwin)
 ifneq ($(ARCH), riscv64)
-PLG_FLAGS+=-D_FIRETRAIL
+PLG_FLAGS+=-D_FIRETRAIL -I$(BUILD)/firetrail/include
 FIRETRAIL_SRCS := $(wildcard firetrail/src/algorihms/*.zig) $(wildcard firetrail/src/*.zig) $(wildcard firetrail/*.zig)   
-FIRETRAIL_LIB=firetrail/zig-out/lib/libfiretrail.a
+FIRETRAIL_LIB  := $(BUILD)/firetrail/lib/libfiretrail.a
 $(FIRETRAIL_LIB): $(FIRETRAIL_SRCS)
-	cd firetrail && zig build --release=fast
-#	cd firetrail && zig build-lib -O ReleaseFast -femit-bin=libfiretrail.a src/root.zig -lc
-LIBS+=$(FIRETRAIL_LIB)
+	@mkdir -p $(dir $(FIRETRAIL_LIB))
+	cd firetrail && zig build --release=fast -p $(abspath $(BUILD)/firetrail)
+
+LIBS += $(FIRETRAIL_LIB)
 endif
 endif
 endif
