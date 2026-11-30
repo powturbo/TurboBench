@@ -827,27 +827,6 @@ endif
 endif
 
 #--- P --------------------------------------------------------------------------------------------------------------------
-ifneq ($(wildcard pulsar-best_RUST/.),)
-HAVE_CARGO := $(shell command -v cargo >/dev/null 2>&1 && echo 1 || echo 0)
-ifeq ($(HAVE_CARGO),1)
-PLG_FLAGS+=-D_PULSAR
-PULSAR_DIR := pulsar-best
-PULSAR_BDIR := $(BUILD)/$(PULSAR_DIR)
-PULSAR_SRCS := $(shell find $(PULSAR_DIR)/src -type f -name '*.rs' -o -name '*.toml' )
-PULSAR_LIB := $(PULSAR_BDIR)/release/libpulsar.a 
-#  LDFLAGS += -L$(PULSAR_DIR)target/release -lpulsar -ldl -lpthread -lm
-$(PULSAR_LIB): $(PULSAR_SRCS)
-	mkdir -p $(PULSAR_BDIR) 
-	cargo rustc --manifest-path $(PULSAR_DIR)/Cargo.toml --lib --crate-type=staticlib --release --target-dir $(PULSAR_BDIR) -- --print=native-static-libs
-#cargo rustc --crate-type=$(DENSITY_BUILD_TYPE) --release -- --print=native-static-libs
-#	cd $(PULSAR_DIR) && cargo rustc --lib --crate-type=staticlib --release --target-dir $(PULSAR_BDIR) -- --print=native-static-libs
-LIBS += $(PULSAR_LIB)
-LDFLAGS+=-Wl,--allow-multiple-definition 
-else
-  $(info Cargo not found – skipping Pulsar build)
-endif
-endif
-
 #--- R ------------------------------------------------------------------------------------------------------------------
 ifneq ($(RUST), 0) #### Rust static library (ruststatic) 
 ifeq ($(OS), Linux)
@@ -1010,7 +989,7 @@ RC_DIR  := Turbo-Range-Coder
 ifneq ($(wildcard ../Turbo-Range-Coder/.),)
 RC_DIR  := ../Turbo-Range-Coder
 endif
-RC_SRCS := $(addprefix $(RC_DIR)/, $(shell cd $(RC_DIR) && find . -type f \( -name '*.[ch]' \) | sed 's|^\./||'))
+RC_SRCS := $(wildcard $(RC_DIR)/*.[ch]) $(wildcard $(RC_DIR)/include_/*.h) 
 RC_BDIR := $(BUILD)/Turbo-Range-Coder
 RC_LIB  := $(RC_BDIR)/librc.a 
 $(RC_LIB): $(RC_SRCS)
@@ -1044,7 +1023,7 @@ endif
 #--- X --------------------------------------------------------------------------------------------------------------------
 ifneq ($(if $(wildcard xz/.),$(if $(filter 0,$(XZ)),,1)),)
 PLG_FLAGS += -D_XZ
-XZ_SRCS := $(shell find xz/src/liblzma -type f -name '*.[c]' -o -name '*.cpp' -o -name '*.cc')
+XZ_SRCS := $(wildcard xz/src/*/*.[ch])  $(wildcard xz/src/liblzma/*/*.[ch]) 
 XZ_LIB = $(BUILD)/xz/liblzma.a
 ifdef CROSS
 $(XZ_LIB): $(XZ_SRCS)
@@ -1065,7 +1044,7 @@ endif
 
 ifneq ($(if $(wildcard zlib-ng/.),$(if $(filter 0,$(ZLIB_NG)),,1)),)
 PLG_FLAGS += -D_ZLIB_NG -I$(BUILD)/zlib-ng
-ZLIB_NG_SRCS := $(shell find zlib-ng -type f -name '*.[c]' -o -name '*.cpp' -o -name '*.cc')
+ZLIB_NG_SRCS := $(wildcard zlib-ng/*.[ch])  $(wildcard zlib-ng/*/*.[ch]) 
 ZLIB_NG_LIB = $(BUILD)/zlib-ng/libz-ng.a
 ifdef CROSS
 $(ZLIB_NG_LIB): $(ZLIB_NG_SRCS)
@@ -1076,7 +1055,6 @@ else
 $(ZLIB_NG_LIB): $(ZLIB_NG_SRCS)
 	$(CMAKE) -S zlib-ng -B $(BUILD)/zlib-ng -DWITH_NEON=OFF -DBUILD_TESTING=OFF -DWITH_GTEST=OFF -DWITH_GZFILEOP=OFF
 	$(CMAKE) --build $(BUILD)/zlib-ng --config Release 
-#	cp $(BUILD)/zlib-ng/zconf-ng.h turbobench_
 endif
 LIBS += $(ZLIB_NG_LIB)
 endif
