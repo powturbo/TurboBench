@@ -312,7 +312,7 @@ Tired of misleading benchmarks with I/O overhead, cache effects, and CPU throttl
 
 ### General Options
 * `-eS`  : `S` = compressors/groups separated by `/`. Levels can be specified after `,`. (e.g., `-ezlib,1/FAST`)
-* `-b#s` : `#` = blocksize {`filesize`}. max=1GB.
+* `-b#s` : `#` = blocksize {`filesize`}, modifier 'K':KB 'k':KiB {'M':MB} 'm':MiB G:GB g:GiB. Ex. 1000 or 1000M 
 * `-d#`  : `#` = log2 dictionary size: 15-30 {`blocksize`}. (Only brotli, lzham, lzlib, lzma, zstd)
 * `-B#s` : `#` = max benchmark filesize {`1GB`} (e.g., `-B4G`)
 * `-s#s` : `#` = min buffer size to duplicate & test small files (e.g., `-s50`)
