@@ -2135,7 +2135,7 @@ void usage(char *pgm, int bsize) {
   fprintf(stderr, "\nTurboBench Copyright (c) 2013-2026 Powturbo %s [%s] | %s\n", __DATE__, s, _cpubrand);
   fprintf(stderr, "Usage: %s [options] [file]\n", pgm);
   fprintf(stderr, " -eS      S = compressors/groups separated by '/' levels can be specified after ','. Ex. -ezlib,1/FAST\n");
-  fprintf(stderr, " -b#s     # = blocksize {%d}\n", bsize);
+  fprintf(stderr, " -b#s     # = blocksize {%d}. modifier 'K':KB 'k':KiB {'M':MB} 'm':MiB G:GB g:GiB. Ex. 1000 or 1000M\n", bsize);
   fprintf(stderr, " -d#      # = log2 dictionary size: 15-30 {blocksize}.Only brotli,lzham,lzlib,lzma,zstd\n");
   fprintf(stderr, " -B#s     # = max. filesize to benchmark {1GB} ex. -B4G\n");
   fprintf(stderr, " -s#s     # = min. buffer size to duplicate & test small files (ex. -s50)\n");
