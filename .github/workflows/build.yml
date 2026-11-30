@@ -120,10 +120,9 @@ jobs:
 #          gunzip silesia.tar.gz
 #      - name: Benchmark
 #        if: matrix.compiler == 'gcc' 
-#        run: |
-#          ./turbobench blaris/bench/data/* -U -emisa77,1,5/aceapex_fast,1 -aMICRO -V0
-#          cat data@MICRO.tbb
-#          ./turbobench blaris/bench/data/* -U -eMICRO -aMICRO -V0
+        run: |
+          ./turbobench blaris/bench/data/* -U -eMICRO -aMICRO -V0
+          cat data@MICRO.tbb
 
   macos:
     runs-on: '${{ matrix.os }}'
