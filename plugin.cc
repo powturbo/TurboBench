@@ -265,6 +265,10 @@ enum {
 #define _LZMA 0
 #endif
  P_LZMA,
+#ifndef _LZMACH
+#define _LZMACH 0
+#endif
+ P_LZMACH,
 #ifndef _LZMAT
 #define _LZMAT 0
 #endif
@@ -1129,6 +1133,10 @@ int64_t kanzi_decompress(char *inbuf, size_t insize, char *outbuf, size_t outsiz
 #include "lzma/C/LzmaEnc.h"
 #include "lzma/C/LzmaDec.h"
 #include "lzma/C/7zVersion.h"
+  #endif
+
+  #if _LZMACH
+#include "ClickHouse/src/IO/LZMA/LZMA.h"
   #endif
 
   #if _ZPAQ
@@ -2153,6 +2161,7 @@ struct plugs plugs[] = {
   { P_LZLIB,         "lzlib",         _LZLIB,      "Lzlib",                       "1,2,3,4,5,6,7,8,9/d#:fb#" },
   { P_LZMAT,         "lzmat",         _LZMAT,      "Lzmat",                       "" },
   { P_LZMA,          "lzma",          _LZMA,       "Lzma",                        "0,1,2,3,4,5,6,7,8,9/d#:fb#:lp#:lc#:pb#:a#:mt#" },
+  { P_LZMACH,        "lzma_ch",       _LZMACH,     "Lzma clickhouse",             "0,1,2,3,4,5,6,7,8,9/d#:fb#:lp#:lc#:pb#:a#:mt#" },
   { P_LZO1b,         "lzo1b",         _LZO,        "Lzo",                         "1,9,99,999" },
   { P_LZO1c,         "lzo1c",         _LZO,        "Lzo",                         "1,9,99,999" },
   { P_LZO1f,         "lzo1f",         _LZO,        "Lzo",                         "1,999" },
