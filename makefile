@@ -342,6 +342,21 @@ PLG_FLAGS+=-D_CLICKHOUSE -IClickhouse/src -IClickhouse	#-IClickhouse/base/pcg_ra
 OB+=$(call obj,Clickhouse/src/Compression/LZ4_decompress_faster.o)
 endif
 
+ifneq ($(wildcard Clickhouse/src/IO/LZMA/.),)
+LZMAC_DIR := Clickhouse/src/IO/LZMA
+PLG_FLAGS += -D_LZMACH
+LZMAC_SRCS := $(wildcard $(LZMAC_DIR)/*.cpp)
+LZMAC_OBJS := $(patsubst $(LZMAC_DIR)/%.cpp,$(BUILD)/LZMAC/%.o,$(LZMAC_SRCS))
+$(BUILD)/LZMAC/%.o: $(LZMAC_DIR)/%.cpp
+	@mkdir -p $(dir $@)
+	$(CXL) -O3 -std=c++20 -IClickhouse/src -IClickhouse/src/LZMA -IClickhouse -c $< -o $@
+LZMAC_LIB := $(BUILD)/LZMAC/liblzmac.a
+$(LZMAC_LIB): $(LZMAC_OBJS)
+	@mkdir -p $(dir $@)
+	$(AR) rcs $@ $^
+LIBS += $(LZMAC_LIB)
+endif
+
 #--- F ----------------------------------------------------------------------------------------------------------------------------------------------
 ifneq ($(if $(wildcard firetrail/.),$(if $(filter 0,$(FIRETRAIL)),,1)),)
 ifneq ($(OS), Windows)
