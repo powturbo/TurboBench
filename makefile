@@ -353,7 +353,6 @@ FIRETRAIL_LIB  := $(BUILD)/firetrail/lib/libfiretrail.a
 $(FIRETRAIL_LIB): $(FIRETRAIL_SRCS)
 	@mkdir -p $(dir $(FIRETRAIL_LIB))
 	cd firetrail && zig build --release=fast -p $(abspath $(BUILD)/firetrail)
-
 LIBS += $(FIRETRAIL_LIB)
 endif
 endif
