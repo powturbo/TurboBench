@@ -4971,6 +4971,9 @@ char *codver(int codec, char *v, char *s) {
       #if _AOCL
     case P_AOCL_LZ4: case P_AOCL_LZ4HC: case P_AOCL_LZMA: case P_AOCL_BZIP2: case P_AOCL_SNAPPY: case P_AOCL_ZLIB: case P_AOCL_ZSTD: sprintf(s, "%s MT", aocl_llc_version()); break;
       #endif
+      #if _AXZ
+    case P_AXZ: sprintf(s, "v%s", axz_version_string());
+      #endif
  
      #if _BCM
     case P_BCM:
