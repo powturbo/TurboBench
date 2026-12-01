@@ -2107,7 +2107,7 @@ struct plugs plugs[] = {
   { P_AOCL_SNAPPY,   "aocl-snappy",   _AOCL,       "AMD aocl-compression snappy", "" },
   { P_AOCL_ZLIB,     "aocl-zlib",     _AOCL,       "AMD aocl-compression zlib",   "1,2,3,4,5,6,7,8,9" },
   { P_AOCL_ZSTD,     "aocl-zstd",     _AOCL,       "AMD aocl-compression zstd",   "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,-1,-2,-3,-4,-5,-6,-7,-8,-9,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/d#" },
-  { P_AXZ,           "axz",           _AXZ,        "axz",                         "1,2,3,4,5" },
+  { P_AXZ,           "axz",           _AXZ,        "axz",                         "1,2,3,4,5/t#" },
   { P_BCM,           "bcm",           _BCM,        "bcm / bwt",                   "" },
   { P_BLARIS,        "blaris",        _BLARIS,     "blaris",                      "1,2,3,4,5,6,7,8,9" },
   { P_BPC,           "bpc",           _BPC,        "bit plane compression",       "" },
@@ -4972,7 +4972,7 @@ char *codver(int codec, char *v, char *s) {
     case P_AOCL_LZ4: case P_AOCL_LZ4HC: case P_AOCL_LZMA: case P_AOCL_BZIP2: case P_AOCL_SNAPPY: case P_AOCL_ZLIB: case P_AOCL_ZSTD: sprintf(s, "%s MT", aocl_llc_version()); break;
       #endif
       #if _AXZ
-    case P_AXZ: sprintf(s, "v%s", axz_version_string());
+    case P_AXZ: sprintf(s, "v%s MT", axz_version_string());
       #endif
  
      #if _BCM
