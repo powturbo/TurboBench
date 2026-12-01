@@ -56,11 +56,14 @@ enum {
  P_AOCL_SNAPPY,
  P_AOCL_ZLIB,
  P_AOCL_ZSTD,
-
 #ifndef _AOM
 #define _AOM 0
 #endif
  P_AOM,
+#ifndef _AXZ
+#define _AXZ 0
+#endif
+ P_AXZ,
  
 #ifndef _BCM
 #define _BCM 0
@@ -713,6 +716,10 @@ static aocl_compression_desc aocl;
 
   #if _AOM
 #include "EC/aom_/aom.h"
+  #endif
+
+  #if _AXZ
+#include "axz/c/include/axz.h"
   #endif
 
 //--- B ---------------------------------------
@@ -2100,6 +2107,7 @@ struct plugs plugs[] = {
   { P_AOCL_SNAPPY,   "aocl-snappy",   _AOCL,       "AMD aocl-compression snappy", "" },
   { P_AOCL_ZLIB,     "aocl-zlib",     _AOCL,       "AMD aocl-compression zlib",   "1,2,3,4,5,6,7,8,9" },
   { P_AOCL_ZSTD,     "aocl-zstd",     _AOCL,       "AMD aocl-compression zstd",   "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,-1,-2,-3,-4,-5,-6,-7,-8,-9,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/d#" },
+  { P_AXZ,           "axz",           _AXZ,        "axz",                         "1,2,3,4,5" },
   { P_BCM,           "bcm",           _BCM,        "bcm / bwt",                   "" },
   { P_BLARIS,        "blaris",        _BLARIS,     "blaris",                      "1,2,3,4,5,6,7,8,9" },
   { P_BPC,           "bpc",           _BPC,        "bit plane compression",       "" },
@@ -2645,6 +2653,12 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
       #if _AOCL
     case P_AOCL_LZ4: case P_AOCL_LZ4HC: case P_AOCL_LZMA: case P_AOCL_BZIP2: case P_AOCL_SNAPPY: case P_AOCL_ZLIB: case P_AOCL_ZSTD: {
       aocl.inBuf = (char *)in; aocl.inSize = inlen; aocl.outBuf = (char *)out; aocl.outSize = inlen; aocl.level = lev; return aocl_llc_compress(&aocl, AOCL_CODEC(codec,lev));  
+    }
+      #endif
+
+      #if _AXZ
+    case P_AXZ: { size_t outlen; axz_options_t opts = axz_options_default(); opts.level = lev; opts.threads = threads>1?threads:1;       
+      axz_status_t s = axz_compress(in,inlen,out,outsize, &outlen, &opts); return s?0:outlen; 
     }
       #endif
 
@@ -3920,6 +3934,10 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
 
       #if _AOM
     case P_AOM: aomdec(in, inlen, out, outlen); return outlen;
+      #endif
+
+      #if _AXZ
+    case P_AXZ: { size_t outsize; axz_status_t s = axz_decompress(in, inlen, out, outlen, &outsize, NULL, threads>1?threads:1 ); return s?0:outsize; }
       #endif
 
 //=== B =============================================================================================================================
