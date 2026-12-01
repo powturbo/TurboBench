@@ -581,7 +581,7 @@ struct plugg plugg[] = {
   { "EFFICIENT", "lzturbo,12/brotli,4,5/zlib,6/zstd,5,9/libdeflate,6/zlib-ng,6/igzip,3/memcpy",                                                                         "Compression speed > 'zlib 6' class" },
   { "MAX",       "lzturbo,19/lzma,9/lzham,4/brotli,11/libdeflate,12/lz4,9/lizard,19,29,39,49/lzlib,9/lzraven/wzip,13/zstd,22/memcpy",                                   "Best compression (slow)" },
   { "OPTIMAL",   "lzturbo,19/lzma,9/lzham,4/brotli,11/lz4,12/libdeflate,12/lizard,49/lzlib,9/zstd,22/zopfli/memcpy",                                                    "Lz Optimal compression (slow)" },
-  { "BWT",       "bcm/bsc,0,0e0,0e2,4/bwtsatan,4,5,6,7,7t4,8,9/kanzi,5,6,7/bz2-ng/bzip2/bzip3,512/aceapex,3/zstd,22/lzma,9/memcpy",                                               "ST & BWT" },
+  { "BWT",       "bcm/bsc,0,0e0,0e2,4/bwtsatan,4,5,6,7,7t4,8,9/kanzi,5,6,7/bz2-ng/bzip2/bzip3,512/zstd,22/lzma,9/memcpy",                                               "ST & BWT" },
   { "ECODER",    "turbohf/turboanx/turborc/turborc_o1/turboac_byte/arith_static/rans_static16/rans_static16o1/subotin/fasthf/fastac/zlibh/fse/fsehuf/pivco,0,1/memcpy", "Entropy coder" },
   { "MEMCPY",    "imemcpy/memcpy",                                                                                                                                      "memcpy" },
   { "WEB",       "brotli,1,2,4,5,11/igzip,0,1,2,3/slz,1,4/libdeflate,1,6,9,12/zlib,1,6,9/zlib-ng,1,6,9/zlib-turbo,1,6,9,12/zopfli/zstd,1,9,15,22",                      "web/http compression"},
