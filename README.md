@@ -188,10 +188,10 @@ Tired of misleading benchmarks with I/O overhead, cache effects, and CPU throttl
 | [LZSA](https://github.com/emmanuel-marty/lzsa) |  |c  |lz  |
 | [mbrotli](https://github.com/Mnwa/mbrotli) | 2026/09 | rust |Brotli reimplementation|
 | [Memlz](https://github.com/rrrlasse/memlz) | 2026/07 |c  |lz  |
-| [Minlz](https://github.com/minio/minlz) | 2026/11 |go  |lz |
+| [Minlz](https://github.com/minio/minlz) | 2026/11 |go/asm |lz |
 | [Minlz-c](https://github.com/minio/minlz) | 2026/11 |c  |lz (Experimental C-gist)  |
 | [Miniz](https://github.com/richgel999/miniz) |  |c  |lz+huffman  |
-| [misa77](https://github.com/welcome-to-the-sunny-side/misa77) | 2026/07 |c++ |lz  |
+| [misa77](https://github.com/welcome-to-the-sunny-side/misa77) | 2026/07 |c++/asm|lz  |
 | [ms-compress](https://github.com/coderforlife/ms-compress) |  |c++  |lz  |
 | [mzip](https://github.com/Cranot/mzip) |2026/09  |c  |too slow|
 | [mbrotli](https://github.com/M-Compressors/mzstd) | 2026/10 | rust |zstd reimplementation|
@@ -391,5 +391,5 @@ Tired of misleading benchmarks with I/O overhead, cache effects, and CPU throttl
 Acknowledgements:
 - [seb3773](https://github.com/seb3773) - Contribution enhancing the Markdown benchmark views (multi-sort pages + PNG charts)
 
-Last update: 30 NOV 2026
+Last update: 01 DEC 2026
 
