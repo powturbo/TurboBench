@@ -207,3 +207,6 @@
 [submodule "minlz"]
 	path = minlz
 	url = https://github.com/minio/minlz.git
+[submodule "axz"]
+	path = axz
+	url = https://github.com/JoseIgnacioAragon/axz.git
