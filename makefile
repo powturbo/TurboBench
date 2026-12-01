@@ -239,7 +239,7 @@ PLG_FLAGS += -D_AXZ
 AXZ_SRCS := $(wildcard axz/c/src/*.[ch])
 AXZ_LIB = $(BUILD)/axz/libaxz.a
 $(AXZ_LIB): $(AXZ_SRCS)
-	$(CMAKE) -S axz -B $(BUILD)/axz -DCMAKE_BUILD_TYPE=Release && cmake --build $(BUILD)/axz --config Release
+	$(CMAKE) -S axz -B $(BUILD)/axz -DCMAKE_BUILD_TYPE=Release -DAXZ_BUILD_TESTS=OFF -DAXZ_BUILD_BENCH=OFF -DAXZ_BUILD_EXAMPLES=OFF -DAXZ_BUILD_CLI=OFF && cmake --build $(BUILD)/axz --config Release
 LIBS += $(AXZ_LIB)
 endif
 
