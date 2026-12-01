@@ -36,7 +36,7 @@ Pico : 2 KB Ram / Tiny : 2-8 KB Ram / Small: 8-32 KB Ram / Medium : 32-256 KB Ra
 |113592|31.85%|$\color{green}{\textbf{34.23}}$|66.65|18|282632|14960|0|8160|$\color{green}{\textbf{igzip 1}}$|data|Small|
 |123057|34.50%|21.73|250.11|5🥉|198384|18144|0|0|lz0 1|data|Pico|
 |102129|28.64%|0.05|$\color{green}{\textbf{258.82}}$|11|3121520|19600|0|0|$\color{green}{\textbf{lz0 9}}$|data|Pico|
-|99557|27.91%|0.30|72.11|25|13791552|25208|382216|2040|misa77 13|data|Small|
+|99557|27.91%|0.30|72.11|25|13791552|25208|382216|2040|misa77 13|data|Large|
 |99838|27.99%|0.26|165.96|15|1410704|44272|0|16|tinyuz 3|data|Tiny|
 |154694|43.37%|0.27|149.48|34|1410704|44272|0|16|tinyuz 0|data|Tiny|
 |134618|37.74%|$\color{green}{\textbf{77.00}}$|169.92|4🥈|0|65808|8328|232|$\color{green}{\textbf{slz 4}}$|data|Small|

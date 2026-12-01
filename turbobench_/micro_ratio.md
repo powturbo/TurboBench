@@ -12,7 +12,7 @@ Pico : 2 KB Ram / Tiny : 2-8 KB Ram / Small: 8-32 KB Ram / Medium : 32-256 KB Ra
 |97396|27.31%|$\color{green}{\textbf{7.74}}$|$\color{green}{\textbf{182.43}}$|2🏆|333320|1696|46152|752|$\color{green}{\textbf{zlib-ng 9}}$|data|Medium|
 |97601|27.37%|$\color{green}{\textbf{12.63}}$|151.70|9|864904|2064|19736|928|$\color{green}{\textbf{libdeflate 6}}$|data|Medium|
 |98587|27.64%|$\color{green}{\textbf{13.21}}$|$\color{green}{\textbf{187.02}}$|1👑|333320|1696|46152|752|$\color{green}{\textbf{zlib-ng 6}}$|data|Medium|
-|99557|27.91%|0.30|72.11|25|13791552|25208|382216|2040|misa77 13|data|Small|
+|99557|27.91%|0.30|72.11|25|13791552|25208|382216|2040|misa77 13|data|Large|
 |99838|27.99%|0.26|165.96|15|1410704|44272|0|16|tinyuz 3|data|Tiny|
 |102129|28.64%|0.05|$\color{green}{\textbf{258.82}}$|11|3121520|19600|0|0|$\color{green}{\textbf{lz0 9}}$|data|Pico|
 |106718|29.92%|$\color{green}{\textbf{33.71}}$|149.35|12|202760|1968|19736|928|$\color{green}{\textbf{libdeflate 1}}$|data|Medium|

@@ -39,7 +39,7 @@ Pico : 2 KB Ram / Tiny : 2-8 KB Ram / Small: 8-32 KB Ram / Medium : 32-256 KB Ra
 |102129|28.64%|0.05|$\color{green}{\textbf{258.82}}$|11|3121520|19600|0|0|$\color{green}{\textbf{lz0 9}}$|data|Pico|
 |129311|36.26%|1.72|119.48|28|4016168|2056|0|176|misa77 5|data|Small|
 |93668|26.26%|$\color{green}{\textbf{1.52}}$|$\color{green}{\textbf{154.93}}$|10|9012808|2272|19736|928|$\color{green}{\textbf{libdeflate 12}}$|data|Medium|
-|99557|27.91%|0.30|72.11|25|13791552|25208|382216|2040|misa77 13|data|Small|
+|99557|27.91%|0.30|72.11|25|13791552|25208|382216|2040|misa77 13|data|Large|
 |93763|26.29%|0.53|99.49|16|24338448|0|8328|752|zlib-turbo 12|data|Small|
 
 ![Compression and decompression speed versus ratio](charts/micro_speed_vs_ratio.png)

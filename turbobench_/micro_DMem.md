@@ -38,7 +38,7 @@ Pico : 2 KB Ram / Tiny : 2-8 KB Ram / Small: 8-32 KB Ram / Medium : 32-256 KB Ra
 |97396|27.31%|$\color{green}{\textbf{7.74}}$|$\color{green}{\textbf{182.43}}$|2🏆|333320|1696|46152|752|$\color{green}{\textbf{zlib-ng 9}}$|data|Medium|
 |98587|27.64%|$\color{green}{\textbf{13.21}}$|$\color{green}{\textbf{187.02}}$|1👑|333320|1696|46152|752|$\color{green}{\textbf{zlib-ng 6}}$|data|Medium|
 |115842|32.48%|$\color{green}{\textbf{42.49}}$|166.74|3🥇|333320|1664|46152|752|$\color{green}{\textbf{zlib-ng 1}}$|data|Medium|
-|99557|27.91%|0.30|72.11|25|13791552|25208|382216|2040|misa77 13|data|Small|
+|99557|27.91%|0.30|72.11|25|13791552|25208|382216|2040|misa77 13|data|Large|
 |122473|34.34%|3.45|201.16|13|328128|1616|524664|400|lz4 12|data|Large|
 |147659|41.40%|$\color{green}{\textbf{96.42}}$|165.96|8|16768|600|524664|400|$\color{green}{\textbf{lz4 1}}$|data|Large|
 
