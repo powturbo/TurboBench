@@ -234,6 +234,15 @@ LIBS += $(AOCL_LIB)
 endif
 endif
 
+ifneq ($(if $(wildcard axz/.),$(if $(filter 0,$(AXZ)),,1)),)
+PLG_FLAGS += -D_AXZ 
+AXZ_SRCS := $(wildcard axz/c/src/*.[ch])
+AXZ_LIB = $(BUILD)/axz/libaxz.a
+$(AXZ_LIB): $(AXZ_SRCS)
+	$(CMAKE) -S axz -B $(BUILD)/axz -DCMAKE_BUILD_TYPE=Release && cmake --build $(BUILD)/axz --config Release
+LIBS += $(AXZ_LIB)
+endif
+
 #--- B -------------------------------------------------------------------------------------------------------------------------------
 ifneq ($(if $(wildcard turbobench_/bcm/.),$(if $(filter 0,$(BCM)),,1)),)
 PLG_FLAGS+=-D_BCM
