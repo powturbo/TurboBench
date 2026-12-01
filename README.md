@@ -148,6 +148,7 @@ Tired of misleading benchmarks with I/O overhead, cache effects, and CPU throttl
 | Compressor | Added | Language | Comment |
 |---|---|---|---|
 | [LzTurbo](https://sites.google.com/site/powturbo) |  |c  |  |
+| [axz](https://github.com/JoseIgnacioAragon/axz) |2026/12|c MT|lz  |
 | [aceapex](https://github.com/yasha1971-coder/aceapex) |2026/10|c++/cuda MT|lz  |
 | [AMD AOCL](https://github.com/amd/aocl-compression) | 2026/09 |c++ MT|tuned lz4,zstd,bzip2 for amd64  |
 | [Blaris](https://github.com/lis05/blaris) |2026/11|c  |lz / Microcontrollers/memory-constrained  |
