@@ -4972,7 +4972,7 @@ char *codver(int codec, char *v, char *s) {
     case P_AOCL_LZ4: case P_AOCL_LZ4HC: case P_AOCL_LZMA: case P_AOCL_BZIP2: case P_AOCL_SNAPPY: case P_AOCL_ZLIB: case P_AOCL_ZSTD: sprintf(s, "%s MT", aocl_llc_version()); break;
       #endif
       #if _AXZ
-    case P_AXZ: sprintf(s, "v%s MT", axz_version_string());
+    case P_AXZ: sprintf(s, "v%s MT", axz_version_string()); break;
       #endif
  
      #if _BCM
@@ -5013,7 +5013,7 @@ char *codver(int codec, char *v, char *s) {
       #endif
 
       #if _FLZMA2
-    case P_FLZMA2 : strcpy(s, "v1.0.1 MT");
+    case P_FLZMA2 : strcpy(s, "v1.0.1 MT"); break;
       #endif
       #if _FASTLZ
     case P_FASTLZ: return FASTLZ_VERSION_STRING;
@@ -5065,7 +5065,7 @@ char *codver(int codec, char *v, char *s) {
       #endif
  
       #if _ZPAQ
-    case P_ZPAQ:    return "7.12 2016.04.19";
+    case P_ZPAQ:    return "7.12 2016.04.19 MT";
       #endif
  
       #if _LIZARD
@@ -5164,7 +5164,7 @@ char *codver(int codec, char *v, char *s) {
       #endif
 
       #if _PULSAR
-    case P_PULSAR: { strncpy(s, pulsar_version(), 64); s[64] = 0; char *q; if(q = strchr(s,' ')) *q = 0; } 
+    case P_PULSAR: { strncpy(s, pulsar_version(), 64); s[64] = 0; char *q; if(q = strchr(s,' ')) *q = 0; } break;
       #endif
 
       #if _QUICKLZ
@@ -5198,11 +5198,7 @@ char *codver(int codec, char *v, char *s) {
 
       #if _WZIP
     case P_WLZ4: case P_WLZ4FAST: case P_WLZ4HC: sprintf(s, "v%d.%d.%d", WLZ_VERSION_MAJOR, WLZ_VERSION_MINOR, WLZ_VERSION_RELEASE); break;
-    case P_WZIP:     sprintf(s, "v%s MT", WZIP_VERSION_STRING); break;
-      #endif
-
-      #if _XZ
-    case P_XZ:  sprintf(s,"v%d.%d", LZMA_VERSION_MAJOR, LZMA_VERSION_MINOR, LZMA_VERSION_PATCH); break;
+    case P_WZIP:     sprintf(MT", LZMA_VERSION_MAJOR, LZMA_VERSION_MINOR, LZMA_VERSION_PATCH); break;
       #endif
 
       #if _ZLIB
