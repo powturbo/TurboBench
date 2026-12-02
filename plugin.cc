@@ -5198,7 +5198,7 @@ char *codver(int codec, char *v, char *s) {
 
       #if _WZIP
     case P_WLZ4: case P_WLZ4FAST: case P_WLZ4HC: sprintf(s, "v%d.%d.%d", WLZ_VERSION_MAJOR, WLZ_VERSION_MINOR, WLZ_VERSION_RELEASE); break;
-    case P_WZIP:     sprintf(MT", LZMA_VERSION_MAJOR, LZMA_VERSION_MINOR, LZMA_VERSION_PATCH); break;
+    case P_WZIP:     sprintf(s, "v%s MT", WZIP_VERSION_STRING); break;
       #endif
 
       #if _ZLIB
