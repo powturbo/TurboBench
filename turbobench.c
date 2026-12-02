@@ -32,6 +32,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stddef.h>
+
 #include <math.h>
 #include <inttypes.h>
 #include <float.h>
@@ -45,6 +47,7 @@
 #include <getopt.h>
 #include <unistd.h>
   #endif
+
   #ifdef _WIN32
 #include <io.h>
 #include <fcntl.h>
@@ -56,13 +59,16 @@
 #include <sys/param.h>
   #endif
   #ifdef __APPLE__
+#include <limits.h>
+#include <unistd.h>
+#include <mach-o/dyld.h>
 #include <malloc/malloc.h>
 #define malloc_usable_size malloc_size
   #else
 #include <malloc.h>
   #endif
-
 #include <time.h>
+
 #include "turbobench_/conf.h"
 #include "turbobench_/time_.h"
 #include "turbobench_/cpu.h"
@@ -569,6 +575,35 @@ char *tm2yyyymmdd(time_t t, char *buf, size_t bufsize) {
   return buf;
 }
 
+int pathget(char *path, size_t pathlen) {
+    #if defined(__linux__)
+  ssize_t n = readlink("/proc/self/exe", path, pathlen - 1);
+  if(n < 0) return -1;
+  path[n] = '\0';
+    #elif defined(_WIN32)
+  //DWORD n = GetModuleFileNameA(NULL, path, (DWORD)pathlen);
+  DWORD n = GetModuleFileNameW(NULL, (wchar_t *)path, (DWORD)pathlen);
+  if(!n || n >= pathlen) return -1;
+  path[n] = '\0';
+  return 0;
+    #elif defined(__APPLE__)
+  uint32_t size = pathlen;
+  int result = _NSGetExecutablePath(path, &size);
+  if(result) return -1;
+  char resolved[PATH_MAX];                // _NSGetExecutablePath() may return a path containing "..". realpath() resolves it when the path exists.
+  if(realpath(path, resolved)) { if(strlen(resolved) >= pathlen) return -1; strcpy(path, resolved); }
+  return 0;
+    #else
+  #error "Unsupported operating system"
+    #endif
+  char *slash = strrchr(path, '/');
+  char *backslash = strrchr(path, '\\');
+  if(backslash > slash) slash = backslash;
+  if(slash != NULL)
+    *slash = '\0';
+  return 0;
+}
+
 //------------- plugin : usage ---------------------------------
 struct plugg {
   char id[17],*s,*desc;
@@ -823,7 +858,7 @@ static int final_cmp(const void *pa, const void *pb) {
   if(g_borda[a]    != g_borda[b])    return (g_borda[a]    < g_borda[b])    ? 1 : -1;            /* desc */
   if(rankmode & RANK_RATIO)  { if(g_plug[a].len != g_plug[b].len) return (g_plug[a].len > g_plug[b].len) ? 1 : -1; }      /* asc  */
   if(rankmode & RANK_COMP)   { if(g_plug[a].tc != g_plug[b].tc)   return (g_plug[a].tc  > g_plug[b].tc)  ? 1 : -1; }       /* asc  */
-  if(rankmode & RANK_DECOMP) { if (g_plug[a].td != g_plug[b].td)  return (g_plug[a].td  > g_plug[b].td)  ? 1 : -1; }        /* asc  */
+  if(rankmode & RANK_DECOMP) { if(g_plug[a].td != g_plug[b].td)  return (g_plug[a].td  > g_plug[b].td)  ? 1 : -1; }        /* asc  */
   return (g_plug[a].id > g_plug[b].id) ? 1 : -1;            /* deterministic */
 }
 
@@ -2213,7 +2248,7 @@ int main(int argc, char* argv[]) {
   { const  rlim_t kStackSize = 32 * 1024 * 1024;
     struct rlimit rl;
     int rc = getrlimit(RLIMIT_STACK, &rl);
-    if (!rc && rl.rlim_cur < kStackSize) {
+    if(!rc && rl.rlim_cur < kStackSize) {
       rl.rlim_cur = kStackSize;
           if(rc = setrlimit(RLIMIT_STACK, &rl)) {
             fprintf(stderr, "setrlimit failed. rc = %d. set stack size to '20971520'\n", rc);
@@ -2325,7 +2360,11 @@ int main(int argc, char* argv[]) {
     int  i = 0;
     if(!*scmd) break;
     if(q = strchr(scmd,'/')) *q = '\0';
-    FILE *fi = fopen("turbobench.ini", "r");    //if(!fi) { char s[1024];  strcpy(s, rootdir); strcat(s, "turbobench.ini");  fi = fopen(s, "r");                                                           if(verbose > 5) printf("ini=%s %s\n", s, fi?"found":"not found");    }
+    FILE *fi = fopen("turbobench.ini", "r");    
+    if(!fi) { char s[1024]; pathget(s, sizeof(s));                    //printf("ini not founds\n", s, fi?"found":"not found");
+      strcat(s, "/turbobench.ini");  
+      fi = fopen(s, "r");                             if(verbose > 5) printf("ini=%s %s\n", s, fi?"found":"not found");
+    }
     if(fi) {
       char ss[LSIZE+1];
       while(fgets(ss, LSIZE, fi)) {
