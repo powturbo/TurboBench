@@ -1,8 +1,7 @@
 # TurboBench Silesia Corpus x86_64 aarch64 risc-v64
 
-
-<!-- bench-views:platform-nav --> **All** · [linux-aarch64](bench_linux-aarch64/benchmark_CSize.md) · [linux-riscv64](bench_linux-riscv64/benchmark_CSize.md) · [linux-x86_64](bench_linux-x86-64/benchmark_CSize.md) · [linux-x86_64 (2)](bench_linux-x86-64_2/benchmark_CSize.md) · [macos-aarch64](bench_macos-aarch64/benchmark_CSize.md) · [macos-aarch64 (2)](bench_macos-aarch64_2/benchmark_CSize.md) · [windows-x86_64](bench_windows-x86-64/benchmark_CSize.md)
-
+<!-- bench-views:platform-nav -->
+**All** · [linux-aarch64](bench_linux-aarch64/benchmark_CSize.md) · [linux-riscv64](bench_linux-riscv64/benchmark_CSize.md) · [linux-x86_64](bench_linux-x86-64/benchmark_CSize.md) · [linux-x86_64 (2)](bench_linux-x86-64_2/benchmark_CSize.md) · [macos-aarch64](bench_macos-aarch64/benchmark_CSize.md) · [macos-aarch64 (2)](bench_macos-aarch64_2/benchmark_CSize.md) · [windows-x86_64](bench_windows-x86-64/benchmark_CSize.md)
 
 ## Platform: [linux-aarch64](bench_linux-aarch64/benchmark_CSize.md)
 #### TurboBench: 2026.12.02 08:24 - ARM Neoverse-N2 (bold = pareto)  MB=1.000.000
