@@ -2099,7 +2099,7 @@ HUF_PUBLIC_API size_t HUF_decompress(void* dst,  size_t originalSize, const void
   
 //------------------------------------------------- registry -------------------------------------------------------------------------------------------------
 struct plugs plugs[] = {
-  { P_ACE,           "aceapex",       _ACEAPEX,    "aceapex",                     "1,2,3,4/t#" },
+  { P_ACE,           "aceapex",       _ACEAPEX,    "aceapex",                     "1,2,3,4,5,6,7,8,11,12,13,14,21/t#" },
   { P_ACEFAST,       "aceapex_fast",  _ACEAPEX,    "aceapex fast",                "1,2,3,4,5,6,7,8/t#" }, //{ P_ACECUDA,       "aceapex_cuda",  _ACEAPEX,    "aceapex cuda",                "1,2" },
   { P_AOCL_LZ4,      "aocl-lz4",      _AOCL,       "AMD aocl-compression lz4",    "0,1,2,3,4,5,6,7,8,9,10,11,12" },
   { P_AOCL_LZMA,     "aocl-lzma",     _AOCL,       "AMD aocl-compression lzma",   "1,2,3,4,5,6,7,8,9" },
@@ -5072,7 +5072,7 @@ char *codver(int codec, char *v, char *s) {
     case P_LIZARD:  sprintf(s,"v%d.%d.%d", LIZARD_VERSION_MAJOR, LIZARD_VERSION_MINOR, LIZARD_VERSION_RELEASE); break;
       #endif
       #if _LZ0
-    case P_LZ0:    sprintf(s, "v0.4.0 %s", __DATE__); break;
+    case P_LZ0:    sprintf(s, "v0.4.0 %s", LZ0_VERSION); break;
       #endif
       #if _LZ4
     case P_LZ4:    sprintf(s,"v%d.%d.%d MT", LZ4_VERSION_MAJOR, LZ4_VERSION_MINOR, LZ4_VERSION_RELEASE); break;
