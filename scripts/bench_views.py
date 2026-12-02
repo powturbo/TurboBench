@@ -301,13 +301,13 @@ def platform_nav_line(
     parts: list[str] = []
     prefix = "../" if from_system_dir else ""
     if active == "all":
-        parts.append("**All**")
+        parts.append("\n**All**")
     else:
-        parts.append(f"[All]({prefix}benchmark.md)")
+        parts.append(f"\n[All]({prefix}benchmark.md)")
     for sec in catalog:
         home = f"{prefix}{sec['dir_name']}/benchmark_CSize.md"
         if sec["dir_name"] == active:
-            parts.append(f"**{sec['nav_label']}**")
+            parts.append(f"\n**{sec['nav_label']}**")
         else:
             parts.append(f"[{sec['nav_label']}]({home})")
     return f"{_NAV_PREFIX} " + " · ".join(parts)

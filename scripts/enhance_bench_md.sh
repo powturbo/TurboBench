@@ -105,8 +105,8 @@ if [[ "$BENCHMARK" -eq 0 ]] && grep -q '^## Platform:' "$RAW" 2>/dev/null; then
 fi
 
 if [[ "$BENCHMARK" -eq 1 ]]; then
-  python3 "$ROOT/scripts/bench_views.py" "$RAW" --benchmark --out-dir "$(dirname "$RAW")"
-  echo "Done. Open ${RAW} (All view); per-system views under bench_*/"
+  python3 "$ROOT/scripts/bench_views.py" "$RAW" --benchmark --out-dir "$OUT_DIR"
+  echo "Done. Open ${RAW} (All view); per-system views under ${OUT_DIR}/bench_*/"
 else
   python3 "$ROOT/scripts/bench_views.py" "$RAW" --stem "$STEM" --out-dir "$OUT_DIR"
   echo "Done. Open ${OUT_DIR}/${STEM}.md"
