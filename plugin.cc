@@ -1931,6 +1931,7 @@ EXTERN_C_END
 #include "libbsc/libbsc/bwt/bwt.h"
 #include "libbsc/libbsc/coder/coder.h"
 #include "libbsc/libbsc/lzp/lzp.h"
+#include "libbsc/libbsc/bwt/libsais/libsais.h"
   #endif
   
   #if _DIVBWT
@@ -2325,7 +2326,7 @@ struct plugs plugs[] = {
 
   //----- Transform -----
   { P_DIVBWT,       "divbwt",         _DIVBWT,     "bwt libdivsufsort",           "" },
-  { P_LIBBSCBWT,    "bscbwt",         _LIBBSC,     "bwt libbsc",                  "0" },
+  { P_LIBBSCBWT,    "bscbwt",         _LIBBSC,     "bwt libbsc",                  "0,1,2" },
   { P_LIBBSCLZP,    "bsclzp",         _LIBBSC,     "lzp libbsc",                  "0" },
   { P_ST,           "st",             _LIBBSC,     "st  libbsc",                  "3,4,5,6,7,8" },
   { P_BRC,          "brc",            _BRC,        "Behemoth-Rank-Coding",        "0,1" },
@@ -2910,7 +2911,11 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
       return bsc_compress(in, out, inlen, strchr(prm,'H')?atoi(q+(q[1]=='='?2:1)):15, strchr(prm,'l')?atoi(q+(q[1]=='='?2:1)):72, lev<3?1:lev, ec, BSC_MODE);   //int bsc_compress_mt(const unsigned char * input, unsigned char * output, int n, int lzpHashSize, int lzpMinLen, int blockSorter, int coder, int features, int threads);
     }
     case P_LIBBSCC: return bsc_coder_compress(in, out, inlen, lev, BSC_MODE);
-    case P_LIBBSCBWT: { unsigned bwtidx; memcpy(out+sizeof(bwtidx), in, inlen); bwtidx = bsc_bwt_encode(out+sizeof(bwtidx), inlen, 0, NULL, BSC_MODE); ctou32(out) = bwtidx; return inlen+4; }
+    case P_LIBBSCBWT:
+      if(!lev) { unsigned bwtidx; memcpy(out+sizeof(bwtidx), in, inlen); bwtidx = bsc_bwt_encode(out+sizeof(bwtidx), inlen, 0, NULL, BSC_MODE); ctou32(out) = bwtidx; return inlen+4; }
+      else { int32_t fs = 1<<20, *sa = malloc(inlen*sizeof(sa[0])+fs); if(!sa) die("malloc error sais\n"); 
+        unsigned bwtidx = lev==1?libsais_bwt(in, out+4, sa, inlen, fs, NULL):libsais_bwt_cyclic(in, out+4, sa, inlen, fs, NULL); ctou32(out) = bwtidx; free(sa); return inlen+4; 
+      }
     case P_LIBBSCLZP: { int hashsize = (q = strchr(prm,'h'))?atoi(q+(q[2]=='='?2:1)):16, minlen = (q = strchr(prm,'l'))?atoi(q+(q[2]=='='?2:1)):32; 
       return bsc_lzp_compress(in, out, inlen, hashsize, minlen, BSC_MODE); 
    }
@@ -4722,7 +4727,12 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
     case P_DIVBWT: memcpy(out, in+4, outlen); bsc_bwt_decode(out, outlen, *(unsigned *)in, 0, NULL, 0); return inlen;
       #endif
       #if _LIBBSC
-    case P_LIBBSCBWT: memcpy(out, in+4, outlen); bsc_bwt_decode(out, outlen, *(unsigned *)in, 1, NULL, 0); break;
+    case P_LIBBSCBWT: 
+      if(!lev) { memcpy(out, in+4, outlen); bsc_bwt_decode(out, outlen, *(unsigned *)in, 1, NULL, 0); }
+      else { int32_t *sa = malloc(inlen*sizeof(sa[0])); if(!sa) die("malloc error sais\n"); 
+        lev==1?libsais_unbwt(in+4, out, sa, outlen, NULL, ctou32(in)):libsais_unbwt_cyclic(in+4, out, sa, outlen, NULL, ctou32(in));
+      }
+      return inlen+4; 
     case P_LIBBSCLZP: { int hashsize = (q = strchr(prm,'h'))?atoi(q+(q[2]=='='?2:1)):16, minlen = (q = strchr(prm,'l'))?atoi(q+(q[2]=='='?2:1)):32;
       return bsc_lzp_decompress(in, out, inlen, hashsize, minlen, 0, BSC_MODE); 
     }
