@@ -6,33 +6,33 @@
 
 ## Platform: macos-aarch64
 
-#### TurboBench: 2026.12.02 09:03 - Apple M1 (Virtual) (bold = pareto)  MB=1.000.000
+#### TurboBench: 2026.12.03 05:42 - Apple M1 (Virtual) (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|**ratio**|[C MB/s](benchmark_CMBs.md)|[D MB/s](benchmark_DMBs.md)|[Rank](benchmark_Rank.md)|[Name](benchmark_Name.md)|[File](benchmark_File.md)|
 |---:|---:|---:|---:|---:|:---|:---|
-|47120849|22.23%|$\color{green}{\textbf{11.28}}$|$\color{green}{\textbf{6.56}}$|20|$\color{green}{\textbf{bwtsatan 9b68m}}$|silesia.tar|
-|47179633|22.26%|$\color{green}{\textbf{14.83}}$|$\color{green}{\textbf{7.07}}$|16|$\color{green}{\textbf{bwtsatan 8b68m}}$|silesia.tar|
-|47308169|22.32%|14.70|$\color{green}{\textbf{16.54}}$|14|$\color{green}{\textbf{kanzi 7}}$|silesia.tar|
-|48377021|22.82%|$\color{green}{\textbf{22.25}}$|$\color{green}{\textbf{33.55}}$|1👑|$\color{green}{\textbf{bwtsatan 7b68m}}$|silesia.tar|
-|48389379|22.83%|12.59|6.74|19|bwtsatan 9|silesia.tar|
-|48451935|22.86%|13.86|7.52|18|bwtsatan 8|silesia.tar|
-|48682007|22.97%|1.10|$\color{green}{\textbf{84.52}}$|7|$\color{green}{\textbf{lzma 9}}$|silesia.tar|
-|48730243|22.99%|16.13|12.64|12|bzip3 512|silesia.tar|
-|48743676|23.00%|16.00|18.78|13|bsc 0e2|silesia.tar|
-|48809250|23.03%|10.71|4.37|22|bcm|silesia.tar|
-|49295208|23.26%|22.03|29.17|4🥈|bsc 0|silesia.tar|
-|49517577|23.36%|18.94|29.47|11|kanzi 6|silesia.tar|
-|49534911|23.37%|16.74|37.07|9|bwtsatan 7t4|silesia.tar|
-|49534911|23.37%|19.50|31.49|10|bwtsatan 7|silesia.tar|
-|49726407|23.46%|19.89|34.82|8|bwtsatan 6|silesia.tar|
-|50264987|23.72%|20.42|42.07|5🥉|bwtsatan 5|silesia.tar|
-|50266774|23.72%|$\color{green}{\textbf{25.10}}$|47.58|2🏆|$\color{green}{\textbf{bsc 0e0}}$|silesia.tar|
-|50335503|23.75%|21.23|39.02|6|bwtsatan 4|silesia.tar|
-|50689508|23.92%|$\color{green}{\textbf{44.08}}$|8.28|15|$\color{green}{\textbf{bsc 4}}$|silesia.tar|
-|52288827|24.67%|1.28|$\color{green}{\textbf{956.55}}$|21|$\color{green}{\textbf{zstd 22}}$|silesia.tar|
-|54026020|25.49%|26.13|51.77|3🥇|kanzi 5|silesia.tar|
-|54572811|25.75%|15.55|35.34|17|bzip2|silesia.tar|
-|211947520|100.00%|$\color{green}{\textbf{17332.97}}$|$\color{green}{\textbf{17052.66}}$|23|$\color{green}{\textbf{memcpy}}$|silesia.tar|
+|47120849|22.23%|$\color{green}{\textbf{14.54}}$|$\color{green}{\textbf{7.63}}$|17|$\color{green}{\textbf{bwtsatan 9b68m}}$|silesia.tar|
+|47179633|22.26%|$\color{green}{\textbf{19.28}}$|$\color{green}{\textbf{8.47}}$|10|$\color{green}{\textbf{bwtsatan 8b68m}}$|silesia.tar|
+|47308169|22.32%|13.97|$\color{green}{\textbf{15.78}}$|15|$\color{green}{\textbf{kanzi 7}}$|silesia.tar|
+|48377021|22.82%|$\color{green}{\textbf{26.99}}$|$\color{green}{\textbf{46.56}}$|1👑|$\color{green}{\textbf{bwtsatan 7b68m}}$|silesia.tar|
+|48389379|22.83%|12.19|6.10|20|bwtsatan 9|silesia.tar|
+|48451935|22.86%|15.31|6.53|18|bwtsatan 8|silesia.tar|
+|48682007|22.97%|1.76|$\color{green}{\textbf{103.35}}$|4🥈|$\color{green}{\textbf{lzma 9}}$|silesia.tar|
+|48730243|22.99%|17.41|12.17|16|bzip3 512|silesia.tar|
+|48743676|23.00%|18.17|19.74|13|bsc 0e2|silesia.tar|
+|48809250|23.03%|13.65|5.62|22|bcm|silesia.tar|
+|49295208|23.26%|23.96|34.36|3🥇|bsc 0|silesia.tar|
+|49517577|23.36%|18.64|27.59|12|kanzi 6|silesia.tar|
+|49534911|23.37%|18.05|42.91|11|bwtsatan 7t4|silesia.tar|
+|49534911|23.37%|21.77|35.72|8|bwtsatan 7|silesia.tar|
+|49726407|23.46%|21.46|41.97|9|bwtsatan 6|silesia.tar|
+|50264987|23.72%|23.39|39.35|5🥉|bwtsatan 5|silesia.tar|
+|50266774|23.72%|25.87|47.42|2🏆|bsc 0e0|silesia.tar|
+|50335503|23.75%|22.67|46.13|6|bwtsatan 4|silesia.tar|
+|50689508|23.92%|$\color{green}{\textbf{49.39}}$|10.05|14|$\color{green}{\textbf{bsc 4}}$|silesia.tar|
+|52288827|24.67%|1.56|$\color{green}{\textbf{824.32}}$|21|$\color{green}{\textbf{zstd 22}}$|silesia.tar|
+|54026020|25.49%|23.32|47.21|7|kanzi 5|silesia.tar|
+|54572811|25.75%|15.15|48.43|19|bzip2|silesia.tar|
+|211947520|100.00%|$\color{green}{\textbf{26214.91}}$|$\color{green}{\textbf{24556.54}}$|23|$\color{green}{\textbf{memcpy}}$|silesia.tar|
 
 ![Compression and decompression speed versus ratio](charts/benchmark_speed_vs_ratio.png)
 
