@@ -580,7 +580,7 @@ LIBS += $(LZ_LIB)
 endif
 
 ifneq ($(if $(wildcard lz0/.),$(if $(filter 0,$(LZ0)),,1)),)
-PLG_FLAGS += -D_LZ0 -DLZ0_VERSION='"0.4.0"'
+PLG_FLAGS += -D_LZ0
 LZ0_CSRCS := $(wildcard lz0/lz0/*.c) $(wildcard lz0/zx0_compressor/*.c) $(wildcard lz0/zx0_decompressor/*.c)
 
 LZ0_FLAGS := $(CFLAGS)
