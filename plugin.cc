@@ -310,6 +310,10 @@ enum {
 #define _MINLZ 0
 #endif
  P_MINLZ,
+#ifndef _MINLZRS
+#define _MINLZRS 0
+#endif
+ P_MINLZRS,
 #ifndef _MINLZC
 #define _MINLZC 0
 #endif
@@ -482,6 +486,11 @@ enum {
 #define _UNISHOX3 0
 #endif
  P_UNISHOX3,
+
+#ifndef _VELO
+#define _VELO 0
+#endif
+ P_VELO,
  
 #ifndef _WFLZ
 #define _WFLZ 0
@@ -1280,6 +1289,43 @@ size_t _mlzdecompress(unsigned char *in, size_t inlen, unsigned char *out, size_
 }
   #endif
 
+  #if _MINLZRS
+#include "turbobench_/minio-minlz/include/minlz.h"
+#define MINLZ_MAX_BLOCK_SIZE (8 << 20)
+
+size_t _mlzrscompresslevel(unsigned char *in, size_t inlen, unsigned char *out, size_t outsize, int lev) {
+  unsigned char *ip = in, *in_ = in+inlen, *op = out, *out_ = out+inlen; 
+  unsigned iplen;
+  size_t osize = outsize;
+  for(*op++ = 0; ip < in_; ip += iplen) {
+    iplen = in_ - ip > MINLZ_MAX_BLOCK_SIZE? MINLZ_MAX_BLOCK_SIZE :  in_ - ip;
+    //uint64_t oplen; int32_t rc = minlz_compress(lev, ip, iplen, op+4, osize, &oplen);
+    size_t  oplen; minlz_status rc = minlz_encode(op+4, osize, &oplen, ip, iplen, lev);
+    if(rc || oplen >= MINLZ_MAX_BLOCK_SIZE) { oplen = MINLZ_MAX_BLOCK_SIZE; memcpy(op+4, ip, MINLZ_MAX_BLOCK_SIZE); }; 
+    ctou32(op) = oplen; op += 4 + oplen;   osize -=  4 + oplen;   if(op >= out_) goto e;
+  }
+  if(op >= out_) { e: *out = 0xff; memcpy(out+1,in,inlen); op = out_+1; }
+  return op - out;
+}
+
+size_t _mlzrsdecompress(unsigned char *in, size_t inlen, unsigned char *out, size_t outlen) {
+  unsigned char *op = out, *out_ = out+outlen, *ip = in;
+  unsigned oplen;
+  if(*ip++ == 0xff) { memcpy(out,ip,outlen); return inlen+1; }
+  for(; op < out_; op += oplen) {
+    oplen = out_ - op > MINLZ_MAX_BLOCK_SIZE? MINLZ_MAX_BLOCK_SIZE :  out_ - op;
+    int iplen = ctou32(ip);
+    if(iplen == MINLZ_MAX_BLOCK_SIZE) { memcpy(op, ip+4, MINLZ_MAX_BLOCK_SIZE); } 
+    else { size_t olen; minlz_status rc = minlz_decode(op, oplen, &olen, ip+4, iplen);
+      //int rc = minlz_decompress(ip+4, iplen, op, oplen);
+      if(rc) { die("ERROR _mlzrsdecompress: minlz_decode_block "); return 0; }
+    } 
+    ip += 4 + iplen;
+  }
+  return ip - in;
+}
+  #endif
+
   #if _MINLZC
 #include "turbobench_/minlz-c/minlz.h"
   #endif
@@ -1604,6 +1650,11 @@ int _tuz_compress(const unsigned char *in, size_t inlen, unsigned char *out, siz
 #include "Turbo-Range-Coder/include_/tp.h"
 #include "Turbo-Range-Coder/include_/rcutil.h"
 #define BWT_OPTIONS(usize) (bwt_flag(usize==2, verbose) | bwt_lzp(lzp_force, lzp_nrev, lzp_lenmin) | bwt_utf8(utf8_o8, utf8_no, utf8_sort, utf8_itmax, bwt_nratio)) 
+  #endif
+
+//------  W -------------------------------------
+  #if _VELO
+#include "velo/velo/libvelo.h"
   #endif
 
 //------  W -------------------------------------
@@ -2190,6 +2241,7 @@ struct plugs plugs[] = {
   { P_MEMLZ,         "memlz",         _MEMLZ,      "memlz",                       "" },
   { P_MINIZ,         "miniz",         _MINIZ,      "miniz",                       "1,2,3,4,5,6,7,8,9" },
   { P_MINLZ,         "minlz",         _MINLZ,      "minlz",                       "0,1,2,3,4,5,6,7,8,9" },
+  { P_MINLZRS,       "minlzrs",       _MINLZRS,    "minlzrs",                     "0,1,2,3,4,5,6,7,8,9" },
   { P_MINLZC,        "minlzc",        _MINLZ,      "minlz-c",                     "0,1,2,3,4,5,6,7,8,9" },
   { P_MISA77,        "misa77",        _MISA77,     "misa77",                      "1,2,3,4,5,6,11,12,13" },
   { P_MSCOMPRESS,    "mscompress",    _MSCOMPRESS, "ms-compress",                 "2,3,4" },
@@ -2251,6 +2303,8 @@ struct plugs plugs[] = {
   
   { P_UNISHOX2,      "unishox2",      _UNISHOX2,   "unishox2",                    "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16" },
   { P_UNISHOX3,      "unishox3",      _UNISHOX3,   "unishox3",                    "" },
+
+  { P_VELO,          "velo",          _VELO,       "velo",                        "1,2,3,4,5,6,7,8,9,-1" },
   
   { P_WFLZ,          "wflz",          _WFLZ,       "wfLZ",                        "1,2" },
   { P_WLZ4,          "wlz4",          _WZIP,       "wlz4",                        "" },
@@ -2649,7 +2703,7 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
     case P_NOP: return nop();
 //=== A =============================================================================================================================
       #if _ACEAPEX
-    case P_ACE:     { lev = lev < 20?(lev + 10) % 20:lev; int64_t r = aceapex_compress(in, inlen, out, outsize, lev, threads>1?threads:1); return r > 0 ? (unsigned)r : 0; }
+    case P_ACE:     { int64_t r = aceapex_compress(in, inlen, out, outsize, lev, threads>1?threads:1); return r > 0 ? (unsigned)r : 0; }
       #endif
 
       #if _AOCL
@@ -3169,7 +3223,11 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
       #endif
 
       #if _MINLZ
-    case P_MINLZ: { int64_t rc = _mlzcompresslevel(in, inlen, out, outsize, lev);  /*if(rc <= 0) die("error:minlzc %lld\n", rc); die("rc=%lld ", rc);*/ return rc; }
+    case P_MINLZ: { int64_t rc = _mlzcompresslevel(in, inlen, out, outsize, lev);  return rc; }
+      #endif
+
+      #if _MINLZRS
+    case P_MINLZRS: { int64_t rc = _mlzrscompresslevel(in, inlen, out, outsize, lev); return rc; }
       #endif
 
       #if _MINLZC
@@ -3409,6 +3467,14 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
     case P_UNISHOX3:  { unishox3 usx3; return usx3.compress(in, inlen, USX3_API_OUT_AND_LEN(out,outsize) ); }
       #endif
 
+//=== V =============================================================================================================================
+      #if _VELO
+    case P_VELO: { velo_compress_options_t opts; velo_default_options(&opts);
+      opts.level              = lev;  // 1..9 = HUFF8+LZ (~16.8%), VELO_LEVEL_TURBO_FAST (-1) / VELO_LEVEL_TURBO_MAX (-2) = >5 GiB/s Turbo
+      opts.independent_chunks = 1;    // Optional: enables multi-threaded decompression
+      return velo_compress(in, inlen, out, outsize, &opts);
+    }
+      #endif
 //=== W =============================================================================================================================
       #if _WFLZ
     case P_WFLZ:    return lev<=1?wfLZ_CompressFast( (const uint8_t* WF_RESTRICT const)in, inlen, (uint8_t* WF_RESTRICT const)out, (const uint8_t* WF_RESTRICT)workmem, 0 ):
@@ -4336,6 +4402,10 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
     case P_MINLZ: return _mlzdecompress(in, inlen, out, outlen);                          
       #endif
 
+      #if _MINLZRS
+    case P_MINLZRS: return _mlzrsdecompress(in, inlen, out, outlen);                          
+      #endif
+
       #if _MINLZC
     case P_MINLZC: return minlz_decompress(in, inlen, out, outlen);                     
       #endif
@@ -4537,6 +4607,10 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
     case P_UNISHOX3: { unishox3 usx3; return usx3.decompress(in, inlen, USX3_API_OUT_AND_LEN(out,outlen) ); }
       #endif
 
+//=== V =============================================================================================================================
+      #if _VELO
+    case P_VELO: return velo_decompress_mt(in, inlen, out, outlen, 4);
+      #endif
 //=== W =============================================================================================================================
       #if _WFLZ
     case P_WFLZ:    wfLZ_Decompress( in, out); return inlen;
@@ -5142,7 +5216,9 @@ char *codver(int codec, char *v, char *s) {
       #if _MINLZ
     case P_MINLZ: return "v1.3.0";
       #endif
-
+      #if _MINLZRS
+    case P_MINLZRS: return "v1.0";
+      #endif
       #if _MINLZC
     case P_MINLZC: return "minlz-c gist"; 
       #endif
