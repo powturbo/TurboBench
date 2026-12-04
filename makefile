@@ -882,6 +882,14 @@ ifneq ($(wildcard mbrotli/.),)
   RUST_FEATURES += mbrotli
   PLG_FLAGS += -D_MBROTLI
 endif
+ifneq ($(wildcard minlz-rs/.),)
+  RUST_FEATURES += minlz
+  PLG_FLAGS += -D_MINLZRS
+endif
+ifneq ($(wildcard mzstd/.),)
+  RUST_FEATURES += mzstd
+  PLG_FLAGS += -D_MZSTD
+endif
 ifneq ($(wildcard orz/.),)
   RUST_FEATURES += orz
   PLG_FLAGS += -D_ORZ
@@ -889,10 +897,6 @@ endif
 ifneq ($(wildcard pulsar-best/.),)
   RUST_FEATURES += pulsar
   PLG_FLAGS += -D_PULSAR
-endif
-ifneq ($(wildcard mzstd/.),)
-  RUST_FEATURES += mzstd
-  PLG_FLAGS += -D_MZSTD
 endif
 ifneq ($(wildcard zlib-rs/.),)
   RUST_FEATURES += zlib-rs
@@ -948,6 +952,7 @@ $(RUST_MANIFEST): $(RUST_DIR)/Cargo.toml | $(PCO_C_BUILD)/Cargo.toml $(SZSTD_CAP
 		-e 's|path\s*=\s*"\.\./Glyd"|path = "$(abspath Glyd)"|' \
 		-e 's|path\s*=\s*"\.\./mbrotli/mbrotli-ffi"|path = "$(abspath mbrotli/mbrotli-ffi)"|' \
 		-e 's|path\s*=\s*"\.\./mzstd/mzstd-ffi"|path = "$(abspath mzstd/mzstd-ffi)"|' \
+		-e 's|path\s*=\s*"\.\./turbobench_/minio-minlz"|path = "$(abspath turbobench_/minio-minlz)"|' \
 		-e 's|path\s*=\s*"\.\./turbobench_/orz-ffi"|path = "$(abspath turbobench_/orz-ffi)"|' \
 		-e 's|path\s*=\s*"\.\./pcodec/pco_c"|path = "$(abspath $(PCO_C_BUILD))"|' \
 		-e 's|path\s*=\s*"\.\./pulsar-best"|path = "$(abspath pulsar-best)"|' \
@@ -1037,6 +1042,19 @@ TSQ_LIB = $(BUILD)/tsq/libturbosqueeze.a
 $(TSQ_LIB): $(TSQ_SRCS)
 	$(CMAKE) -S turbosqueeze -B $(BUILD)/tsq && $(MAKE) -C $(BUILD)/tsq
 LIBS += $(TSQ_LIB)
+endif
+
+#--- V -----------------------------------------------------------------------------------------------------------------
+ifneq ($(if $(wildcard velo/.),$(if $(filter 0,$(VELO)),,1)),)
+PLG_FLAGS+=-D_VELO
+VELO_DIR=velo
+VELO_SRCS := $(wildcard velo/src/*.*)
+VELO_LIB = $(BUILD)/velo/build/libvelo.a
+$(VELO_LIB):  $(VELO_SRCS)
+	@mkdir -p $(BUILD)/velo
+	$(MAKE) build/libvelo.a -C $(VELO_DIR)/velo BUILD=$(abspath $(BUILD)/velo) 
+	mv $(VELO_DIR)/velo/build $(BUILD)/velo
+LIBS += $(VELO_LIB)
 endif
 
 #--- W ------------------------------------------------------------------------------------------------------------------
