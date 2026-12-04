@@ -43,7 +43,6 @@ enum {
 #define _ACEAPEX 0
 #endif
  P_ACE,
- P_ACEFAST,
  P_ACECUDA,
 
 #ifndef _AOCL
@@ -2104,8 +2103,7 @@ HUF_PUBLIC_API size_t HUF_decompress(void* dst,  size_t originalSize, const void
   
 //------------------------------------------------- registry -------------------------------------------------------------------------------------------------
 struct plugs plugs[] = {
-  { P_ACE,           "aceapex",       _ACEAPEX,    "aceapex",                     "1,2,3,4,5,6,7,8,11,12,13,14,21/t#" },
-  { P_ACEFAST,       "aceapex_fast",  _ACEAPEX,    "aceapex fast",                "1,2,3,4,5,6,7,8/t#" }, //{ P_ACECUDA,       "aceapex_cuda",  _ACEAPEX,    "aceapex cuda",                "1,2" },
+  { P_ACE,           "aceapex",       _ACEAPEX,    "aceapex",                     "1,2,3,4,11,12,13,14,15,16,17,18,21/t#" }, //{ P_ACECUDA,       "aceapex_cuda",  _ACEAPEX,    "aceapex cuda",                "1,2" },
   { P_AOCL_LZ4,      "aocl-lz4",      _AOCL,       "AMD aocl-compression lz4",    "0,1,2,3,4,5,6,7,8,9,10,11,12" },
   { P_AOCL_LZMA,     "aocl-lzma",     _AOCL,       "AMD aocl-compression lzma",   "1,2,3,4,5,6,7,8,9" },
   { P_AOCL_BZIP2,    "aocl-bzip2",    _AOCL,       "AMD aocl-compression bzip2",  "" },
@@ -2651,8 +2649,7 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
     case P_NOP: return nop();
 //=== A =============================================================================================================================
       #if _ACEAPEX
-    case P_ACEFAST: lev += 10; 
-    case P_ACE:     { int64_t r = aceapex_compress(in, inlen, out, outsize, lev, threads>1?threads:1); return r > 0 ? (unsigned)r : 0; }
+    case P_ACE:     { lev = lev < 20?(lev + 10) % 20:lev; int64_t r = aceapex_compress(in, inlen, out, outsize, lev, threads>1?threads:1); return r > 0 ? (unsigned)r : 0; }
       #endif
 
       #if _AOCL
@@ -3942,7 +3939,6 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
     case P_NOP: return nop();
 //=== A =============================================================================================================================
       #if _ACEAPEX
-    case P_ACEFAST: 
     case P_ACE:     { int64_t r = aceapex_decompress_mt(in, inlen, out, outlen, threads>1?threads:1); return r == (int64_t)outlen ? inlen : 0; }
       #endif
 
@@ -5000,7 +4996,7 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
 char *codver(int codec, char *v, char *s) {
   switch(codec) { 
       #if _ACEAPEX
-    case P_ACE: case P_ACEFAST: sprintf(s, "v%s MT", ACEAPEX_VERSION_STRING); break;
+    case P_ACE: sprintf(s, "v%s MT", ACEAPEX_VERSION_STRING); break;
       #endif
       #if _AOCL
     case P_AOCL_LZ4: case P_AOCL_LZ4HC: case P_AOCL_LZMA: case P_AOCL_BZIP2: case P_AOCL_SNAPPY: case P_AOCL_ZLIB: case P_AOCL_ZSTD: sprintf(s, "%s MT", aocl_llc_version()); break;
