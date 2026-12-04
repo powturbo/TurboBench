@@ -1,0 +1,22 @@
+[package]
+name = "minlz"            
+version = "0.1.0"
+edition = "2021"
+description = "C bindings for minio-minlz (MinLZ compression)"
+license = "Apache-2.0"
+repository = "https://github.com/minio/minlz-rs"
+publish = false
+
+[lib]
+name = "minlz"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+# The real MinLZ implementation (different package name → no conflict)
+minlz = { package = "minio-minlz", git = "https://github.com/minio/minlz-rs" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
+strip = true

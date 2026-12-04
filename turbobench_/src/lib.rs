@@ -7,6 +7,9 @@ pub use glyd::*;
 #[cfg(feature = "mbrotli")]
 pub use mbrotli_ffi;
 
+#[cfg(feature = "minlz")]
+pub use minlz::*;
+
 #[cfg(feature = "pcodec")]
 pub use cpcodec;
 
