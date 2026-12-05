@@ -1046,7 +1046,7 @@ endif
 
 #--- V -----------------------------------------------------------------------------------------------------------------
 ifneq ($(if $(wildcard velo/.),$(if $(filter 0,$(VELO)),,1)),)
-#ifeq ($(ARCH),riscv64)
+ifneq ($(ARCH),riscv64)
 PLG_FLAGS+=-D_VELO
 VELO_DIR=velo
 VELO_SRCS := $(wildcard velo/src/*.*)
