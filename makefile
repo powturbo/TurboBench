@@ -1046,6 +1046,7 @@ endif
 
 #--- V -----------------------------------------------------------------------------------------------------------------
 ifneq ($(if $(wildcard velo/.),$(if $(filter 0,$(VELO)),,1)),)
+#ifeq ($(ARCH),riscv64)
 PLG_FLAGS+=-D_VELO
 VELO_DIR=velo
 VELO_SRCS := $(wildcard velo/src/*.*)
@@ -1055,6 +1056,7 @@ $(VELO_LIB):  $(VELO_SRCS)
 	$(MAKE) build/libvelo.a -C $(VELO_DIR)/velo BUILD=$(abspath $(BUILD)/velo) 
 	mv $(VELO_DIR)/velo/build $(BUILD)/velo
 LIBS += $(VELO_LIB)
+endif
 endif
 
 #--- W ------------------------------------------------------------------------------------------------------------------
