@@ -1648,7 +1648,10 @@ int _tuz_compress(const unsigned char *in, size_t inlen, unsigned char *out, siz
 #include "Turbo-Range-Coder/include/turborc.h"
 #include "Turbo-Range-Coder/include/anscdf.h"
 #include "Turbo-Range-Coder/include_/tp.h"
-#include "Turbo-Range-Coder/include_/rcutil.h"
+//#include "Turbo-Range-Coder/include_/rcutil.h"
+#define LZP_ESC 0xff
+extern "C" size_t lzpenc(unsigned char *__restrict in, size_t inlen, unsigned char *__restrict out, unsigned lenmin, unsigned h_bits, unsigned lzpesc);
+extern "C" size_t lzpdec(unsigned char *__restrict in, size_t inlen, unsigned char *__restrict out, size_t outlen);
 #define BWT_OPTIONS(usize) (bwt_flag(usize==2, verbose) | bwt_lzp(lzp_force, lzp_nrev, lzp_lenmin) | bwt_utf8(utf8_o8, utf8_no, utf8_sort, utf8_itmax, bwt_nratio)) 
   #endif
 
@@ -3940,7 +3943,7 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
         //case 100: { unsigned esize = (q=strchr(prm,'u'))?atoi(q+1):4; tpenc( in, inlen, out, esize?esize:4); return inlen; }  
         //case 101: { unsigned esize = (q=strchr(prm,'u'))?atoi(q+1):4; tp4enc(in, inlen, out, esize?esize:4); return inlen; }       
     //case 21: return utf8enc( in, inlen, out, bwtflag(1)|BWT_COPY|BWT_RATIO);
-        case 90: { int hashsize = (q = strchr(prm,'h'))?atoi(q+(q[2]=='='?2:1)):16, lenmin = (q = strchr(prm,'l'))?atoi(q+(q[2]=='='?2:1)):32; return lzpenc( in, inlen, out, lenmin, hashsize); }
+        case 90: { int hashsize = (q = strchr(prm,'h'))?atoi(q+(q[2]=='='?2:1)):16, lenmin = (q = strchr(prm,'l'))?atoi(q+(q[2]=='='?2:1)):32; return lzpenc(in, inlen, out, lenmin, hashsize, LZP_ESC); }
         default: return 0;
       }
     }
@@ -5014,7 +5017,7 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
         case 56 : return anscdfdec(in, outlen, out);
         //case 100: { unsigned esize = (q=strchr(prm,'u'))?atoi(q+1):4; tpdec( in, outlen, out, esize?esize:4); return inlen; }  
         //case 101: { unsigned esize = (q=strchr(prm,'u'))?atoi(q+1):4; tp4dec(in, outlen, out, esize?esize:4); return inlen; }       
-        case 90: return lzpdec(in, inlen, out, outlen); 
+        case 90: if(in[0] == 0xff) printf("\n!FF"); return lzpdec(in, inlen, out, outlen); 
         default: return 0;
         //case 21 : if(inlen==outlen) memcpy(out,in,outlen); else utf8dec( in, outlen, out); return outlen;
       }   
