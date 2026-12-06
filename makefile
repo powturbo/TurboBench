@@ -1094,7 +1094,7 @@ endif
 
 ifneq ($(if $(wildcard zlib-ng/.),$(if $(filter 0,$(ZLIB_NG)),,1)),)
 PLG_FLAGS += -D_ZLIB_NG -I$(BUILD)/zlib-ng
-ZLIB_NG_SRCS := $(wildcard zlib-ng/*.[ch])  $(wildcard zlib-ng/*/*.[ch]) 
+ZLIB_NG_SRCS := $(wildcard zlib-ng/*.[ch]) $(wildcard zlib-ng/arch/*/*.[ch]) 
 ZLIB_NG_LIB = $(BUILD)/zlib-ng/libz-ng.a
 ifdef CROSS
 $(ZLIB_NG_LIB): $(ZLIB_NG_SRCS)
