@@ -216,3 +216,6 @@
 [submodule "minlz-rs"]
 	path = minlz-rs
 	url = https://github.com/minio/minlz-rs.git
+[submodule "Blaze"]
+	path = Blaze
+	url = https://github.com/BenGrenier8/Blaze.git
