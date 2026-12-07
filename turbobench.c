@@ -557,6 +557,7 @@ enum {
   FMT_TEXT=1,
   FMT_HTML,
   FMT_HTMLT,
+  FMT_GITHUB,
   FMT_MARKDOWN,
   FMT_VBULLETIN,  // ex. post to encode.ru
   FMT_VBULLETIN2,
@@ -680,6 +681,7 @@ void plugsprtv(FILE *f, int fmt) {
         case FMT_HTML     :
           fprintf(f, "<li>%s\n", name );
           break;
+        case FMT_GITHUB :
         case FMT_MARKDOWN :
           fprintf(f, " - %s\n", name );
           break;
@@ -1365,7 +1367,7 @@ void plugprth(FILE *f, int fmt, char *t) {
     case FMT_HTML:
       fprintf(f,"<html><head><meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\"><title>TurboBench: %s - </title>%s%s%s%s%s</head><body>\n", s, plot, jquery, tstyle, table, code);
        break;
-    case FMT_MARKDOWN:
+    case FMT_GITHUB: case FMT_MARKDOWN:
       fprintf(f,"#### %s (bold = pareto)  MB=1.000.000\n", s);
       break;
   }
@@ -1402,7 +1404,7 @@ void plugprtth(FILE *f, int fmt) {
     case FMT_HTML:
       fprintf(f,"<h3>TurboBench: Compressor Benchmark</h3><table id='myTable' class='tablesorter' style=\"width:35%%\"><thead><tr><th>C Size</th><th>ratio%%</th><th>C MB/s</th><th>D MB/s</th><th>Name</th><th>C Mem</th><th>D Mem</th><th>File</th></tr></thead><tbody>\n");
       break;
-    case FMT_MARKDOWN:
+    case FMT_GITHUB: case FMT_MARKDOWN:
       if(memout)
         fprintf(f,"|C Size|ratio%|C MB/s|D MB/s|Rank|C Mem|C Stack|D Mem|D Stack|Name|File|\n|--------:|-----:|--------:|--------:|--------:|--------:|--------:|--------:|----------------|----------------|----------------|\n");
       else  
@@ -1434,7 +1436,7 @@ void plugprttf(FILE *f, int fmt) {
     case FMT_HTML:
       fprintf(f,"</tbody></table>\n");
       break;
-    case FMT_MARKDOWN:
+    case FMT_GITHUB: case FMT_MARKDOWN:
       fprintf(f,"\n\n");
       break;
   }
@@ -1512,9 +1514,9 @@ void plugprt(plug_t *plug, unsigned long long totinlen, char *finame, int fmt, d
         plug->memc, plug->memd,
         finame);
       break;
-    case FMT_MARKDOWN: { char sname[256],*p,*q;
-      #define MD_B "$\\color{green}{\\textbf{"
-      #define MD_E "}}$"
+    case FMT_GITHUB: case FMT_MARKDOWN: { char sname[256],*p,*q;
+      char *MD_B = "$\\color{green}{\\textbf{", *MD_E = "}}$";
+      if(fmt == FMT_MARKDOWN) MD_B = "**", MD_E = "**";
       for(p = name, q=sname; *p; p++,q++) { if(*p == '_') { *q++ = '\\'; *q++ = '\\'; } *q = *p; } *q = 0;
       if(memout)
         fprintf(f, "|%"PRIu64"|%s|%s%.2f%s|%s%.2f%s|%d%s|%llu|%llu|%llu|%llu|%s%s%s%s|%s|\n", plug->len, sratio, c?MD_B:"",  tc, c?MD_E:"",    d?MD_B:"",  td, d?MD_E:"", score, score<MEDALMAX?medal[score]:" ", 
@@ -2196,7 +2198,7 @@ void usage(char *pgm, int bsize) {
   fprintf(stderr, " -l#      # = 1 : print all groups/plugins, # = 2 : print all codecs\n");
   fprintf(stderr, " -S#      Plot transfer speed: #=1 Comp        speedup #=2 Decomp speedup #=3 Comp        'MB/s' #=4 Decomp 'MB/s'\n");
   fprintf(stderr, "                               #=4 Comp+Decomp speedup                    #=5 Comp+Decomp 'MB/s'\n");
-  fprintf(stderr, " -p#      #='print format' 1=text 2=html 3=htm 4=markdown 5/6:vBulletin 7:csv(comma) 8=tsv(tab)\n");
+  fprintf(stderr, " -p#      #='print format' 1=text 2=html 3=htm 4=github-markdown 5=markdown 6/7:vBulletin 8:csv(comma) 9=tsv(tab)\n");
   fprintf(stderr, " -H       print SVG charts\n");
   fprintf(stderr, " -Q#      # Plot window 0:1920x1080, 1:1600x900, 2:1280x720, 3:800x600 {1}\n");
   fprintf(stderr, " -g       -g:no merge w/ old result 'file.tbb', -gg:process w/o output (use for fuzzing)\n");
