@@ -265,6 +265,10 @@ $(BUILD)/turbobench_/blaris/blaris_l%.o: turbobench_/blaris/blaris_tb.c $(wildca
 OB += $(BLARIS_OBJS)
 endif
 
+ifneq ($(if $(wildcard Blaze/.),$(if $(filter 0,$(BLAZE)),,1)),)
+PLG_FLAGS+=-D_BLAZE
+endif
+
 ifneq ($(if $(wildcard brotli/.),$(if $(filter 0,$(BROTLI)),,1)),)
 PLG_FLAGS+=-D_BROTLI -Ibrotli/c/include
 BROTLI_SRCS := $(wildcard brotli/c/common/*.c) $(wildcard brotli/c/dec/*.c) $(wildcard brotli/*.c) $(wildcard brotli/c/enc/*.c)
@@ -1002,6 +1006,24 @@ LIBS += $(RUST_LIB)
 endif # OS == Linux
 endif # RUST != 0
 
+#--- S ---------------------------------------------------------------------------------------------------------------------------
+ifneq ($(wildcard snappy0/.),)
+# configure or copy directory "snappy_/*" to "snappy"
+ifneq (,$(wildcard snappy/snappy-stubs-public.h))
+CXXFLAGS+=-D_SNAPPY
+OB+=$(call obj,snappy/snappy-sinksource.o snappy/snappy-stubs-internal.o snappy/snappy.o)
+endif
+endif
+
+ifneq ($(if $(wildcard snappy/.),$(if $(filter 0,$(SNAPPY)),,1)),)
+PLG_FLAGS += -D_SNAPPY -I$(BUILD)/snappy
+SNAPPY_SRCS := $(wildcard snappy/*.cc)  $(wildcard snappy/*.h) 
+SNAPPY_LIB = $(BUILD)/snappy/libsnappy.a
+$(SNAPPY_LIB): $(SNAPPY_SRCS)
+	$(CMAKE) -S snappy -B $(BUILD)/snappy -DSNAPPY_BUILD_TESTS=OFF -DSNAPPY_BUILD_BENCHMARKS=OFF -DSNAPPY_INSTALL=OFF && $(MAKE) -C $(BUILD)/snappy 
+LIBS += $(SNAPPY_LIB)
+endif
+
 #--- T ----------------------------------------------------------------------------------------------------------------------------
 ifneq ($(wildcard tamp/.),)
 PLG_FLAGS+=-D_TAMP
@@ -1034,7 +1056,7 @@ ifneq ($(wildcard Turbo-Range-Coder/.),)
 ifneq ($(ARCH),loongarch64)
 PLG_FLAGS += -D_TURBORC
 RC_DIR  := Turbo-Range-Coder
-ifneq ($(wildcard ../Turbo-Range-Coder/.),)
+ifneq ($(wildcard ../Turbo-Range-Coder0/.),)
 RC_DIR  := ../Turbo-Range-Coder
 endif
 RC_SRCS := $(wildcard $(RC_DIR)/*.[ch]) $(wildcard $(RC_DIR)/include_/*.h) 
