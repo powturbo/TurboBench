@@ -760,8 +760,8 @@ LIBS += $(MINLZ_LIB)
 endif
 
 ifneq ($(if $(wildcard ClickHouse0/.),$(if $(filter 0,$(CLIKHOUSE)),,1)),)
-PLG_FLAGS += -D_MINLZCH
-MINLZCH_SRCS := $(wildcard ClickHouse/src/Compression/MinLZ*.cpp) ClickHouse/src/Common/PODArray.cpp
+PLG_FLAGS += -D_MINLZCH -IClickHouse/base
+MINLZCH_SRCS := $(wildcard ClickHouse/src/Compression/MinLZ*.cpp) ClickHouse/src/Common/Allocator.cpp
 MINLZCH_OBJS := $(call obj,$(MINLZCH_SRCS))
 $(MINLZCH_OBJS): $(BUILD)/%.o: %.cpp | $(BUILD)
 	@mkdir -p $(dir $@)
@@ -1685,7 +1685,7 @@ OB+=$(BUILD)/plugin.o
 
 $(BUILD)/plugin.o: plugin.cc | $(LIBS) 
 	@mkdir -p $(dir $@)
-	$(CXX) -O3 $(MARCH) $(PLG_FLAGS) $(CXXFLAGS) -std=c++23  $< -c -o $@
+	$(CXL) -O3 $(MARCH) $(PLG_FLAGS) $(CXXFLAGS) -std=c++23  $< -c -o $@
 
 $(BUILD)/turbobench.o: turbobench.c | $(LIBS) 
 	@mkdir -p $(dir $@)
