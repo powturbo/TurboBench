@@ -318,6 +318,10 @@ enum {
 #define _MINLZC 0
 #endif
  P_MINLZC,
+#ifndef _MINLZCH
+#define _MINLZCH 0
+#endif
+ P_MINLZCH,
 #ifndef _MISA77
 #define _MISA77 0
 #endif
@@ -1293,7 +1297,7 @@ size_t _mlzdecompress(unsigned char *in, size_t inlen, unsigned char *out, size_
 #include "turbobench_/minio-minlz/include/minlz.h"
 #define MINLZ_MAX_BLOCK_SIZE (8 << 20)
 
-size_t _mlzrscompresslevel(unsigned char *in, size_t inlen, unsigned char *out, size_t outsize, int lev) {
+size_t _mlzrscompress(unsigned char *in, size_t inlen, unsigned char *out, size_t outsize, int lev) {
   unsigned char *ip = in, *in_ = in+inlen, *op = out, *out_ = out+inlen; 
   unsigned iplen;
   size_t osize = outsize;
@@ -1319,6 +1323,49 @@ size_t _mlzrsdecompress(unsigned char *in, size_t inlen, unsigned char *out, siz
     else { size_t olen; minlz_status rc = minlz_decode(op, oplen, &olen, ip+4, iplen);
       //int rc = minlz_decompress(ip+4, iplen, op, oplen);
       if(rc) { die("ERROR _mlzrsdecompress: minlz_decode_block "); return 0; }
+    } 
+    ip += 4 + iplen;
+  }
+  return ip - in;
+}
+  #endif
+
+  #if _MINLZCH
+//#include "ClickHouse/src/Compression/MinLZ.h"
+//typedef uint8_t UInt8;
+using UInt8 = char8_t;
+
+namespace DB::MinLZ {
+constexpr size_t maxCompressedSize(size_t size) { return size + 2 + 64; }
+size_t compress(const UInt8 * src, size_t size, UInt8 * dst, int level);
+bool decompress(const UInt8 * src, size_t src_size, UInt8 * dst, size_t dst_size);
+}
+#define MINLZ_MAX_BLOCK_SIZE (8 << 20)
+
+size_t _mlzchcompress(unsigned char *in, size_t inlen, unsigned char *out, size_t outsize, int lev) {
+  unsigned char *ip = in, *in_ = in+inlen, *op = out, *out_ = out+inlen; 
+  unsigned iplen;
+  size_t osize = outsize;
+  for(*op++ = 0; ip < in_; ip += iplen) {
+    iplen = in_ - ip > MINLZ_MAX_BLOCK_SIZE? MINLZ_MAX_BLOCK_SIZE :  in_ - ip;
+    int oplen = DB::MinLZ::compress((const UInt8 *)in, iplen, (UInt8 *)(op+4), lev); 
+    if(oplen <= 0 || oplen >= MINLZ_MAX_BLOCK_SIZE) { oplen = MINLZ_MAX_BLOCK_SIZE; memcpy(op+4, ip, MINLZ_MAX_BLOCK_SIZE); }; 
+    ctou32(op) = oplen; op += 4 + oplen;   osize -=  4 + oplen;   if(op >= out_) goto e;
+  }
+  if(op >= out_) { e: *out = 0xff; memcpy(out+1,in,inlen); op = out_+1; }
+  return op - out;
+}
+
+size_t _mlzchdecompress(unsigned char *in, size_t inlen, unsigned char *out, size_t outlen) {
+  unsigned char *op = out, *out_ = out+outlen, *ip = in;
+  unsigned oplen;
+  if(*ip++ == 0xff) { memcpy(out,ip,outlen); return inlen+1; }
+  for(; op < out_; op += oplen) {
+    oplen = out_ - op > MINLZ_MAX_BLOCK_SIZE? MINLZ_MAX_BLOCK_SIZE :  out_ - op;
+    int iplen = ctou32(ip);
+    if(iplen == MINLZ_MAX_BLOCK_SIZE) { memcpy(op, ip+4, MINLZ_MAX_BLOCK_SIZE); }
+    else { int rc = DB::MinLZ::decompress((const UInt8 *)(ip+4), iplen, (UInt8 *)op, oplen);
+      if(rc < 0) { die("ERROR minlz_decode_block "); return 0; }
     } 
     ip += 4 + iplen;
   }
@@ -2244,6 +2291,7 @@ struct plugs plugs[] = {
   { P_MEMLZ,         "memlz",         _MEMLZ,      "memlz",                       "" },
   { P_MINIZ,         "miniz",         _MINIZ,      "miniz",                       "1,2,3,4,5,6,7,8,9" },
   { P_MINLZ,         "minlz",         _MINLZ,      "minlz",                       "0,1,2,3,4,5,6,7,8,9" },
+  { P_MINLZCH,       "minlzch",       _MINLZCH,    "minlz-ch",                    "1,2,4,5,6,7,-1" },
   { P_MINLZRS,       "minlzrs",       _MINLZRS,    "minlzrs",                     "0,1,2,3,4,5,6,7,8,9" },
   { P_MINLZC,        "minlzc",        _MINLZ,      "minlz-c",                     "0,1,2,3,4,5,6,7,8,9" },
   { P_MISA77,        "misa77",        _MISA77,     "misa77",                      "1,2,3,4,5,6,11,12,13" },
@@ -3229,8 +3277,12 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
     case P_MINLZ: { int64_t rc = _mlzcompresslevel(in, inlen, out, outsize, lev);  return rc; }
       #endif
 
+      #if _MINLZCH
+    case P_MINLZCH: { int64_t rc = _mlzchcompress(in, inlen, out, outsize, lev); return rc; }
+      #endif
+
       #if _MINLZRS
-    case P_MINLZRS: { int64_t rc = _mlzrscompresslevel(in, inlen, out, outsize, lev); return rc; }
+    case P_MINLZRS: { int64_t rc = _mlzrscompress(in, inlen, out, outsize, lev); return rc; }
       #endif
 
       #if _MINLZC
@@ -4403,6 +4455,10 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
 
       #if _MINLZ
     case P_MINLZ: return _mlzdecompress(in, inlen, out, outlen);                          
+      #endif
+
+      #if _MINLZCH
+    case P_MINLZCH: return _mlzchdecompress(in, inlen, out, outlen);                          
       #endif
 
       #if _MINLZRS
