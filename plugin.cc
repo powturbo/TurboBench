@@ -1313,7 +1313,7 @@ size_t _mlzrscompress(unsigned char *in, size_t inlen, unsigned char *out, size_
   for(*op++ = 0; ip < in_; ip += iplen) {
     iplen = in_ - ip > MINLZ_MAX_BLOCK_SIZE? MINLZ_MAX_BLOCK_SIZE :  in_ - ip;
     //uint64_t oplen; int32_t rc = minlz_compress(lev, ip, iplen, op+4, osize, &oplen);
-    size_t  oplen; minlz_status rc = minlz_encode(op+4, osize, &oplen, ip, iplen, lev);
+    size_t  oplen; minlz_status rc = minlz_encode((uint8_t *)(op+4), osize, &oplen, (const uint8_t *)ip, iplen, (minlz_level)lev);
     if(rc || oplen >= MINLZ_MAX_BLOCK_SIZE) { oplen = MINLZ_MAX_BLOCK_SIZE; memcpy(op+4, ip, MINLZ_MAX_BLOCK_SIZE); }; 
     ctou32(op) = oplen; op += 4 + oplen;   osize -=  4 + oplen;   if(op >= out_) goto e;
   }
@@ -1329,7 +1329,7 @@ size_t _mlzrsdecompress(unsigned char *in, size_t inlen, unsigned char *out, siz
     oplen = out_ - op > MINLZ_MAX_BLOCK_SIZE? MINLZ_MAX_BLOCK_SIZE :  out_ - op;
     int iplen = ctou32(ip);
     if(iplen == MINLZ_MAX_BLOCK_SIZE) { memcpy(op, ip+4, MINLZ_MAX_BLOCK_SIZE); } 
-    else { size_t olen; minlz_status rc = minlz_decode(op, oplen, &olen, ip+4, iplen);
+    else { size_t olen; minlz_status rc = minlz_decode((uint8_t *)op, oplen, &olen, (const uint8_t *)(ip+4), iplen);
       //int rc = minlz_decompress(ip+4, iplen, op, oplen);
       if(rc) { die("ERROR _mlzrsdecompress: minlz_decode_block "); return 0; }
     } 
@@ -1340,24 +1340,81 @@ size_t _mlzrsdecompress(unsigned char *in, size_t inlen, unsigned char *out, siz
   #endif
 
   #if _MINLZCH
-//#include "ClickHouse/src/Compression/MinLZ.h"
+#include "ClickHouse/src/Compression/MinLZ.h"
+#if 0
 //typedef uint8_t UInt8;
 using UInt8 = char8_t;
 
+class Scratch
+{
+public:
+    /// The parts are in use at the same time, so each of them is a piece of memory of its own.
+    enum Part : UInt8
+    {
+        /// The hash tables of the search for matches.
+        TABLES,
+        /// The memory of the encoder or of the decoder of a block with entropy coding.
+        STREAMS,
+        /// Not used by `compress` and `decompress`: for a caller that needs a buffer for the time of several calls,
+        /// such as the place for a second block of the same data.
+        CALLER,
+
+        NUM_PARTS,
+    };
+
+    Scratch() = default;
+
+    /// An object that was never used costs nothing to create and to destroy.
+    ~Scratch()
+    {
+        if (allocated_bytes)
+            shrinkTo(0);
+    }
+
+    Scratch(const Scratch &) = delete;
+    Scratch & operator=(const Scratch &) = delete;
+
+    /// `size` bytes of the part, aligned to 64 bytes. Their content is unspecified. They are valid until the next
+    /// call for the same part. The memory limit applies to the memory as to the other buffers: if the part has to
+    /// become larger and the memory cannot be allocated, an exception is thrown and the part is left empty.
+    UInt8 * get(Part part, size_t size);
+
+    /// The memory of all the parts, in bytes, as the memory tracker counts it.
+    [[nodiscard]] size_t allocatedBytes() const { return allocated_bytes; }
+
+    /// Frees the largest parts until the memory of the object is at most `max_bytes`: for a caller that keeps
+    /// the object and does not want to keep what an unusually large block needed.
+    void shrinkTo(size_t max_bytes);
+
+private:
+    struct Buffer
+    {
+        UInt8 * data = nullptr;
+        size_t capacity = 0;
+    };
+
+    void release(Buffer & buffer);
+
+    Buffer parts[NUM_PARTS];
+    size_t allocated_bytes = 0;
+};
+
 namespace DB::MinLZ {
 constexpr size_t maxCompressedSize(size_t size) { return size + 2 + 64; }
-size_t compress(const UInt8 * src, size_t size, UInt8 * dst, int level);
-bool decompress(const UInt8 * src, size_t src_size, UInt8 * dst, size_t dst_size);
+size_t compress(const UInt8 * src, size_t size, UInt8 * dst, int level, Scratch &scratch);
+bool decompress(const UInt8 * src, size_t src_size, UInt8 * dst, size_t dst_size,Scratch &scratch);
 }
+#endif
 #define MINLZ_MAX_BLOCK_SIZE (8 << 20)
 
 size_t _mlzchcompress(unsigned char *in, size_t inlen, unsigned char *out, size_t outsize, int lev) {
   unsigned char *ip = in, *in_ = in+inlen, *op = out, *out_ = out+inlen; 
   unsigned iplen;
   size_t osize = outsize;
+  DB::MinLZ::Scratch scratch;
   for(*op++ = 0; ip < in_; ip += iplen) {
     iplen = in_ - ip > MINLZ_MAX_BLOCK_SIZE? MINLZ_MAX_BLOCK_SIZE :  in_ - ip;
-    int oplen = DB::MinLZ::compress((const UInt8 *)in, iplen, (UInt8 *)(op+4), lev); 
+    int oplen = DB::MinLZ::compress((const UInt8 *)in, iplen, (UInt8 *)(op+4), lev, scratch); 
     if(oplen <= 0 || oplen >= MINLZ_MAX_BLOCK_SIZE) { oplen = MINLZ_MAX_BLOCK_SIZE; memcpy(op+4, ip, MINLZ_MAX_BLOCK_SIZE); }; 
     ctou32(op) = oplen; op += 4 + oplen;   osize -=  4 + oplen;   if(op >= out_) goto e;
   }
@@ -1368,12 +1425,13 @@ size_t _mlzchcompress(unsigned char *in, size_t inlen, unsigned char *out, size_
 size_t _mlzchdecompress(unsigned char *in, size_t inlen, unsigned char *out, size_t outlen) {
   unsigned char *op = out, *out_ = out+outlen, *ip = in;
   unsigned oplen;
+  DB::MinLZ::Scratch scratch;
   if(*ip++ == 0xff) { memcpy(out,ip,outlen); return inlen+1; }
   for(; op < out_; op += oplen) {
     oplen = out_ - op > MINLZ_MAX_BLOCK_SIZE? MINLZ_MAX_BLOCK_SIZE :  out_ - op;
     int iplen = ctou32(ip);
     if(iplen == MINLZ_MAX_BLOCK_SIZE) { memcpy(op, ip+4, MINLZ_MAX_BLOCK_SIZE); }
-    else { int rc = DB::MinLZ::decompress((const UInt8 *)(ip+4), iplen, (UInt8 *)op, oplen);
+    else { int rc = DB::MinLZ::decompress((const UInt8 *)(ip+4), iplen, (UInt8 *)op, oplen, scratch);
       if(rc < 0) { die("ERROR minlz_decode_block "); return 0; }
     } 
     ip += 4 + iplen;
@@ -1797,15 +1855,15 @@ int64_t _xz_decompress(char *in, size_t insize, char *out, size_t outsize, int t
 #include "zstd/lib/common/fse.h"
 #include "zstd/lib/common/huf.h"
 
-static ZSTD_CDict* createCDict_orDie(const char* dictFileName, int cLevel) {
+static ZSTD_CDict* createCDict_orDie(const char *dictFileName, int cLevel) {
   size_t dictSize;
   void* const dictBuffer = malloc(dictSize); if(!dictBuffer) die("malloc error: size=%zu\n", dictSize); //mallocAndLoadFile_orDie(dictFileName, &dictSize);
-  ZSTD_CDict* const cdict = ZSTD_createCDict(dictBuffer, dictSize, cLevel);
+  ZSTD_CDict *const cdict = ZSTD_createCDict(dictBuffer, dictSize, cLevel);
   free(dictBuffer);
   return cdict;
 }
 
-static ZSTD_DDict* createDDict_orDie(const char* dictFileName) {
+static ZSTD_DDict* createDDict_orDie(const char *dictFileName) {
   size_t dictSize;
   void* const dictBuffer = malloc(dictSize); if(!dictBuffer) die("malloc error: size=%zu\n", dictSize); //mallocAndLoadFile_orDie(dictFileName, &dictSize);
   ZSTD_DDict* const ddict = ZSTD_createDDict(dictBuffer, dictSize);
@@ -2500,8 +2558,15 @@ int coddicsize(int _dicsize) { dicsize = _dicsize; }
   #endif
 
   #if _ZSTD
-static ZSTD_CDict *cdictPtr;
-static ZSTD_DDict *ddictPtr;
+ZSTD_CCtx *zstd_cctx;
+ZSTD_DCtx *zstd_dctx;
+static ZSTD_CDict *zstd_cdict;
+static ZSTD_DDict *zstd_ddict;
+  #endif
+
+  #ifdef _ZXC
+zxc_cctx *_zxc_cctx;
+zxc_dctx *_zxc_dctx;
   #endif
 
 static char _workmem[1<<16],*workmem=_workmem;
@@ -2662,6 +2727,14 @@ int codini(size_t insize, int codec, int lev, char *prm) {
       #if _YAPPY
     case P_YAPPY: YappyFillTables(); break;
       #endif
+ 
+      #if _ZSTD
+    case P_ZSTD: zstd_cctx = ZSTD_createCCtx(); zstd_dctx = ZSTD_createDCtx(); zstd_cctx = (ZSTD_CCtx *)NULL; zstd_dctx = (ZSTD_DCtx *)NULL; break;
+      #endif
+
+      #if _ZXC
+    case P_ZXC: _zxc_cctx = zxc_create_cctx(); _zxc_dctx = zxc_create_dctx();
+      #endif
 
       #ifdef _LZ
     #include "../lz/x/beplug0.h"
@@ -2683,11 +2756,11 @@ int codstart(size_t insize, int codec, int lev, char *prm, int mode) {
       #if _ZSTD
     case P_ZSTD:
       if(strchr(prm, 'D')) {
-        //if(!mode) { if(!ddictPtr) { char *q; if(q = strchr(prm,'D')) { q=q+(q[1]=='='?2:1);  if(!(ddictPtr = createDDict_orDie(q     ))) die("zstd:createDDict '%s' failed\n", q); } } }
-        //else      { if(!cdictPtr) { char *q; if(q = strchr(prm,'D')) { q=q+(q[1]=='='?2:1);  if(!(cdictPtr = createCDict_orDie(q, lev))) die("zstd:createCDict '%s' failed\n", q); } } }
+        if(!mode) { if(!zstd_ddict) { char *q; if(q = strchr(prm,'D')) { q=q+(q[1]=='='?2:1);  if(!(zstd_ddict = createDDict_orDie(q     ))) die("zstd:createDDict '%s' failed\n", q); } } }
+        else      { if(!zstd_cdict) { char *q; if(q = strchr(prm,'D')) { q=q+(q[1]=='='?2:1);  if(!(zstd_cdict = createCDict_orDie(q, lev))) die("zstd:createCDict '%s' failed\n", q); } } }
       }
       break;
-      #endif
+      #endif+
     default:;
   }
   return 0;
@@ -2697,9 +2770,7 @@ int codend(size_t insize, int codec, int lev, char *prm, int mode) {
   switch(codec) {
       #if _ZSTD
     case P_ZSTD:
-        if(cdictPtr) { ZSTD_freeCDict(cdictPtr); cdictPtr = NULL; }
-        if(ddictPtr) { ZSTD_freeDDict(ddictPtr); ddictPtr = NULL; }
-      break;
+      if(zstd_cdict) ZSTD_freeCDict(zstd_cdict); if(zstd_ddict) ZSTD_freeDDict(zstd_ddict); zstd_cdict = (ZSTD_CDict *)NULL; zstd_ddict = (ZSTD_DDict *)NULL; break;
       #endif
   }
   return 0;
@@ -2737,6 +2808,13 @@ void codexit(int codec, int lev) {
       if(firetrail_dec) firetrail_decoder_destroy(firetrail_dec); firetrail_dec = NULL;
       break;
       #endif    
+      #if _ZSTD
+    case P_ZSTD: if(zstd_cctx) ZSTD_freeCCtx(zstd_cctx); if(zstd_dctx) ZSTD_freeDCtx(zstd_dctx); break;
+      #endif
+
+      #if _ZXC
+    case P_ZXC: zxc_free_cctx(_zxc_cctx); zxc_free_dctx(_zxc_dctx); _zxc_cctx = (zxc_cctx *)NULL; _zxc_dctx = (zxc_dctx *)NULL; break;
+      #endif
   }
 }
 
@@ -3645,22 +3723,7 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
 
       #if _ZSTD
     case P_ZSTD: {
-      #if 0
-      ZSTD_CStream *z = ZSTD_createCStream(); if(!z) return -1;
-      ZSTD_CCtx_setParameter(z, ZSTD_c_contentSizeFlag, 1);      //if(threads>1) ZSTD_CCtx_setParameter(z, ZSTD_c_nbWorkers, threads);
-      if(dsize) {
-        unsigned windowLog = bsr32(dsize) - powof2(dsize); 
-        ZSTD_CCtx_setParameter(z, ZSTD_c_enableLongDistanceMatching, 1); 
-        ZSTD_CCtx_setParameter(z, ZSTD_c_windowLog, windowLog);
-      }    
-      ZSTD_initCStream(z, lev);
-      ZSTD_inBuffer  ip = { in, (size_t)inlen,   0 };
-      ZSTD_outBuffer op = { out,(size_t)outsize, 0 };
-      ZSTD_compressStream(z, &op, &ip);
-      ZSTD_endStream(z, &op);
-      ZSTD_freeCStream(z);
-      return op.pos;
-        #else
+        #if 0
       #define CHECK(a) a 
       ZSTD_CCtx *z = ZSTD_createCCtx(); if (!z) return -1;
       if (dsize) { unsigned windowLog = bsr32(dsize) - powof2(dsize);
@@ -3686,6 +3749,16 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
       } while (remaining != 0);
       ZSTD_freeCCtx(z); 
       return (int)op.pos;
+        #else            
+      ZSTD_CCtx_setParameter(zstd_cctx, ZSTD_c_compressionLevel, lev);
+      if(threads > 1) ZSTD_CCtx_setParameter(zstd_cctx, ZSTD_c_nbWorkers, threads);
+      if(dsize) {
+        unsigned windowLog = bsr32(dsize) - powof2(dsize); 
+        ZSTD_CCtx_setParameter(zstd_cctx, ZSTD_c_enableLongDistanceMatching, 1); 
+        ZSTD_CCtx_setParameter(zstd_cctx, ZSTD_c_windowLog, windowLog);
+      }
+      size_t rc = zstd_cdict?ZSTD_compress_usingCDict(zstd_cctx, out, outsize, in, inlen, zstd_cdict): ZSTD_compress2(zstd_cctx, out, outsize, in, inlen);
+      return ZSTD_isError(rc)?0:rc;
         #endif
     }
       #endif
@@ -3704,12 +3777,10 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
      *             2097152  (2MB)    1 << 21
      * Set to 0 to use the default (512KB). */
     case P_ZXC: { //zxc_compress_opts_t opts = {0}; opts.level = lev; opts.n_threads = threads?threads:1; if(q = strchr(prm,'B')) opts.block_size = 1 << atoi(q+(q[1] == '='?2:1)); 
-      zxc_cctx *cctx = zxc_create_cctx();
-      zxc_cctx_set_param(cctx, ZXC_C_LEVEL, lev);
-      if(threads > 1) zxc_cctx_set_param(cctx, ZXC_C_THREADS, threads); 
-      if(q = strchr(prm,'B')) zxc_cctx_set_param(cctx, ZXC_C_BLOCK_SIZE, 1 << atoi(q+(q[1] == '='?2:1))); 
-      int64_t rc = zxc_compress_cctx(cctx, in, inlen, out, outsize);
-      zxc_free_cctx(cctx); 
+      zxc_cctx_set_param(_zxc_cctx, ZXC_C_LEVEL, lev);
+      if(threads > 1) zxc_cctx_set_param(_zxc_cctx, ZXC_C_THREADS, threads); 
+      if(q = strchr(prm,'B')) zxc_cctx_set_param(_zxc_cctx, ZXC_C_BLOCK_SIZE, 1 << atoi(q+(q[1] == '='?2:1))); 
+      int64_t rc = zxc_compress_cctx(_zxc_cctx, in, inlen, out, outsize);
       return rc > 0?rc:0;
     }
       #endif
@@ -4760,21 +4831,19 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
       #endif
 
       #if _ZSTD
-    case P_ZSTD: if(strchr(prm,'D')) {
-                   unsigned const expectedDictID = ZSTD_getDictID_fromDDict(ddictPtr);
-                   unsigned const actualDictID   = ZSTD_getDictID_fromFrame(in, inlen);
-                   if(actualDictID != expectedDictID) { printf("ZSTD: DictID mismatch: expected %u got %u", expectedDictID, actualDictID); return 0; }
-                   ZSTD_DCtx *ctx = ZSTD_createDCtx();
-                   inlen = ZSTD_decompress_usingDDict(ctx, out, outlen, in, inlen, ddictPtr);
-                   ZSTD_freeDCtx(ctx);
-                } else ZSTD_decompress( out, outlen, in, inlen);
+    case P_ZSTD: 
+      if(zstd_ddict) {
+        unsigned const expectedDictID = ZSTD_getDictID_fromDDict(zstd_ddict), actualDictID   = ZSTD_getDictID_fromFrame(in, inlen);
+        if(actualDictID != expectedDictID) { printf("ZSTD: DictID mismatch: expected %u got %u", expectedDictID, actualDictID); return 0; }
+        inlen = ZSTD_decompress_usingDDict(zstd_dctx, out, outlen, in, inlen, zstd_ddict);
+      } else ZSTD_decompress(out, outlen, in, inlen);
       /*if(strchr(prm,'D')) {
-        unsigned const expectedDictID = ZSTD_getDictID_fromDDict(ddictPtr);
+        unsigned const expectedDictID = ZSTD_getDictID_fromDDict(zstd_ddict);
         unsigned const actualDictID   = ZSTD_getDictID_fromFrame(in, inlen);
         if (actualDictID != expectedDictID) { printf("ZSTD: DictID mismatch: expected %u got %u\n", expectedDictID, actualDictID); return 0; }
         ZSTD_DCtx *ctx = ZSTD_createDCtx();  if(!ctx) { printf("ZSTD: DCtx alloc failed\n"); return 0; }
         size_t const wr = ZSTD_DCtx_setParameter(ctx, ZSTD_d_nbWorkers, threads);    if (ZSTD_isError(wr)) printf("ZSTD: nbWorkers unavailable (%s), falling back to 1 thread\n",  ZSTD_getErrorName(wr));
-        if (ZSTD_isError(ZSTD_DCtx_refDDict(ctx, ddictPtr))) { printf("ZSTD: failed to reference DDict\n"); ZSTD_freeDCtx(ctx); return 0; }
+        if (ZSTD_isError(ZSTD_DCtx_refDDict(ctx, zstd_ddict))) { printf("ZSTD: failed to reference DDict\n"); ZSTD_freeDCtx(ctx); return 0; }
         ZSTD_inBuffer  src = { in,  inlen,  0 };
         ZSTD_outBuffer dst = { out, outlen, 0 };
         size_t hint = 1;                     // != 0 while frame is not fully decoded
@@ -4802,12 +4871,7 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
       #endif
       
       #if _ZXC
-    case P_ZXC: { zxc_dctx *dctx = zxc_create_dctx();
-      if(threads > 1) zxc_dctx_set_param(dctx, ZXC_D_THREADS, threads);
-      size_t rc = zxc_decompress_dctx(dctx, in, inlen, out, outlen); 
-      zxc_free_dctx(dctx); 
-      return rc;    
-    }
+    case P_ZXC: { if(threads > 1) zxc_dctx_set_param(_zxc_dctx, ZXC_D_THREADS, threads); size_t rc = zxc_decompress_dctx(_zxc_dctx, in, inlen, out, outlen); return rc; }
       #endif
 
       #if _ZPAQ
