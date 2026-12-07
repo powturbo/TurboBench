@@ -755,6 +755,19 @@ $(MINLZ_LIB): $(MINLZ_SRCS)
 LIBS += $(MINLZ_LIB)
 endif
 
+ifneq ($(if $(wildcard ClickHouse0/.),$(if $(filter 0,$(CLIKHOUSE)),,1)),)
+PLG_FLAGS += -D_MINLZCH
+MINLZCH_SRCS := $(wildcard ClickHouse/src/Compression/MinLZ*.cpp) ClickHouse/src/Common/PODArray.cpp
+MINLZCH_OBJS := $(call obj,$(MINLZCH_SRCS))
+$(MINLZCH_OBJS): $(BUILD)/%.o: %.cpp | $(BUILD)
+	@mkdir -p $(dir $@)
+	$(CXL) -O3 -IClickHouse/src -IClickHouse/base -std=c++23 -c $< -o $@
+MINLZCH_LIB = $(BUILD)/ClickHouse/libCH.a
+$(MINLZCH_LIB): $(MINLZCH_OBJS) | $(BUILD)/ClickHouse
+	$(AR) rcs $@ $^
+LIBS += $(MINLZCH_LIB)
+endif
+
 ifneq ($(if $(wildcard misa77/.),$(if $(filter 0,$(MISA77)),,1)),)
 PLG_FLAGS += -D_MISA77
 MISA77_SRCS := $(wildcard misa77/src/*.cpp) $(wildcard misa77/src/*/*.*) $(wildcard misa77/src/*/*/*.*)
@@ -784,7 +797,7 @@ endif
 
 $(BUILD)/$(MISA77_SRC)/%.o: $(MISA77_SRC)/%.cpp
 	@mkdir -p $(@D)
-	$(CXX) -O3 $(MISA77_FLAGS) -std=c++20 -Imisa77/include -I$(MISA77_SRC) -c $< -o $@
+	$(CXX) -O3 $(MISA77_FLAGS) -std=c++23 -Imisa77/include -I$(MISA77_SRC) -c $< -o $@
 
 MISA77_SRCS := $(wildcard $(MISA77_SRC)/*.cpp)
 MISA77_OBJS += $(call obj,$(MISA77_SRCS) $(MISA77_SRC)/isa/target_portable.o) $(addprefix $(BUILD)/$(MISA77_SRC)/,$(MISA77_VOBJS))
