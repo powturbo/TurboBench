@@ -152,6 +152,7 @@ Tired of misleading benchmarks with I/O overhead, cache effects, and CPU throttl
 | [aceapex](https://github.com/yasha1971-coder/aceapex) |2026/10|c++/cuda MT|lz  |
 | [AMD AOCL](https://github.com/amd/aocl-compression) | 2026/09 |c++ MT|tuned lz4,zstd,bzip2 for amd64  |
 | [Blaris](https://github.com/lis05/blaris) |2026/11|c  |lz / Microcontrollers/memory-constrained  |
+| [Blaze](https://github.com/BenGrenier8/Blaze) |  |c  |lz  |
 | [BriefLz](https://github.com/jibsen/brieflz) |  |c  |lz  |
 | [Brotli](https://github.com/google/brotli) |  |c  |lz+huffman  |
 | [Chameleon](http://cbloomrants.blogspot.de/2015/03/03-25-15-my-chameleon.html) |  |c  |lz  |
@@ -394,5 +395,5 @@ Tired of misleading benchmarks with I/O overhead, cache effects, and CPU throttl
 Acknowledgements:
 - [seb3773](https://github.com/seb3773) - Contribution enhancing the Markdown benchmark views (multi-sort pages + PNG charts)
 
-Last update: 04 DEC 2026
+Last update: 07 DEC 2026
 
