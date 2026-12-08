@@ -271,10 +271,6 @@ enum {
 #define _LZMA 0
 #endif
  P_LZMA,
-#ifndef _LZMACH
-#define _LZMACH 0
-#endif
- P_LZMACH,
 #ifndef _LZMAT
 #define _LZMAT 0
 #endif
@@ -327,6 +323,7 @@ enum {
 #endif
  P_MINLZCH,
  P_LZ4CH,
+ P_LZMACH,
 #ifndef _MISA77
 #define _MISA77 0
 #endif
@@ -1164,10 +1161,6 @@ int64_t kanzi_decompress(char *inbuf, size_t insize, char *outbuf, size_t outsiz
 #include "lzma/C/7zVersion.h"
   #endif
 
-  #if _LZMACH
-#include "ClickHouse/src/IO/LZMA/LZMA.h"
-  #endif
-
   #if _ZPAQ
 #include "zpaq/libzpaq.h"
 void libzpaq::error(const char* msg) {
@@ -1341,6 +1334,7 @@ size_t _mlzrsdecompress(unsigned char *in, size_t inlen, unsigned char *out, siz
   #endif
 
   #if _CH
+//#include "ClickHouse/src/IO/LZMA/LZMA.h"
 #include "ClickHouse/src/Compression/MinLZ.h"
 #include "ClickHouse/src/Compression/LZ4_compress_faster.h"
 #include "ClickHouse/src/Compression/LZ4_decompress_faster.h"
@@ -2209,7 +2203,151 @@ HUF_PUBLIC_API size_t HUF_decompress(void* dst,  size_t originalSize, const void
   #endif
   
 //------------------------------------------------- registry -------------------------------------------------------------------------------------------------
-struct plugs plugs[] = {
+repo_t repos[] = {
+  { _ACEAPEX,    "aceapex",                     "https://github.com/yasha1971-coder/aceapex",    "aceapex"},
+  { _AOCL,       "AMD aocl-compression lz4",    "https://github.com/amd/aocl-compression",       "aocl-compression" },
+  { _AXZ,        "axz",                         "https://github.com/JoseIgnacioAragon/axz",      "axz" },
+  { _BCM,        "bcm / bwt",                   "https://github.com/FS-make-simple/bcm",         "bcm" },
+  { _BLARIS,     "blaris",                      "https://github.com/lis05/blaris",               "blaris" },
+  { _BLAZE,      "blaze",                       "https://github.com/BenGrenier8/Blaze",          "Blaze" },
+  { _BPC,        "bit plane compression",       "",  "" },
+  { _BRIEFLZ,    "BriefLz",                     "https://github.com/jibsen/brieflz",             "brieflz" },
+  { _BROTLI,     "Brotli",                      "https://github.com/google/brotli",              "brotli" },
+  { _BWTSATAN,   "BwtSatan",                    "https://github.com/powturbo/Turbo-Range-Coder", "Turbo-Range-Coder" },
+  { _BZ2_NG,     "Bz2-ng",                      "https://github.com/tfenne/bz2-ng",              "bz2-ng" },
+  { _BZIP2,      "Bzip2",                       "http://www.bzip.org/downloads.html",            "downloads.html" },
+  { _BZIP3,      "Bzip3",                       "https://github.com/iczelia/bzip3",              "bzip3" },
+  { _BLOSC,      "c-blosc2 lz",                 "https://github.com/Blosc/c-blosc2",             "c-blosc2" },
+  { _CHAMELEON,  "Chameleon",                   "http://cbloomrants.blogspot.de/2015/03/03-25-15-my-chameleon.html",  "turbobench/chameleon" },
+  { _CRES,       "CR lzp",                      "",  "" },
+  { _CSC,        "CSC",                         "https://github.com/fusiyuan2010/CSC",           "CSC" },
+  { _CLICKHOUSE, "lz4 Clickhouse",              "",  "" },
+  { _DENSITY,    "Density",                     "https://github.com/g1mv/density",               "density" },
+  { _DOBOZ,      "Doboz",                       "https://bitbucket.org/attila_afra",             "attila_afra" },
+  { _FASTLZ,     "FastLz",                      "http://fastlz.org",                             "FastLz" },
+  { _FLZMA2,     "Fast-lzma2",                  "https://github.com/conor42/fast-lzma2",         "fast-lzma2" },
+  { _GIPFELI,    "Gipfeli",                     "",  "" },
+  { _GLZA,       "glza",                        "https://github.com/kidq330/GLZA",               "GLZA" },
+  { _GLYD,       "glyd",                        "https://github.com/surya-koritala/Glyd",        "Glyd" },
+  { _HEATSHRINK, "heatshrink",                  "https://github.com/atomicobject/heatshrink",    "heatshrink" },
+  { _TURBOPFOR,  "TurboPFor",                   "",  "" },
+  { _IGUANA,     "iguana",                      "https://github.com/ClickHouse/iguana",          "iguana" },
+  { _ISA_L,      "igzip",                       "https://github.com/01org/isa-l",                "isa-l" },
+  { _KANZI,      "kanzi",                       "https://github.com/flanglet/kanzi-cpp",         "kanzi-cpp" },
+  { _LIB,        "lib:sdefl/sinfl",             "https://github.com/vurtun/lib",                 "lib" },
+  { _LIBBSC,     "libbsc/bsc",                  "https://github.com/IlyaGrebnov/libbsc",         "libbsc" },
+  { _LIBDEFLATE, "libdeflate",                  "https://github.com/ebiggers/libdeflate",        "libdeflate" },
+  { _LIBLZF,     "LibLZF",                      "http://oldhome.schmorp.de/marc/liblzf.html",    "liblzf" },
+  { _LIBLZG,     "LibLzg",                      "https://github.com/mbitsnbites/liblzg",         "liblzg" },
+  { _LZRAVEN,    "lzraven",                     "https://github.com/anat0m1a/liblzraven",        "liblzraven" },
+  { _LIZARD,     "Lizard",                      "https://github.com/inikep/lz5",                 "lz5" },
+  { _LZ0,        "lz0",                         "https://github.com/seb3773/lz0",                "lz0" },
+  { _ZX0,        "zx0",                         "",  "" },
+  { _LZ4,        "Lz4",                         "https://github.com/Cyan4973/lz4",               "lz4" },
+  { _CH,         "lz4 ClickHouse",              "",  "" },
+  { _LZ4ULTRA,   "Lz4ultra",                    "https://github.com/emmanuel-marty/lz4ultra",    "lz4ultra" },
+  { _LZAV,       "lzav",                        "",  "" },
+  { _LZFSE,      "lzfse",                       "https://github.com/lzfse/lzfse",                "lzfse" },
+  { _LZFSEA,     "lzfsea",                      "",  "" },
+  { _LZJODY,     "lzjody",                      "https://github.com/deep-soft/lzjody",           "lzjody" },
+  { _LZHAM,      "Lzham",                       "https://github.com/richgel999/lzham_codec_devel","lzham_codec_devel" },
+  { _LZLIB,      "Lzlib",                       "https://github.com/aonez/lzlib",                "lzlib" },
+  { _LZMAT,      "Lzmat",                       "https://github.com/nemequ/lzmat",               "lzmat" },
+  { _LZMA,       "Lzma",                        "http://7-zip.org",                              "lzma" },
+  { _LZO,        "Lzo",                         "http://www.oberhumer.com/opensource/lzo",       "lzo" },
+  { _LZOMA,      "lzoma",                       "https://github.com/alef78/lzoma",               "lzoma" },
+  { _LZSA,       "lzsa",                        "https://github.com/emmanuel-marty/lzsa",        "lzsa" },
+  { _LZSSE,      "lzsse",                       "https://github.com/ConorStokes/LZSSE",          "LZSSE" },
+  { _MBROTLI,    "mbrotli",                     "https://github.com/Mnwa/mbrotli",               "mbrotli" },
+  { _MEMLZ,      "memlz",                       "https://github.com/rrrlasse/memlz",             "memlz" },
+  { _MINIZ,      "miniz",                       "https://github.com/richgel999/miniz",           "miniz" },
+  { _MINLZ,      "minlz",                       "https://github.com/minio/minlz",                "minlz" },
+  { _MINLZRS,    "minlzrs",                     "https://github.com/minio/minlz-rs",                   "minlz-rs" },
+  { _MISA77,     "misa77",                      "https://github.com/welcome-to-the-sunny-side/misa77", "misa77" },
+  { _MSCOMPRESS, "ms-compress",                 "https://github.com/coderforlife/ms-compress",         "ms-compress" },
+  { _MWLZ,       "mwlz",                        "",  "" },
+  { _MZIP,       "mzip",                        "https://github.com/Cranot/mzip",                      "mzip" },
+  { _MZSTD,      "mzstd",                       "https://github.com/M-Compressors/mzstd",              "mzstd" },
+  { _NZ1,        "nz1 nanozip 1",               "",  "" },
+  { _ORZ,        "orz",                         "https://github.com/richox/orz",                       "orz" },
+  { _OPENZL,     "openzl u8",                   "https://github.com/facebook/openzl",                  "openzl" },
+  { _OZLCSV,     "openzl csv",                  "https://github.com/facebook/openzl",                  "openzl" },
+  { _PCODEC,     "pcodec_i8",                   "https://github.com/pcodec/pcodec",                    "pcodec" },
+  { _PHAZ,       "PivCo-Huffman/zstd",          "https://github.com/MarcinZukowski/pivco-huffman",     "pivco-huffman" },
+  { _PITHY,      "Pithy",                       "https://github.com/johnezang/pithy",                  "pithy" },
+  { _PULSAR,     "pulsar",                      "https://github.com/ceedot-rock/pulsar-best",          "pulsar-best" },
+  { _PYSAP,      "sap",                         "https://github.com/CoreSecurity/pysap",               "pysap" },
+  { _QUICKLZ,    "Quicklz",                     "https://github.com/robottwo/quicklz",                 "quicklz" },
+  { _FIRETRAIL,  "firetrail",                   "https://github.com/VantorreWannes/firetrail",         "firetrail" },
+  { _SHRINKER,   "Shrinker",                    "https://code.google.com/p/data-shrinker",             "data-shrinker" },
+  { _SHOCO,      "Shoco",                       "https://github.com/Ed-von-Schleck/shoco",             "shoco" },
+  { _LIBSLZ,     "libslz",                      "https://github.com/wtarreau/libslz",                  "libslz" },
+  { _SMAZ,       "smaz",                        "https://github.com/antirez/smaz",                     "smaz" },
+  { _SNAPPY,     "Snappy",                      "https://github.com/google/snappy",                    "snappy" },
+  { _SNAPPY_C,   "Snappy-c",                    "https://github.com/andikleen/snappy-c",               "snappy-c" },
+  { _SMALLZ4,    "SmalLz4",                     "https://github.com/stbrumme/smallz4",                 "smallz4" },
+  { _SZSTD,      "szstd",                       "https://github.com/structured-world/structured-zstd", "structured-zstd" },
+  { _TAMP,       "tamp",                        "https://github.com/BrianPugh/tamp",                   "tamp" },
+  { _TCOBS,      "tcobs",                       "https://github.com/rokath/tcobs",                     "tcobs" },
+  { _TINYUZ,     "tinyuz",                      "https://github.com/sisong/tinyuz",                    "tinyuz" },
+  { _TORNADO,    "Tornado",                     "http://freearc.org",                                  "Tornado" },
+  { _TOVYCT,     "tovyCT",                      "",  "" },
+  { _TSQ,        "turbosqueeze",                "",  "" },
+  { _UNISHOX2,   "unishox2",                    "https://github.com/siara-cc/Unishox",                 "Unishox" },
+  { _UNISHOX3,   "unishox3",                    "https://github.com/siara-cc/Unishox",                 "Unishox" },
+  { _VELO,       "velo",                        "https://github.com/davedx/velo",                      "velo" },
+  { _WFLZ,       "wfLZ",                        "https://github.com/ShaneWF/wflz",                     "wflz" },
+  { _WZIP,       "wlz4",                        "https://github.com/icodywu/WZIP",                     "WZIP" },
+  { _XPACK,      "xpack",                       "https://github.com/ebiggers/xpack",                   "xpack" },
+  { _XZ,         "xz",                          "https://github.com/tukaani-project/xz",               "xz" },
+  { _YALZ77,     "Yalz77",                      "https://github.com/ivan-tkatchev/yalz77",             "yalz77" },
+  { _YAPPY,      "Yappy",                       "",  "" },
+  { _ZLIB,       "zlib",                        "http://zlib.net",                                     "zlib" },
+  { _ZLIB_NG,    "zlib-ng",                     "https://github.com/Dead2/zlib-ng",                    "zlib-ng" },
+  { _ZLIB_RS,    "zlib-rs",                     "https://github.com/trifectatechfoundation/zlib-rs",   "zlib-rs" },
+  { _ZLIB_TURBO, "zlib-turbo",                  "https://github.com/icodywu/zlib-turbo",               "zlib-turbo" },
+  { _ZLING,      "Libzling",                    "",  "" },
+  { _ZOPFLI,     "zopfli",                      "https://code.google.com/p/zopfli",                    "zopfli" },
+  { _ZSTD,       "zstd",                        "https://github.com/facebook/zstd",                    "zstd" },
+  { _ZXC,        "zxc",                         "https://github.com/hellobertrand/zxc",                "zxc" },
+  { _ZPAQ,       "libzpaq",                     "https://github.com/zpaq/zpaq",                        "zpaq" },
+  { _MEMCPY,     "inline memcpy",               "https://github.com/powturbo/TurboBench",              "." },
+  { _AOM,        "AV1 Entropy coder",           "https://aomedia.googlesource.com/aom/+/master/aom_dsp/","aom_dsp" },
+  { _DAALA,      "DAALA Entropy Coder",         "https://github.com/xiph/daala",                       "daala" },
+  { _FPC,        "Fast Prefix Coder",           "https://github.com/algorithm314/FPC",                 "EC/FPC" },
+  { _FREQTAB,    "FreqTable v2.E. shelwien",    "",  "" },
+  { _FSC,        "Finite State Coder",          "https://github.com/skal65535/fsc",                    "fsc" },
+  { _FSE,        "Finite State Entropy",        "https://github.com/Cyan4973/FiniteStateEntropy",      "FiniteStateEntropy" },
+  { _FSEHUF,     "Zstd Huffman Coding",         "https://github.com/Cyan4973/FiniteStateEntropy",      "FiniteStateEntropy" },
+  { _FPAQC,      "Asymmetric Binary Coder",     "http://www.mattmahoney.net/dc/",                      "dc" },
+  { _SHRC,       "Bitwise RC",                  "http://encode.su/threads/1153-Simple-binary-rangecoder-demo", "EC/shrc" },
+  { _VECRC,      "Bitwise vector RC",           "http://encode.su/threads/1200-Vectorized-rangecoder", "EC/vecrc" },
+  { _FASTHF,     "Fast HF",                     "http://www.cipr.rpi.edu/research/SPIHT/",             "SPIHT" },
+  { _FASTARI,    "FastAri",                     "https://github.com/davidcatt/FastARI",                "FastARI" },
+  { _FASTAC,     "Fast AC",                     "http://www.cipr.rpi.edu/research/SPIHT/",             "SPIHT" },
+  { _GANS,       "Ryg rANS",                    "",  "" },
+  { _JAC,        "Range Coder/J.Bonfield",      "",  "" },
+  { _FQZ0,       "FQZ/PPMD Range Coder",        "http://encode.su/threads/2149-ao0ec-Bytewise-adaptive-order-0-entropy-coder",  "EC/ppmec" },
+  { _MARLIN,     "Marlin Entropy coder",        "",  "" },
+  { _NIBRANS,    "nibrans",                     "",  "" },
+  { _OODLE,      "Oodle 8:Kraken 9:Mermaid 11:Selkie 12:Hydra 13:Leviathan", "http://www.radgametools.com/oodle.htm",  "OodleUE" },
+  { _OODLE_EC,   "Oodle Huffman/tans",          "http://www.radgametools.com/oodle.htm",  "OodleUE" },
+  { _PIVCOHUF,   "PivCo-Huffman",               "https://github.com/MarcinZukowski/pivco-huffman",  "pivco-huffman" },
+  { _POLHF,      "Polar Codes",                 "http://www.ezcodesample.com/prefixer/prefixer_article.html",  "prefixer_article.html" },
+  { _PPMDEC,     "PPMD Range Coder",            "http://encode.su/threads/2149-ao0ec-Bytewise-adaptive-order-0-entropy-coder",  "2149-ao0ec-Bytewise-adaptive-order-0-entropy-coder" },
+  { _RECIPARITH, "recip arith",                 "",  "" },
+  { _RGC,        "rgc entropy coder",           "https://github.com/mykola-ponomarenko-ua/rgc",  "EC/rgc" },
+  { _SSERC,      "sserangecoder",               "https://github.com/richgel999/sserangecoding",  "EC/sserangecoding" },
+  { _SUBOTIN,    "subotin RC",                  "http://ezcodesample.com/ralpha/Subbotin.txt",   "EC/Subbotin.txt" },
+  { _TURBORC,    "Turbo Range Coder",           "https://github.com/powturbo/Turbo-Range-Coder",  "Turbo-Range-Coder" },
+  { _TURBORLE,   "TurboRLE ESC",                "https://github.com/powturbo/TurboRLE",           "TurboRLE" },
+  { _MRLE,       "Mespostine RLE",              "",  "" },
+  { _HRLE,       "Hypersonic-RLE rle8_low_entropy", "",  "" },
+  { _DIVBWT,     "bwt libdivsufsort",           "https://github.com/y-256/libdivsufsort",  "libdivsufsort" },
+  { _BRC,        "Behemoth-Rank-Coding",        "",  "" },
+  { -1 }
+};
+plugs_t plugs[] = {
   { P_ACE,           "aceapex",       _ACEAPEX,    "aceapex",                     "1,2,3,4,11,12,13,14,15,16,17,18,21/t#" }, //{ P_ACECUDA,       "aceapex_cuda",  _ACEAPEX,    "aceapex cuda",                "1,2" },
   { P_AOCL_LZ4,      "aocl-lz4",      _AOCL,       "AMD aocl-compression lz4",    "0,1,2,3,4,5,6,7,8,9,10,11,12" },
   { P_AOCL_LZMA,     "aocl-lzma",     _AOCL,       "AMD aocl-compression lzma",   "1,2,3,4,5,6,7,8,9" },
@@ -2271,7 +2409,7 @@ struct plugs plugs[] = {
   { P_LZ0,           "lz0",           _LZ0,        "lz0",                         "1,2,3,4,5,6,7,8,9" },
   { P_ZX0,           "zx0",           _ZX0,        "zx0",                         "" },
   { P_LZ4,           "lz4",           _LZ4,        "Lz4",                         "0,1,2,3,4,5,6,7,8,9,10,11,12,-1,-2,-3,-4,-5,-6,-7,-8,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/t#MfsB#" },
-  { P_LZ4CH,         "lz4ch",         _CH,         "lz4-CH",                      "1" },
+  { P_LZ4CH,         "lz4_ch",        _CH,         "lz4 ClickHouse",              "1" },
   { P_LZ4ULTRA,      "lz4ultra",      _LZ4ULTRA,   "Lz4ultra",                    "9,10,11,12/z" },
   { P_LZAV,          "lzav",          _LZAV,       "lzav",                        "1,2" },
   { P_LZFSE,         "lzfse",         _LZFSE,      "lzfse",                       "" },  
@@ -2281,7 +2419,7 @@ struct plugs plugs[] = {
   { P_LZLIB,         "lzlib",         _LZLIB,      "Lzlib",                       "1,2,3,4,5,6,7,8,9/d#:fb#" },
   { P_LZMAT,         "lzmat",         _LZMAT,      "Lzmat",                       "" },
   { P_LZMA,          "lzma",          _LZMA,       "Lzma",                        "0,1,2,3,4,5,6,7,8,9/d#:fb#:lp#:lc#:pb#:a#:mt#" },
-  { P_LZMACH,        "lzma_ch",       _LZMACH,     "Lzma clickhouse",             "0,1,2,3,4,5,6,7,8,9/d#:fb#:lp#:lc#:pb#:a#:mt#" },
+//{ P_LZMACH,        "lzma_ch",       _LZMACH,     "Lzma clickhouse",             "0,1,2,3,4,5,6,7,8,9/d#:fb#:lp#:lc#:pb#:a#:mt#" },
   { P_LZO1b,         "lzo1b",         _LZO,        "Lzo",                         "1,9,99,999" },
   { P_LZO1c,         "lzo1c",         _LZO,        "Lzo",                         "1,9,99,999" },
   { P_LZO1f,         "lzo1f",         _LZO,        "Lzo",                         "1,999" },
@@ -2299,7 +2437,7 @@ struct plugs plugs[] = {
   { P_MEMLZ,         "memlz",         _MEMLZ,      "memlz",                       "" },
   { P_MINIZ,         "miniz",         _MINIZ,      "miniz",                       "1,2,3,4,5,6,7,8,9" },
   { P_MINLZ,         "minlz",         _MINLZ,      "minlz",                       "0,1,2,3,4,5,6,7,8,9" },
-  { P_MINLZCH,       "minlzch",       _CH,         "minlz-CH",                    "1,2,4,5,6,7,-1" },
+  { P_MINLZCH,       "minlz_ch",      _CH,         "minlz-CH",                    "1,2,4,5,6,7,-1" },
   { P_MINLZRS,       "minlzrs",       _MINLZRS,    "minlzrs",                     "0,1,2,3,4,5,6,7,8,9" },
   { P_MINLZC,        "minlzc",        _MINLZ,      "minlz-c",                     "0,1,2,3,4,5,6,7,8,9" },
   { P_MISA77,        "misa77",        _MISA77,     "misa77",                      "1,2,3,4,5,6,11,12,13" },
