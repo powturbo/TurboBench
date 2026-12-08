@@ -26,22 +26,16 @@
 #define E_HUF  0x2
 
 typedef struct { 
-  int   codec; 
-  char  *repo, *url, *dir;
-} repo_t;
-
-typedef struct { 
   int   id; 
   char  *s;
-  int   codec; 
-  char  *name,*lev; 
+  int   iscodec; 
+  char  *dir,*name,*lev; 
   unsigned flag,blksize; 
 } plugs_t;
 
   #ifdef __cplusplus
 extern "C" {
   #endif
-extern repo_t repos[];
 extern plugs_t plugs[];
 int  coddicsize(int _dicsize);
 int  codini(  size_t insize, int codec, int lev, char *prm);
