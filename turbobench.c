@@ -109,7 +109,7 @@ int memcheck(unsigned char *in, unsigned n, unsigned char *cpy, int cmp, char *f
       if(cmp > 3) abort(); // crash (AFL) fuzzing
       printf("\nERROR at %d:%x, %x file=%s\n", i, in[i], cpy[i], finame);
       if(cmp > 2) exit(EXIT_FAILURE);
-      return i+1;
+      return 1;
     }
   return 0;
 }
@@ -552,6 +552,52 @@ int rdirnext(rdir_t *rdir, char *name, struct stat *st_arg) {
   return -1;
 }
 
+//--------------------------------------- File time ----------------------------------------------------------
+  #ifdef _WIN32
+static int utf8_to_wide(const char *s, wchar_t **out) {
+  int n = MultiByteToWideChar(CP_UTF8, 0, s, -1, NULL, 0);
+  if (n <= 0) return -1;
+  *out = (wchar_t *)malloc((size_t)n * sizeof(wchar_t));
+  if (!*out) return -1;
+  if (MultiByteToWideChar(CP_UTF8, 0, s, -1, *out, n) <= 0) {
+    free(*out);
+    *out = NULL;
+    return -1;
+  }
+  return 0;
+}
+  #else
+#include <sys/stat.h>
+#include <errno.h>
+  #endif
+
+uint64_t getfiletime(char *s) {
+  if(!s) {
+      #ifndef _WIN32
+    errno = EINVAL;
+      #endif
+    return UINT64_MAX;
+  }
+    #ifdef _WIN32
+  wchar_t *ws = NULL;
+  if (utf8_to_wide(s, &ws) != 0) return UINT64_MAX;
+  WIN32_FILE_ATTRIBUTE_DATA attr;
+  BOOL ok = GetFileAttributesExW(ws, GetFileExInfoStandard, &attr);
+  free(ws);
+  if (!ok) return UINT64_MAX; /* GetLastError() has details */
+  ULARGE_INTEGER ft;
+  ft.LowPart  = attr.ftLastWriteTime.dwLowDateTime;
+  ft.HighPart = attr.ftLastWriteTime.dwHighDateTime;
+
+    
+  const uint64_t EPOCH_DIFF_100NS = 11644473600ULL * 10000000ULL;  // FILETIME is 100ns ticks since 1601-01-01. Unix epoch starts 1970-01-01. 
+  return (uint64_t)((ft.QuadPart - EPOCH_DIFF_100NS) / 10000000ULL);
+    #else
+  struct stat st; 
+  if (stat(s, &st) != 0) return UINT64_MAX; /* errno is set */  /* stat() follows symlinks. Use lstat() if you want the link itself. */
+  return (uint64_t)st.st_mtime; /* Linux/macOS: seconds since Unix epoch */
+    #endif
+}
 //--------------------------------------- TurboBench ------------------------------------------------------------------
 enum {
   FMT_TEXT=1,
@@ -647,7 +693,7 @@ void plugsprt(void) {
 
   printf("\nPlugins:\n");
   for(gs = plugs; gs->id >= 0; gs++)
-    if(gs->codec)
+    if(gs->iscodec)
       { printf("%s %s\n", gs->s, gs->lev?gs->lev:""); fflush(stdout);}
 }
 
@@ -668,7 +714,7 @@ void plugsprtv(FILE *f, int fmt) {
   }
 
   for(gs = plugs; gs->id >= 0; gs++)
-    if(gs->codec && strcmp(gs->name,pv)) {
+    if(gs->iscodec && strcmp(gs->name,pv)) {
       pv = gs->name;
       char name[256+1], ver[128+1]; 
       strncpy(ver, codver(gs->id, "", ver), 128); ver[128]=0;
@@ -705,9 +751,9 @@ void plugsprtv(FILE *f, int fmt) {
 #define PRM_SIZE 64
 #define TMS_SIZE 20
 typedef struct {
-  int       id,err,lev;
+  int       id,err,lev,plugsx;
   unsigned  blksize, rank;
-  char      *s,prm[PRM_SIZE+1],tms[TMS_SIZE+1];
+  char      *dir,*s,prm[PRM_SIZE+1],tms[TMS_SIZE+1];
   unsigned long long len,memc,memd,stkc,stkd;
   double    tc,td,tck,tdk;
 } plug_t;
@@ -968,7 +1014,7 @@ static int  cmp = 2,trans;
 int         verbose=1;
 double      fac = 1.3;
 
-int plugins(plug_t *plug, plugs_t *gs, int *pk, unsigned bsize, unsigned bsizex, int lev, char *prm) {
+int plugins(plug_t *plug, plugs_t *gs, int *pk, unsigned bsize, unsigned bsizex, int lev, char *prm, int plugsx) {
   int i,k = *pk;
   for(i = 0; i < k; i++)
     if(plug[i].id == gs->id && plug[i].lev == lev && !strcmp(plug[i].prm,prm))
@@ -976,18 +1022,20 @@ int plugins(plug_t *plug, plugs_t *gs, int *pk, unsigned bsize, unsigned bsizex,
   if(k >= PLUGN)
     die("Too many codecs specified\n");
   memset(&plug[k], 0, sizeof(plug_t));
-  plug[k].id  = gs->id;
-  plug[k].err = 0;
-  plug[k].s   = gs->s;
-  plug[k].lev = lev;
+  plug[k].id     = gs->id;
+  plug[k].err    = 0;
+  plug[k].dir    = gs->dir;
+  plug[k].s      = gs->s;
+  plug[k].lev    = lev;
+  plug[k].plugsx = plugsx;
   strncpy(plug[k].prm, prm?prm:(char *)"", PRM_SIZE); plug[k].prm[PRM_SIZE] = 0;
-  plug[k].tms[0]  = 0;
+  plug[k].tms[0]  = 0; 
   if(gs->flag & E_ANS)
     plug[k].blksize = seg_ans;
   else if(gs->flag & E_HUF)
     plug[k].blksize = seg_huf;
-  else plug[k].blksize = gs->blksize && !bsizex?gs->blksize:bsize;
-  *pk = ++k;
+  else plug[k].blksize = gs->blksize && !bsizex?gs->blksize:bsize;                           //printf("plugins:%d %s %s dir=%s ", gs->codec, gs->s, plug[k].s, plug[k].dir);
+  *pk = ++k;                                                         
   return 0;
 }
 
@@ -1032,17 +1080,17 @@ int plugreg(plug_t *plug, char *cmd, int k, unsigned bsize, unsigned bsizex) {
         prm = cempty;
 
       int found = 0;
-      plugs_t *gs,*gfs=NULL;
+      plugs_t *gs, *gfs=NULL;
       if(!*name)
         break;
       for(gs = plugs; gs->id >= 0; gs++)
-        if(gs->codec && !strcasecmp(gs->s, name) ) {
+        if(gs->iscodec && !strcasecmp(gs->s, name) ) {
           char s[33],*q;
           sprintf(s,"%d", lev);
           found++;
           if(lev == INVLEV && gs->lev && !gs->lev[0] || gs->lev && (q=strstr(gs->lev, s)) && (q==gs->lev || *(q-1) == ',')) {
-            found++;
-            plugins(plug, gs, &k, bsize, bsizex, lev, prm);
+            found++;                                                            //printf("gscodec='%d' '%s'", gs->codec, gs->s);
+            plugins(plug, gs, &k, bsize, bsizex, lev, prm, gs - plugs);
           }
           break;
         }
@@ -2302,7 +2350,7 @@ extern int _CRT_glob = 1;
 
 int main(int argc, char* argv[]) {
   int xstdout=-1,xstdin=-1;
-  int                recurse  = 0, xplug = 0,tm_Repk=1,plot=-1,fmt=0,fno,merge=0,rprio=1, printchart=0;
+  int                recurse  = 0, xplug = 0,tm_Repk=1,plot=-1,fmt=0,fno,merge=0,rprio=1, printchart=0, xbenchupd=0;
   unsigned           bsize    = 1u<<30, bsizex=0;
   unsigned long long filenmax = 0;
   char               *scmd = NULL, *xcmd = NULL, *trans=NULL,*beb=NULL,*rem="",s[2049], fsuffix[17]="";
@@ -2330,7 +2378,7 @@ int main(int argc, char* argv[]) {
       { "help",     0, 0, 'h'},
       { 0,          0, 0, 0}
     };
-    if((c = getopt_long(argc, argv, "0:1:2:3:4:5:6:7:8:9:a:b:B:C:d:De:E:F:f:gGHi:I:j:J:k:K:l:L:mM:N:oO:Pp:Q:r:Rs:S:t:T:Uv:V:W:w:X:x:Y:y:Z:z:", long_options, &option_index)) == -1) break;
+    if((c = getopt_long(argc, argv, "0:1:2:3:4:5:6:7:8:9:a:b:B:C:d:De:EF:f:gGHi:I:j:J:k:K:l:L:mM:N:oO:Pp:Q:r:Rs:S:t:T:Uv:V:W:w:X:x:Y:y:Z:z:", long_options, &option_index)) == -1) break;
     switch(c) {
       case 0:
         printf("Option %s", long_options[option_index].name);
@@ -2344,7 +2392,7 @@ int main(int argc, char* argv[]) {
       //case 'D': dict     = optarg;                 break;
       case 'D': rprio      = 0;                       break;
       case 'e': scmd       = optarg;                  break;
-//    case 'E': xcmd       = optarg;                   break;
+      case 'E': xbenchupd++;                          break;
       case 'f': fuzz       = atoi(optarg);            break;
       case 'F': fac        = strtod(optarg, NULL);    break;
       case 'g': merge++;                              break;
@@ -2466,6 +2514,7 @@ int main(int argc, char* argv[]) {
   if(beb) { bebuild(&argvx[optind], argc-optind, recurse, beb, filenmax, delim); exit(0); }
   BEINI;
                                                                                                           if(verbose > 5) printf("Process files\n");fflush(stdout);
+  uint64_t benchtm = getfiletime("turbobench_/benchmark.md");  if(benchtm == UINT64_MAX) printf("benchtm error");            if(verbose > 5) printf("benchtm=%llu\n", benchtm);fflush(stdout);
   unsigned long long totinlen = 0;
   int       krep;
   plug_t   *p;
@@ -2476,7 +2525,13 @@ int main(int argc, char* argv[]) {
     if(tm_Repk > 1)
       printf("Benchmark: %d from %d\n", krep+1, tm_Repk);
     for(p = plug; p < plug+k; p++) {
-      plug_t *g = &plugt[p - plug];
+      plug_t   *g = &plugt[p - plug];
+      if(xbenchupd) {
+        uint64_t codectm = getfiletime(p->dir);                                                           /*if(p->dir[0] && codectm == UINT64_MAX) printf("codetm '%s' error", p->dir);*/ if(verbose > 1) printf("codectm:%s=%llu '%s'", p->dir, codectm, p->s); 
+        if(codectm < benchtm) { g->err = 2;                                                               if(verbose > 1) printf("%s not updated\n", p->s); 
+          continue; 
+        }  
+      }
       totinlen = 0; g->len = g->tck = g->tdk = g->memc = g->memd = g->stkc = g->stkd = g->rank = 0;
       BEFILE;
       for(fno = optind; fno < argc; fno++) {
@@ -2540,7 +2595,8 @@ int main(int argc, char* argv[]) {
 
     plug_t *g;
     fprintf(fo, "dataset\tsize\tcsize\tdtime\tctime\tcodec\tlevel\tparam\tcmem\tdmem\tcstack\tdstack\ttime\terr\n");
-    for(p = plugt; p < plugt+k; p++) {  // benchmarked 
+    for(p = plugt; p < plugt+k; p++) {  // benchmarked
+      if(p->err == 2) continue; 
       if(p->err) { p->len = totinlen+1; p->tc = p->td = 0; } 
       for(g = plug; g < plug+gk; g++)   // file
         if(g->id >= 0 && !strcmp(g->s, p->s) && g->lev == p->lev && !strcmp(g->prm, p->prm)) {
