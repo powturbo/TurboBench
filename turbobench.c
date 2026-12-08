@@ -2432,7 +2432,7 @@ int main(int argc, char* argv[]) {
       char ss[LSIZE+1];
       while(fgets(ss, LSIZE, fi)) {
         char *t = ss,*u;
-        while(isspace(*t)) t++; u = t; while(isalnum(*u) || ispunct(*u)) u++; *u = 0;  //printf("search:%s\n ", t);
+        while(isspace(*t)) t++; u = t; while(isalnum(*u) || ispunct(*u)) u++; *u = 0;  //printf("[%s] ", t);
         if(!strcmp(scmd, t)) {
           for(t = ++u; isspace(*t); t++);
           u = t; while(isalnum(*u) || ispunct(*u)) u++; *u = 0;
@@ -2458,7 +2458,7 @@ int main(int argc, char* argv[]) {
       strcat(s,"/");
     }
     scmd = q?(q+1):(char*)"";
-  }                                                                                                       if(verbose > 5) printf("plugreg\n");fflush(stdout);
+  }                                                                                                       if(verbose > 5) printf("plugreg '%s'\n", s);fflush(stdout);
 
   unsigned k = plugreg(plug, s, 0, bsize, bsizex);
   if(k > 1 && argc == 1 && !strcmp(argvx[0],"stdin")) die("multiple codecs not allowed when reading from stdin");
