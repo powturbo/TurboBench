@@ -762,6 +762,7 @@ endif
 ifneq ($(if $(wildcard ClickHouse/.),$(if $(filter 0,$(CLIKHOUSE)),,1)),)
 PLG_FLAGS += -D_CH -IClickHouse/base
 CH_SRCS := $(wildcard ClickHouse/src/Compression/MinLZ*.cpp) $(wildcard ClickHouse/src/Compression/LZ4_*.cpp) 
+#$(wildcard ClickHouse/src/IO/LZMA/*.cpp) 
 CH_OBJS := $(call obj,$(CH_SRCS))
 $(CH_OBJS): $(BUILD)/%.o: %.cpp | $(BUILD)
 	@mkdir -p $(dir $@)
