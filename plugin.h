@@ -25,7 +25,12 @@
 #define E_ANS  0x1
 #define E_HUF  0x2
 
-typedef struct plugs { 
+typedef struct { 
+  int   codec; 
+  char  *repo, *url, *dir;
+} repo_t;
+
+typedef struct { 
   int   id; 
   char  *s;
   int   codec; 
@@ -36,7 +41,8 @@ typedef struct plugs {
   #ifdef __cplusplus
 extern "C" {
   #endif
-extern struct plugs plugs[];
+extern repo_t repos[];
+extern plugs_t plugs[];
 int  coddicsize(int _dicsize);
 int  codini(  size_t insize, int codec, int lev, char *prm);
 void codexit( int codec,int lev);
