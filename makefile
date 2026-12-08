@@ -759,17 +759,17 @@ $(MINLZ_LIB): $(MINLZ_SRCS)
 LIBS += $(MINLZ_LIB)
 endif
 
-ifneq ($(if $(wildcard ClickHouse0/.),$(if $(filter 0,$(CLIKHOUSE)),,1)),)
-PLG_FLAGS += -D_MINLZCH -IClickHouse/base
-MINLZCH_SRCS := $(wildcard ClickHouse/src/Compression/MinLZ*.cpp) ClickHouse/src/Common/Allocator.cpp
-MINLZCH_OBJS := $(call obj,$(MINLZCH_SRCS))
-$(MINLZCH_OBJS): $(BUILD)/%.o: %.cpp | $(BUILD)
+ifneq ($(if $(wildcard ClickHouse/.),$(if $(filter 0,$(CLIKHOUSE)),,1)),)
+PLG_FLAGS += -D_CH -IClickHouse/base
+CH_SRCS := $(wildcard ClickHouse/src/Compression/MinLZ*.cpp) $(wildcard ClickHouse/src/Compression/LZ4_*.cpp) 
+CH_OBJS := $(call obj,$(CH_SRCS))
+$(CH_OBJS): $(BUILD)/%.o: %.cpp | $(BUILD)
 	@mkdir -p $(dir $@)
-	$(CXL) -O3 -IClickHouse/src -IClickHouse/base -std=c++23 -c $< -o $@
-MINLZCH_LIB = $(BUILD)/ClickHouse/libCH.a
-$(MINLZCH_LIB): $(MINLZCH_OBJS) | $(BUILD)/ClickHouse
+	$(CXL) -O3 $(_AVX2) -w -fstrict-aliasing -falign-loops=32 -fomit-frame-pointer -IClickHouse/src -IClickHouse/base -std=c++23 -c $< -o $@
+CH_LIB = $(BUILD)/ClickHouse/libCH.a
+$(CH_LIB): $(CH_OBJS) | $(BUILD)/ClickHouse
 	$(AR) rcs $@ $^
-LIBS += $(MINLZCH_LIB)
+LIBS += $(CH_LIB)
 endif
 
 ifneq ($(if $(wildcard misa77/.),$(if $(filter 0,$(MISA77)),,1)),)
