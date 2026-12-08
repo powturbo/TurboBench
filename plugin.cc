@@ -322,10 +322,11 @@ enum {
 #define _MINLZC 0
 #endif
  P_MINLZC,
-#ifndef _MINLZCH
-#define _MINLZCH 0
+#ifndef _CH
+#define _CH 0
 #endif
  P_MINLZCH,
+ P_LZ4CH,
 #ifndef _MISA77
 #define _MISA77 0
 #endif
@@ -1339,82 +1340,21 @@ size_t _mlzrsdecompress(unsigned char *in, size_t inlen, unsigned char *out, siz
 }
   #endif
 
-  #if _MINLZCH
+  #if _CH
 #include "ClickHouse/src/Compression/MinLZ.h"
-#if 0
-//typedef uint8_t UInt8;
-using UInt8 = char8_t;
+#include "ClickHouse/src/Compression/LZ4_compress_faster.h"
+#include "ClickHouse/src/Compression/LZ4_decompress_faster.h"
 
-class Scratch
-{
-public:
-    /// The parts are in use at the same time, so each of them is a piece of memory of its own.
-    enum Part : UInt8
-    {
-        /// The hash tables of the search for matches.
-        TABLES,
-        /// The memory of the encoder or of the decoder of a block with entropy coding.
-        STREAMS,
-        /// Not used by `compress` and `decompress`: for a caller that needs a buffer for the time of several calls,
-        /// such as the place for a second block of the same data.
-        CALLER,
-
-        NUM_PARTS,
-    };
-
-    Scratch() = default;
-
-    /// An object that was never used costs nothing to create and to destroy.
-    ~Scratch()
-    {
-        if (allocated_bytes)
-            shrinkTo(0);
-    }
-
-    Scratch(const Scratch &) = delete;
-    Scratch & operator=(const Scratch &) = delete;
-
-    /// `size` bytes of the part, aligned to 64 bytes. Their content is unspecified. They are valid until the next
-    /// call for the same part. The memory limit applies to the memory as to the other buffers: if the part has to
-    /// become larger and the memory cannot be allocated, an exception is thrown and the part is left empty.
-    UInt8 * get(Part part, size_t size);
-
-    /// The memory of all the parts, in bytes, as the memory tracker counts it.
-    [[nodiscard]] size_t allocatedBytes() const { return allocated_bytes; }
-
-    /// Frees the largest parts until the memory of the object is at most `max_bytes`: for a caller that keeps
-    /// the object and does not want to keep what an unusually large block needed.
-    void shrinkTo(size_t max_bytes);
-
-private:
-    struct Buffer
-    {
-        UInt8 * data = nullptr;
-        size_t capacity = 0;
-    };
-
-    void release(Buffer & buffer);
-
-    Buffer parts[NUM_PARTS];
-    size_t allocated_bytes = 0;
-};
-
-namespace DB::MinLZ {
-constexpr size_t maxCompressedSize(size_t size) { return size + 2 + 64; }
-size_t compress(const UInt8 * src, size_t size, UInt8 * dst, int level, Scratch &scratch);
-bool decompress(const UInt8 * src, size_t src_size, UInt8 * dst, size_t dst_size,Scratch &scratch);
-}
-#endif
 #define MINLZ_MAX_BLOCK_SIZE (8 << 20)
+static DB::MinLZ::Scratch scratch;
 
 size_t _mlzchcompress(unsigned char *in, size_t inlen, unsigned char *out, size_t outsize, int lev) {
   unsigned char *ip = in, *in_ = in+inlen, *op = out, *out_ = out+inlen; 
   unsigned iplen;
   size_t osize = outsize;
-  DB::MinLZ::Scratch scratch;
   for(*op++ = 0; ip < in_; ip += iplen) {
     iplen = in_ - ip > MINLZ_MAX_BLOCK_SIZE? MINLZ_MAX_BLOCK_SIZE :  in_ - ip;
-    int oplen = DB::MinLZ::compress((const UInt8 *)in, iplen, (UInt8 *)(op+4), lev, scratch); 
+    int oplen = DB::MinLZ::compress((const UInt8 *)ip, iplen, (UInt8 *)(op+4), lev, scratch); 
     if(oplen <= 0 || oplen >= MINLZ_MAX_BLOCK_SIZE) { oplen = MINLZ_MAX_BLOCK_SIZE; memcpy(op+4, ip, MINLZ_MAX_BLOCK_SIZE); }; 
     ctou32(op) = oplen; op += 4 + oplen;   osize -=  4 + oplen;   if(op >= out_) goto e;
   }
@@ -1425,7 +1365,6 @@ size_t _mlzchcompress(unsigned char *in, size_t inlen, unsigned char *out, size_
 size_t _mlzchdecompress(unsigned char *in, size_t inlen, unsigned char *out, size_t outlen) {
   unsigned char *op = out, *out_ = out+outlen, *ip = in;
   unsigned oplen;
-  DB::MinLZ::Scratch scratch;
   if(*ip++ == 0xff) { memcpy(out,ip,outlen); return inlen+1; }
   for(; op < out_; op += oplen) {
     oplen = out_ - op > MINLZ_MAX_BLOCK_SIZE? MINLZ_MAX_BLOCK_SIZE :  out_ - op;
@@ -2332,6 +2271,7 @@ struct plugs plugs[] = {
   { P_LZ0,           "lz0",           _LZ0,        "lz0",                         "1,2,3,4,5,6,7,8,9" },
   { P_ZX0,           "zx0",           _ZX0,        "zx0",                         "" },
   { P_LZ4,           "lz4",           _LZ4,        "Lz4",                         "0,1,2,3,4,5,6,7,8,9,10,11,12,-1,-2,-3,-4,-5,-6,-7,-8,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/t#MfsB#" },
+  { P_LZ4CH,         "lz4ch",         _CH,         "lz4-CH",                      "1" },
   { P_LZ4ULTRA,      "lz4ultra",      _LZ4ULTRA,   "Lz4ultra",                    "9,10,11,12/z" },
   { P_LZAV,          "lzav",          _LZAV,       "lzav",                        "1,2" },
   { P_LZFSE,         "lzfse",         _LZFSE,      "lzfse",                       "" },  
@@ -2359,7 +2299,7 @@ struct plugs plugs[] = {
   { P_MEMLZ,         "memlz",         _MEMLZ,      "memlz",                       "" },
   { P_MINIZ,         "miniz",         _MINIZ,      "miniz",                       "1,2,3,4,5,6,7,8,9" },
   { P_MINLZ,         "minlz",         _MINLZ,      "minlz",                       "0,1,2,3,4,5,6,7,8,9" },
-  { P_MINLZCH,       "minlzch",       _MINLZCH,    "minlz-ch",                    "1,2,4,5,6,7,-1" },
+  { P_MINLZCH,       "minlzch",       _CH,         "minlz-CH",                    "1,2,4,5,6,7,-1" },
   { P_MINLZRS,       "minlzrs",       _MINLZRS,    "minlzrs",                     "0,1,2,3,4,5,6,7,8,9" },
   { P_MINLZC,        "minlzc",        _MINLZ,      "minlz-c",                     "0,1,2,3,4,5,6,7,8,9" },
   { P_MISA77,        "misa77",        _MISA77,     "misa77",                      "1,2,3,4,5,6,11,12,13" },
@@ -2558,8 +2498,8 @@ int coddicsize(int _dicsize) { dicsize = _dicsize; }
   #endif
 
   #if _ZSTD
-ZSTD_CCtx *zstd_cctx;
-ZSTD_DCtx *zstd_dctx;
+static ZSTD_CCtx  *zstd_cctx;
+static ZSTD_DCtx  *zstd_dctx;
 static ZSTD_CDict *zstd_cdict;
 static ZSTD_DDict *zstd_ddict;
   #endif
@@ -2729,7 +2669,7 @@ int codini(size_t insize, int codec, int lev, char *prm) {
       #endif
  
       #if _ZSTD
-    case P_ZSTD: zstd_cctx = ZSTD_createCCtx(); zstd_dctx = ZSTD_createDCtx(); zstd_cctx = (ZSTD_CCtx *)NULL; zstd_dctx = (ZSTD_DCtx *)NULL; break;
+    case P_ZSTD: zstd_cctx = ZSTD_createCCtx(); zstd_dctx = ZSTD_createDCtx(); break;
       #endif
 
       #if _ZXC
@@ -2809,7 +2749,7 @@ void codexit(int codec, int lev) {
       break;
       #endif    
       #if _ZSTD
-    case P_ZSTD: if(zstd_cctx) ZSTD_freeCCtx(zstd_cctx); if(zstd_dctx) ZSTD_freeDCtx(zstd_dctx); break;
+    case P_ZSTD: if(zstd_cctx) ZSTD_freeCCtx(zstd_cctx); if(zstd_dctx) ZSTD_freeDCtx(zstd_dctx); zstd_cctx = (ZSTD_CCtx *)NULL; zstd_dctx = (ZSTD_DCtx *)NULL; break;
       #endif
 
       #if _ZXC
@@ -3200,8 +3140,9 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
         return LZ4F_isError(rc)?0:rc;
       }
       #endif
-      #if _CLICKHOUSE
-    case P_CLICKHOUSE:
+
+      #if _CH
+    case P_LZ4CH: return LZ4C::compress((const char *)in, inlen, (char *)out);
       #endif
 
       #if _LZ4ULTRA
@@ -3369,7 +3310,7 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
     case P_MINLZ: { int64_t rc = _mlzcompresslevel(in, inlen, out, outsize, lev);  return rc; }
       #endif
 
-      #if _MINLZCH
+      #if _CH
     case P_MINLZCH: { int64_t rc = _mlzchcompress(in, inlen, out, outsize, lev); return rc; }
       #endif
 
@@ -4408,6 +4349,10 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
       }
       #endif
 
+      #if _CH
+    case P_LZ4CH: return LZ4D::decompress((const char *)in, (char *)out, inlen, outlen);
+      #endif
+
       #if _LZRAVEN
     case P_LZRAVEN: return lzraven_decode_buffer(out, outlen, in, inlen);
       #endif
@@ -4546,7 +4491,7 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
     case P_MINLZ: return _mlzdecompress(in, inlen, out, outlen);                          
       #endif
 
-      #if _MINLZCH
+      #if _CH
     case P_MINLZCH: return _mlzchdecompress(in, inlen, out, outlen);                          
       #endif
 
