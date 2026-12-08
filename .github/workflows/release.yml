@@ -118,6 +118,7 @@ jobs:
           ./turbobench silesia.tar.tbb -p4
           mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar.md"
           ls -la *.md
+          ls -la *.tbb
 
 #          if [ '${{ matrix.os }}' != 'ubuntu-24.04-riscv' ]; then
 #            ./turbobench silesia.tar -V0 -eBWT -aBWT
@@ -151,7 +152,7 @@ jobs:
           ./turbobench silesia.tar -V0 -U -ebwtsatan,7b68m,8b68m,9b68m -b68m -aBWT
           ./turbobench silesia.tar@BWT.tbb -p4
           mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar@BWT.md"
-
+          ls -l *.tbb
       # ------------------ Windows (MSYS2) ------------------
       - name: Set git to use LF
         if: matrix.platform == 'windows'
@@ -187,6 +188,7 @@ jobs:
           ./turbobench turbobench.exe -V0 -eFAST
           ./turbobench turbobench.exe.tbb -p4
           mv -f turbobench.exe.md "${{ matrix.name }}.turbobench.exe.md"
+          dir *.tbb
 
 
 #          curl -L -o silesia.tar.gz \
