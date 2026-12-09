@@ -2514,7 +2514,7 @@ int main(int argc, char* argv[]) {
   if(beb) { bebuild(&argvx[optind], argc-optind, recurse, beb, filenmax, delim); exit(0); }
   BEINI;
                                                                                                           if(verbose > 5) printf("Process files\n");fflush(stdout);
-  uint64_t benchtm = getfiletime("turbobench_/benchmark.md");  if(benchtm == UINT64_MAX) printf("benchtm error");            if(verbose > 5) printf("benchtm=%llu\n", benchtm);fflush(stdout);
+  uint64_t benchtm = getfiletime("turbobench_/benchmark.md");                                             if(verbose > 5) { if(benchtm == UINT64_MAX) printf("benchtm error"); printf("benchtm=%llu\n", benchtm);fflush(stdout);}
   unsigned long long totinlen = 0;
   int       krep;
   plug_t   *p;
