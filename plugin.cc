@@ -2230,7 +2230,7 @@ plugs_t plugs[] = {
   { P_CHAMELEON,     "chameleon",     _CHAMELEON, "turbobench_/chameleon","Chameleon",                       "1,2" },
   { P_CRLZP,         "crlzp",         _CRES,      "",                     "CR lzp",                          "0,1,2" },
   { P_CSC,           "csc",           _CSC,       "CSC",                  "CSC",                             "1,2,3,4,5" },
-  { P_CLICKHOUSE,    "lz4_ch",        _CLICKHOUSE,"ClickHouse",           "lz4 Clickhouse",                  "1,2,3,4,5,6,7,8,9,10,11,12,-1,-2,-3,-4,-5,-6,-7,-8,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/MfsB#" },
+  { P_CLICKHOUSE,    "lz4-ch",        _CLICKHOUSE,"ClickHouse",           "lz4 ClickHouse",                  "1,2,3,4,5,6,7,8,9,10,11,12,-1,-2,-3,-4,-5,-6,-7,-8,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/MfsB#" },
   { P_DENSITY,       "density",       _DENSITY,   "density",              "Density",                         "1,2,3" },
   { P_DOBOZ,         "doboz",         _DOBOZ,     "doboz",                "Doboz",                           "" },
   { P_FASTLZ,        "fastlz",        _FASTLZ,    "FastLz",               "FastLz",                          "1,2" },
