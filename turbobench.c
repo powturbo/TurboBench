@@ -851,61 +851,16 @@ static char *medal[] = { "", MEDAL_KRONE , MEDAL_CUP, MEDAL_GOLD, MEDAL_SILVER, 
 #define RANK_DECOMP  0x04
 static unsigned rankmode = RANK_RATIO | RANK_COMP | RANK_DECOMP;
 
-#if 0
-/* Pairwise duel between candidates a and b, decided by majority vote over the 3 criteria (ratio: lower better, tc/td: higher better).
- * Returns +1 if a wins, -1 if b wins, 0 on an exact 1-1-1 style tie (only possible when two criteria disagree and are compensated). */
-static int pairwise_winner(plug_t *plug, int a, int b) {
-  int a_wins = 0, b_wins = 0;
-  if(rankmode & RANK_RATIO)  { if(plug[a].len < plug[b].len) a_wins++; else if(plug[a].len > plug[b].len) b_wins++; }
-  if(rankmode & RANK_COMP)   { if(plug[a].tc  < plug[b].tc ) a_wins++; else if(plug[a].tc  > plug[b].tc ) b_wins++; }
-  if(rankmode & RANK_DECOMP) { if(plug[a].td  < plug[b].td ) a_wins++; else if(plug[a].td  > plug[b].td ) b_wins++; }
-  if(a_wins > b_wins) return  1;
-  if(b_wins > a_wins) return -1;
-  return 0;
-}
-
-/* Borda count per criterion: the best candidate gets (k-1) points, the worst gets 0; candidates tied on a criterion split the points they
- * would occupy evenly. Scores from the 3 criteria are summed and used. ONLY to break Copeland ties. */
-static void borda_scores(plug_t *plug, int k, double *borda) {
-  int i, j;
-  for(i = 0; i < k; i++) borda[i] = 0.0;
-  if(rankmode & RANK_RATIO) for(i = 0; i < k; i++) {
-    int better = 0, equal = 0;
-    for(j = 0; j < k; j++) {
-      if(j == i) continue;
-      if(plug[j].len < plug[i].len) better++; else if(plug[j].len == plug[i].len) equal++;
-    }
-    borda[i] += (double)(k - 1 - better) - 0.5 * equal;
-  }
-  if(rankmode & RANK_COMP) for(i = 0; i < k; i++) {
-    int better = 0, equal = 0;
-    for(j = 0; j < k; j++) {
-      if(j == i) continue;
-      if(plug[j].tc < plug[i].tc) better++; else if(plug[j].tc == plug[i].tc) equal++;
-    }
-    borda[i] += (double)(k - 1 - better) - 0.5 * equal;
-  }
-  if(rankmode & RANK_DECOMP) for(i = 0; i < k; i++) {
-    int better = 0, equal = 0;
-    for(j = 0; j < k; j++) {
-      if(j == i) continue;
-      if(plug[j].td < plug[i].td) better++; else if(plug[j].td == plug[i].td) equal++;
-    }
-    borda[i] += (double)(k - 1 - better) - 0.5 * equal;
-  }
-}
-#else
-
 /*---- tuning ------------------------------------------------------------------------------------
  * Vote mode      (rank_magnitude=0): each criterion casts a vote of weight w.
  * Magnitude mode (rank_magnitude=1): each criterion contributes w * log(other/self).
  *   w_ratio = 4 means "1% better ratio is worth 4% speed (on one axis)".                        */
 static int    rank_magnitude = 0;
-static double w_ratio  = 1.7;     /* >1 favors ratio. Vote mode: keep < w_comp + w_decomp, see notes */
+static double w_ratio  = 1.7;     // >1 favors ratio. Vote mode: keep < w_comp + w_decomp, see notes 
 static double w_comp   = 0.8;
 static double w_decomp = 0.9;
-static double tol_ratio = 0.01;  /* 0.001=0.1%  : smaller ratio differences = tie   */
-static double tol_time  = 0.03;  /* 0.02=2%    : timing noise band                 */
+static double tol_ratio = 0.01;  // 0.001=0.1%  : smaller ratio differences = tie   
+static double tol_time  = 0.03;  // 0.02=2%    : timing noise band                
 
 #define NCRIT 3
 static const unsigned crit_flag[NCRIT] = { RANK_RATIO, RANK_COMP, RANK_DECOMP };
@@ -915,17 +870,14 @@ static double crit_val(const plug_t *p, int c) {
 }
 static double crit_w  (int c) { return c == 0 ? w_ratio   : c == 1 ? w_comp : w_decomp; }
 static double crit_tol(int c) { return c == 0 ? tol_ratio : tol_time; }
-
-/* log(b/a): > 0 => a is better (lower), < 0 => b is better, 0 => equal within tolerance */
-static double crit_delta(double a, double b, double tol) {
+static double crit_delta(double a, double b, double tol) { // log(b/a): > 0 => a is better (lower), < 0 => b is better, 0 => equal within tolerance 
   if(a <= 0.0) a = 1e-12;
   if(b <= 0.0) b = 1e-12;
   double d = log(b / a);
   return fabs(d) < tol ? 0.0 : d;
 }
 
-/* Weighted pairwise duel. Returns +1 if a wins, -1 if b wins, 0 on a weighted tie. */
-static int pairwise_winner(plug_t *plug, int a, int b) {
+static int pairwise_winner(plug_t *plug, int a, int b) { // Weighted pairwise duel. Returns +1 if a wins, -1 if b wins, 0 on a weighted tie.
   double s = 0.0;
   for(int c = 0; c < NCRIT; c++) {
     if(!(rankmode & crit_flag[c])) continue;
@@ -937,9 +889,8 @@ static int pairwise_winner(plug_t *plug, int a, int b) {
   if(s < -1e-12) return -1;
   return 0;
 }
-
-/* Weighted Borda count (tie-break only). Ties within tolerance split points. */
-static void borda_scores(plug_t *plug, int k, double *borda) {
+ 
+static void borda_scores(plug_t *plug, int k, double *borda) { // Weighted Borda count (tie-break only). Ties within tolerance split points.
   for(int i = 0; i < k; i++) borda[i] = 0.0;
   for(int c = 0; c < NCRIT; c++) {
     if(!(rankmode & crit_flag[c])) continue;
@@ -954,7 +905,7 @@ static void borda_scores(plug_t *plug, int k, double *borda) {
     }
   }
 }
-#endif
+
 // qsort comparator context (single-threaded use, mirrors typical small-utility C style)
 static plug_t *g_plug;
 static double *g_copeland;
