@@ -714,11 +714,11 @@ void plugsprtv(FILE *f, int fmt) {
   }
 
   for(gs = plugs; gs->id >= 0; gs++)
-    if(gs->iscodec && strcmp(gs->name,pv)) {
-      pv = gs->name;
+    if(gs->iscodec && strcmp(gs->s,pv)) {
+      pv = gs->s;
       char name[256+1], ver[128+1]; 
       strncpy(ver, codver(gs->id, "", ver), 128); ver[128]=0;
-      sprintf(name, "%s %s", gs->name, ver);
+      sprintf(name, "%s %s", gs->s, ver);
       switch(fmt) {
          case FMT_VBULLETIN:
          case FMT_VBULLETIN2:
