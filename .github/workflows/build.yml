@@ -63,7 +63,8 @@ jobs:
       - name: Benchmark
         run: |
           ./turbobench -h
-          ./turbobench turbobench -U
+          ./turbobench -l2
+          ./turbobench turbobench -V0 -U -v6
 #          ./turbobench silesia.tar -V0 -U -eBWT -abwt
 #          ./turbobench silesia.tar -V0 -U -eaceapex,21 -abwt
 
