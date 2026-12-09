@@ -2255,7 +2255,7 @@ plugs_t plugs[] = {
   { P_LZ0,           "lz0",           _LZ0,       "lz0",                  "lz0",                             "1,2,3,4,5,6,7,8,9" },
   { P_ZX0,           "zx0",           _ZX0,       "zx0",                  "zx0",                             "" },
   { P_LZ4,           "lz4",           _LZ4,       "lz4",                  "Lz4",                             "0,1,2,3,4,5,6,7,8,9,10,11,12,-1,-2,-3,-4,-5,-6,-7,-8,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/t#MfsB#" },
-  { P_LZ4CH,         "lz4_ch",        _CH,        "ClickHouse",           "lz4 ClickHouse",                  "1" },
+  { P_LZ4CH,         "lz4-ch",        _CH,        "ClickHouse",           "lz4 ClickHouse",                  "1" },
   { P_LZ4ULTRA,      "lz4ultra",      _LZ4ULTRA,  "lz4ultra",             "Lz4ultra",                        "9,10,11,12/z" },
   { P_LZAV,          "lzav",          _LZAV,      "lzav",                 "lzav",                            "1,2" },
   { P_LZFSE,         "lzfse",         _LZFSE,     "lzfse",                "lzfse",                           "" },
