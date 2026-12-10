@@ -2359,6 +2359,7 @@ plugs_t plugs[] = {
   { P_ZPAQ,          "zpaq",          _ZPAQ,      "zpaq",                 "libzpaq",                         "0,1,2,3,4,5" },
   { P_MCPY,          "imemcpy",       _MEMCPY,    "inline memcpy",        "inline memcpy",                   "" },
   { P_LMCPY,         "memcpy",        _MEMCPY,    "library memcpy",       "library memcpy",                  "" },
+
   { P_AOM,           "AOM",           _AOM,       "aom_dsp",              "AV1 Entropy coder",               "" },
   { P_DAALA,         "Daala",         _DAALA,     "daala",                "DAALA Entropy Coder",             "" },
   { P_BCMEC,         "bcmec",         _BCM,       "turbobench_/bcm",      "bcm Entropy Coder",               "" },
