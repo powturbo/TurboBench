@@ -265,7 +265,7 @@ $(BUILD)/turbobench_/blaris/blaris_l%.o: turbobench_/blaris/blaris_tb.c $(wildca
 OB += $(BLARIS_OBJS)
 endif
 
-ifneq ($(if $(wildcard Blaze/.),$(if $(filter 0,$(BLAZE)),,1)),)
+ifneq ($(if $(wildcard Blaze0/.),$(if $(filter 0,$(BLAZE)),,1)),)
 PLG_FLAGS+=-D_BLAZE
 endif
 
@@ -850,27 +850,42 @@ $(OPENZL_LIB) $(OPENZL_CLIBS): $(OPENZL_BDIR)/CMakeCache.txt $(OPENZL_SRCS)
 endif
 endif
 
-# 'oo2core_9_win64.dll', 'liboo2corelinuxarm64.so.9' or 'liboo2corelinux64.so.9' must be available the current directory
-# ONLY FOR BENCHMARKING: download corresponding library from https://github.com/WorkingRobot/OodleUE
-PLG_FLAGS+=-D_OODLE
-ifneq ($(and $(wildcard pivco-huffman/.),$(wildcard OodleUE/.)),)
-ifdef $(CROSS)
-OODLE_DIR := OodleUE/Engine/Source/Runtime/OodleDataCompression/Sdks/2.9.16
+# Oodle library required for benchmarking only:
+# - Windows: oo2core_9_win64.dll
+# - Linux x64: liboo2corelinux64.so.9
+# - Linux ARM64: liboo2corelinuxarm64.so.9
+# Place the appropriate file in the current directory (or adjust the search path).
+#
+# IMPORTANT: Oodle is proprietary technology owned by Epic Games / RAD Game Tools and is licensed under the Unreal Engine EULA.
+# You must obtain the library yourself from a properly licensed Unreal Engine installation (or an official Epic/RAD source). Do not redistribute the library.
+# This project does not provide or host the Oodle binaries.
+# The user must supply a properly licensed copy of the Oodle SDK (obtained via a valid Unreal Engine installation or official Epic/RAD channels)
+# and place it in a local directory named "OodleUE" with the expected structure.
+# symlink your OODLE_ROOT to pivco-huffman/ext/oodle
+# cmake -S OodleUE/build -B OodleUE/build-out -DCMAKE_BUILD_TYPE=Release && cmake --build OodleUE/build-out
+OODLE_ROOT ?= OodleUE
+ifneq ($(and $(wildcard pivco-huffman/.),$(wildcard $(OODLE_ROOT)/.)),)
+PLG_FLAGS+=-D_OODLE -D_OODLE_EC
+ifndef CROSS
+OODLE_DIR := $(OODLE_ROOT)/Engine/Source/Runtime/OodleDataCompression/Sdks/2.9.16
 CXXFLAGS += -I$(OODLE_DIR)/src/oodle2/core -I$(OODLE_DIR)/src/oodle2/core/public -DOODLE_IMPORT_LIB
-OODLE_SRCS := $(wildcard $(OODLE_DIR)src/oodle2/core/*.cpp) $(wildcard $(OODLE_DIR)src/oodle2/core/public/*.cpp) $(wildcard $(OODLE_DIR)src/oodle2/base/*.cpp) $(wildcard $(OODLE_DIR)include/*.cpp)
-ifeq ($(OS), Windows)
+OODLE_SRCS := $(wildcard $(OODLE_DIR)/src/oodle2/core/*.cpp) \
+              $(wildcard $(OODLE_DIR)/src/oodle2/core/public/*.cpp) \
+              $(wildcard $(OODLE_DIR)/src/oodle2/base/*.cpp) \
+              $(wildcard $(OODLE_DIR)/include/*.cpp)
+ifeq ($(OS),Windows)
 OODLE_STATIC_LIB := $(OODLE_DIR)/lib/Win64/oo2core_win64.lib
-else ifeq ($(OS), Darwin)
+else ifeq ($(OS),Darwin)
 OODLE_STATIC_LIB := $(OODLE_DIR)/lib/Mac/liboo2coremac64.a
-else ifeq ($(ARCH), aarch64)
+else ifeq ($(ARCH),aarch64)
 OODLE_STATIC_LIB := $(OODLE_DIR)/lib/LinuxArm64/liboo2corelinuxarm64.a
-else ifeq ($(ARCH), x86_64)
+else ifeq ($(ARCH),x86_64)
 OODLE_STATIC_LIB := $(OODLE_DIR)/lib/Linux/liboo2corelinux64.a
 else
 OODLE_STATIC_LIB := pivco-huffman/ext/oodle/build-out/ar/liboodle-data-static.a
-endif 
-OB += $(BUILD)/pivco-huffman/extras/bench/bench_oodle_wrapper.o
-LIBS+=$(OODLE_STATIC_LIB)
+endif
+OB += $(call obj,pivco-huffman/extras/bench/bench_oodle_wrapper.o)
+LIBS += $(OODLE_STATIC_LIB)
 endif
 endif
 
