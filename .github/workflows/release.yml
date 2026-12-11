@@ -95,6 +95,7 @@ jobs:
             make STATIC=1 PHAZ=0
           fi
       - name: silesia.tar (Linux)
+        if: matrix.platform == 'linux' 
         uses: actions/checkout@v7
         with:
           repository: DataCompression/corpus-collection
@@ -102,11 +103,10 @@ jobs:
           path: corpus    
           sparse-checkout: Silesia-Corpus/silesia.tar.gz
           sparse-checkout-cone-mode: false   # required for exact file path
-      - name: gunzip
-        run: gunzip corpus/Silesia-Corpus/silesia.tar.gz
       - name: Benchmark (Linux)
         if: matrix.platform == 'linux' 
         run: |
+          gunzip corpus/Silesia-Corpus/silesia.tar.gz
           if [ '${{ matrix.os }}' = 'ubuntu-24.04-riscv' ]; then
             ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eTURBO -i1,3 -V0
           else 
