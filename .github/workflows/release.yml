@@ -69,12 +69,6 @@ jobs:
 #          version: master
 #        uses: dtolnay/rust-toolchain@stable
       # ------------------ Linux ------------------
-      - name: cpu info (Linux)
-        if: matrix.platform == 'linux'
-        run: |
-          lscpu
-          cat /proc/cpuinfo
-          
       - name: Install (Linux)
         if: matrix.platform == 'linux'
         run: |
@@ -93,28 +87,36 @@ jobs:
         if: matrix.platform == 'linux'
         run: |
           echo "Using CC=$CC  CXX=$CXX"
+          lscpu
+          cat /proc/cpuinfo
           if [ "${{ matrix.os }}" = "ubuntu-24.04-riscv" ]; then
             make STATIC=1 AOCL=0 BLOSC=0 BROTLI=0 FLZMA=0 GLZA=0 KANZI=0 LIZARD=0 LZFSE=0 LZHAM=0 LZO=0 LZRAVEN=0 LZSA=0 MINIZ=0 MS_COMPRESS=0 OPENZL=0 OPENMP=0 PIVCO=0 RUST=0 WZIP=0 XZ=0
           else
             make STATIC=1 PHAZ=0
           fi
+      - name: silesia.tar (Linux)
+        uses: actions/checkout@v7
+        with:
+          repository: DataCompression/corpus-collection
+          ref: main
+          path: corpus    
+          sparse-checkout: Silesia-Corpus/silesia.tar.gz
+          sparse-checkout-cone-mode: false   # required for exact file path
+      - run: gunzip corpus/Silesia-Corpus/silesia.tar.gz
       - name: Benchmark (Linux)
         if: matrix.platform == 'linux' 
         run: |
-          curl -L -o silesia.tar.gz \
-            https://github.com/DataCompression/corpus-collection/raw/main/Silesia-Corpus/silesia.tar.gz
-          gunzip silesia.tar.gz
           if [ '${{ matrix.os }}' = 'ubuntu-24.04-riscv' ]; then
-            ./turbobench silesia.tar -U -eTURBO -i1,3 -V0
+            ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eTURBO -i1,3 -V0
           else 
-            ./turbobench silesia.tar -U -eFAST -i1,3 -V0
+            ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eFAST -i1,3 -V0
           fi
           if [ '${{ matrix.arch }}' = 'x86_64' ]; then
-            ./turbobench silesia.tar -V0 -U -ebwtsatan,7b68m,8b68m,9b68m -b68m -aBWT
-            ./turbobench silesia.tar@BWT.tbb -p4
+            ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -U -ebwtsatan,7b68m,8b68m,9b68m -b68m -aBWT
+            ./turbobench corpus/Silesia-Corpus/silesia.tar@BWT.tbb -p4
             mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar@BWT.md"
           fi
-          ./turbobench silesia.tar.tbb -p4
+          ./turbobench corpus/Silesia-Corpus/silesia.tar.tbb -p4
           mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar.md"
           ls -la *.md
           ls -la *.tbb
@@ -138,17 +140,24 @@ jobs:
       - name: Build (macOS)
         if: matrix.platform == 'macos'
         run: make
+        if: matrix.platform == 'macos'
+      - name: silesia.tar (macOS)
+        uses: actions/checkout@v7
+        with:
+          repository: DataCompression/corpus-collection
+          ref: main
+          path: corpus    
+          sparse-checkout: Silesia-Corpus/silesia.tar.gz
+          sparse-checkout-cone-mode: false   # required for exact file path
+      - run: gunzip corpus/Silesia-Corpus/silesia.tar.gz
       - name: Benchmark (macOS)
         if: matrix.platform == 'macos'
         run: |
-          curl -L -o silesia.tar.gz \
-            https://github.com/DataCompression/corpus-collection/raw/main/Silesia-Corpus/silesia.tar.gz
-          gunzip silesia.tar.gz
-          ./turbobench silesia.tar -U -V0
-          ./turbobench silesia.tar.tbb -p4
+          ./turbobench corpus/Silesia-Corpus/silesia.tar -U -V0
+          ./turbobench corpus/Silesia-Corpus/silesia.tar.tbb -p4
           mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar.md"
-          ./turbobench silesia.tar -U -eBWT -aBWT -V0
-          ./turbobench silesia.tar -U -ebwtsatan,7b68m,8b68m,9b68m -b68m -aBWT -V0
+          ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eBWT -aBWT -V0
+          ./turbobench corpus/Silesia-Corpus/silesia.tar -U -ebwtsatan,7b68m,8b68m,9b68m -b68m -aBWT -V0
           ./turbobench silesia.tar@BWT.tbb -p4
           mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar@BWT.md"
           ls -l *.tbb
@@ -181,6 +190,7 @@ jobs:
           gcc --version
           clang --version || true
           make STATIC=1 PHAZ=0
+
       - name: Benchmark (Windows)
         if: matrix.platform == 'windows'
         shell: msys2 {0}
@@ -191,9 +201,6 @@ jobs:
           dir *.tbb
           dir *.md
 
-#          curl -L -o silesia.tar.gz \
-#            https://github.com/DataCompression/corpus-collection/raw/main/Silesia-Corpus/silesia.tar.gz
-#          gunzip silesia.tar.gz
 #          ./turbobench silesia.tar -U -V0
 #          ./turbobench silesia.tar.tbb -p4
 #          mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar.md"
