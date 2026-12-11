@@ -143,18 +143,19 @@ jobs:
         if: matrix.platform == 'macos'
         run: make
       - name: silesia.tar (macOS)
-        if: matrix.platform == 'macos'
+        if: matrix.platform == 'macos' 
         uses: actions/checkout@v7
         with:
           repository: DataCompression/corpus-collection
           ref: main
           path: corpus    
           sparse-checkout: Silesia-Corpus/silesia.tar.gz
-          sparse-checkout-cone-mode: false   # required for exact file path
-      - run: gunzip corpus/Silesia-Corpus/silesia.tar.gz
+          sparse-checkout-cone-mode: false
+          lfs: true
       - name: Benchmark (macOS)
         if: matrix.platform == 'macos'
         run: |
+          gunzip corpus/Silesia-Corpus/silesia.tar.gz
           ./turbobench corpus/Silesia-Corpus/silesia.tar -U -V0
           ./turbobench silesia.tar.tbb -p4
           mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar.md"
