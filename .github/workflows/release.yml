@@ -113,10 +113,10 @@ jobs:
           fi
           if [ '${{ matrix.arch }}' = 'x86_64' ]; then
             ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -U -ebwtsatan,7b68m,8b68m,9b68m -b68m -aBWT
-            ./turbobench corpus/Silesia-Corpus/silesia.tar@BWT.tbb -p4
+            ./turbobench silesia.tar@BWT.tbb -p4
             mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar@BWT.md"
           fi
-          ./turbobench corpus/Silesia-Corpus/silesia.tar.tbb -p4
+          ./turbobench silesia.tar.tbb -p4
           mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar.md"
           ls -la *.md
           ls -la *.tbb
@@ -154,7 +154,7 @@ jobs:
         if: matrix.platform == 'macos'
         run: |
           ./turbobench corpus/Silesia-Corpus/silesia.tar -U -V0
-          ./turbobench corpus/Silesia-Corpus/silesia.tar.tbb -p4
+          ./turbobench silesia.tar.tbb -p4
           mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar.md"
           ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eBWT -aBWT -V0
           ./turbobench corpus/Silesia-Corpus/silesia.tar -U -ebwtsatan,7b68m,8b68m,9b68m -b68m -aBWT -V0
