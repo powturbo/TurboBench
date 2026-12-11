@@ -552,7 +552,8 @@ LIBBSC_SRCS := $(BUILD)/libbsc/libbsc/libbsc/libbsc.o $(BUILD)/libbsc/libbsc/cod
       $(BUILD)/libbsc/libbsc/platform/platform.o $(BUILD)/libbsc/libbsc/bwt/libsais/libsais.o
 LIBBSC_LIB = $(BUILD)/libbsc/libbsc.a
 $(LIBBSC_LIB): $(LIBSC_SRCS)
-	$(CMAKE) -S libbsc -B $(BUILD)/libbsc -DBSC_ENABLE_CUDA=OFF && make -C $(BUILD)/libbsc
+	$(CMAKE) -S libbsc -B $(BUILD)/libbsc -DBSC_ENABLE_CUDA=OFF
+	$(CMAKE) --build $(BUILD)/libbsc --config Release
 LIBS+=$(LIBBSC_LIB)
 endif
 
@@ -561,7 +562,8 @@ PLG_FLAGS+=-D_LIBDEFLATE
 LIBDEFLATE_SRCS := $(wildcard libdeflate/lib/*.c) libdeflate/lib/arm/cpu_features.c libdeflate/lib/x86/cpu_features.c 
 LIBDEFLATE_LIB = $(BUILD)/libdeflate/libdeflate.a
 $(LIBDEFLATE_LIB): $(LIBDEFLATE_SRCS) libdeflate/CMakeLists.txt
-	$(CMAKE) -S libdeflate -B $(BUILD)/libdeflate -DLIBDEFLATE_BUILD_SHARED_LIB=OFF -DLIBDEFLATE_BUILD_GZIP=OFF -DCMAKE_C_COMPILER="$(CC)" && make -C $(BUILD)/libdeflate
+	$(CMAKE) -S libdeflate -B $(BUILD)/libdeflate -DLIBDEFLATE_BUILD_SHARED_LIB=OFF -DLIBDEFLATE_BUILD_GZIP=OFF -DCMAKE_C_COMPILER="$(CC)" 
+	$(CMAKE) --build $(BUILD)/libdeflate --config Release
 LIBS+=$(LIBDEFLATE_LIB)
 endif
 
@@ -685,7 +687,8 @@ PLG_FLAGS+=-D_LZO -Ilzo/include
 LZO_SRCS := $(wildcard lzo/src/*.c)
 LZO_LIB = $(BUILD)/lzo/liblzo2.a
 $(LZO_LIB): $(LZO_SRCS)
-	$(CMAKE) -S lzo -B $(BUILD)/lzo -DCMAKE_INSTALL_PREFIX=$(BUILD) -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_C_COMPILER="$(CC)" && make -C $(BUILD)/lzo
+	$(CMAKE) -S lzo -B $(BUILD)/lzo -DCMAKE_INSTALL_PREFIX=$(BUILD) -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_C_COMPILER="$(CC)" 
+	$(CMAKE) --build $(BUILD)/lzo --config Release
 LIBS += $(LZO_LIB)
 endif
 
@@ -745,7 +748,8 @@ PLG_FLAGS+=-D_MINIZ -I$(BUILD)/miniz
 MINIZ_SRCS := $(wildcard miniz/*.[ch]) $(wildcard miniz/CMakeLists.txt) 
 MINIZ_LIB = $(BUILD)/miniz/libminiz.a
 $(MINIZ_LIB): $(MINIZ_SRCS)
-	$(CMAKE) -S miniz -B $(BUILD)/miniz -DCMAKE_INSTALL_PREFIX=$(BUILD) -DPROJECT_NAME=tb -DCMAKE_C_COMPILER=$(CC) && make -C $(BUILD)/miniz
+	$(CMAKE) -S miniz -B $(BUILD)/miniz -DCMAKE_INSTALL_PREFIX=$(BUILD) -DPROJECT_NAME=tb -DCMAKE_C_COMPILER=$(CC)
+	$(CMAKE) --build $(BUILD)/miniz --config Release
 LIBS += $(MINIZ_LIB)
 endif
 
@@ -786,7 +790,8 @@ ifeq ($(OS), Windows)
 MISA77_FLAGS := -DMISA77_ASM=OFF
 endif
 $(MISA77_LIB): $(MISA77_SRCS)
-	$(CMAKE) -S misa77 -B $(BUILD)/misa77 -DMISA77_BUILD_TESTS=OFF -DMISA77_BUILD_CLI=OFF $(MISA77_FLAGS) && make -C $(BUILD)/misa77
+	$(CMAKE) -S misa77 -B $(BUILD)/misa77 -DMISA77_BUILD_TESTS=OFF -DMISA77_BUILD_CLI=OFF $(MISA77_FLAGS)
+	$(CMAKE) --build $(BUILD)/misa77 --config Release
 LIBS += $(MISA77_LIB)
 endif
 
@@ -1037,7 +1042,8 @@ PLG_FLAGS += -D_SNAPPY -I$(BUILD)/snappy
 SNAPPY_SRCS := $(wildcard snappy/*.cc)  $(wildcard snappy/*.h) 
 SNAPPY_LIB = $(BUILD)/snappy/libsnappy.a
 $(SNAPPY_LIB): $(SNAPPY_SRCS)
-	$(CMAKE) -S snappy -B $(BUILD)/snappy -DSNAPPY_BUILD_TESTS=OFF -DSNAPPY_BUILD_BENCHMARKS=OFF -DSNAPPY_INSTALL=OFF && $(MAKE) -C $(BUILD)/snappy 
+	$(CMAKE) -S snappy -B $(BUILD)/snappy -DSNAPPY_BUILD_TESTS=OFF -DSNAPPY_BUILD_BENCHMARKS=OFF -DSNAPPY_INSTALL=OFF 
+	$(CMAKE) --build $(BUILD)/snappy --config Release
 LIBS += $(SNAPPY_LIB)
 endif
 
