@@ -6,13 +6,13 @@
 
 ## Platform: linux-x86_64
 
-#### TurboBench: 2026.12.10 05:51 - AMD EPYC 9V74 80-Core Processor (bold = pareto)  MB=1.000.000
+#### TurboBench: 2026.12.11 08:27 - AMD EPYC 7763 64-Core Processor (bold = pareto)  MB=1.000.000
 
 |**C Size**|[ratio%](benchmark_ratio.md)|[C MB/s](benchmark_CMBs.md)|[D MB/s](benchmark_DMBs.md)|[Rank](benchmark_Rank.md)|[Name](benchmark_Name.md)|[File](benchmark_File.md)|
 |---:|---:|---:|---:|---:|:---|:---|
-|47120849|22.23%|$\color{green}{\textbf{11.32}}$|$\color{green}{\textbf{15.68}}$|3🥇|$\color{green}{\textbf{bwtsatan 9b68m}}$|silesia.tar|
-|47179633|22.26%|$\color{green}{\textbf{14.38}}$|$\color{green}{\textbf{20.21}}$|1👑|$\color{green}{\textbf{bwtsatan 8b68m}}$|silesia.tar|
-|48377021|22.82%|$\color{green}{\textbf{21.28}}$|$\color{green}{\textbf{41.05}}$|2🏆|$\color{green}{\textbf{bwtsatan 7b68m}}$|silesia.tar|
+|47120849|22.23%|$\color{green}{\textbf{10.28}}$|$\color{green}{\textbf{13.23}}$|3🥇|$\color{green}{\textbf{bwtsatan 9b68m}}$|silesia.tar|
+|47179633|22.26%|$\color{green}{\textbf{13.32}}$|$\color{green}{\textbf{16.56}}$|1👑|$\color{green}{\textbf{bwtsatan 8b68m}}$|silesia.tar|
+|48377021|22.82%|$\color{green}{\textbf{20.23}}$|$\color{green}{\textbf{32.90}}$|2🏆|$\color{green}{\textbf{bwtsatan 7b68m}}$|silesia.tar|
 
 ![Compression and decompression speed versus ratio](charts/benchmark_speed_vs_ratio.png)
 
