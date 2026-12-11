@@ -588,6 +588,7 @@ LIBS += $(LZ_LIB)
 endif
 
 ifneq ($(if $(wildcard lz0/.),$(if $(filter 0,$(LZ0)),,1)),)
+ifneq ($(OS),Darwin)
 PLG_FLAGS += -D_LZ0
 LZ0_CSRCS := $(wildcard lz0/lz0/*.c) $(wildcard lz0/zx0_compressor/*.c) $(wildcard lz0/zx0_decompressor/*.c)
 
@@ -604,6 +605,7 @@ else
     LZ0_FLAGS := $(_SSE)
   endif
   LZ0_SSRCS = $(wildcard lz0/lz0/lz0*$(ARCHA).S)
+endif
 endif
 
 LZ0_sOBJS := $(call obj,$(LZ0_sSRCS))
