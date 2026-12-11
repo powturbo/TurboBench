@@ -606,12 +606,9 @@ else
   endif
   LZ0_SSRCS = $(wildcard lz0/lz0/lz0*$(ARCHA).S)
 endif
-endif
-
 LZ0_sOBJS := $(call obj,$(LZ0_sSRCS))
 LZ0_SOBJS := $(call obj,$(LZ0_SSRCS))
 LZ0_s_SKIP := $(LZ0_SOBJS) $(BUILD)/lz0/lz0/lz0dec_fast_x86_64.o
-
 $(LZ0_COBJS): $(BUILD)/%.o: %.c | $(BUILD)
 	@mkdir -p $(dir $@)
 	$(CC) -O3 -DNDEBUG $(LZ0_FLAGS) -c $< -o $@
@@ -625,6 +622,7 @@ LZ0_LIB = $(BUILD)/lz0/liblz0.a
 $(LZ0_LIB): $(LZ0_COBJS) $(LZ0_sOBJS) $(LZ0_SOBJS) | $(BUILD)/lz0
 	$(AR) rcs $@ $^
 LIBS += $(LZ0_LIB)
+endif
 endif
 
 ifneq ($(if $(wildcard lz4/.),$(if $(filter 0,$(LZ4)),,1)),)
