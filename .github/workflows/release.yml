@@ -103,6 +103,7 @@ jobs:
           path: corpus    
           sparse-checkout: Silesia-Corpus/silesia.tar.gz
           sparse-checkout-cone-mode: false
+          lfs: true  
         run: gunzip corpus/Silesia-Corpus/silesia.tar.gz
       - name: Benchmark (Linux)
         if: matrix.platform == 'linux' 
