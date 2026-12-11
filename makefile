@@ -1287,10 +1287,10 @@ PLG_FLAGS+=-D_FASTHF
 OB+=$(call obj,EC/fasthf/binary_codec.o)
 endif
 
-FSE := EC/fse
-ifneq ($(wildcard FSE/.),)
+FSE := EC/FiniteStateEntropy
+ifneq ($(wildcard EC/FiniteStateEntropy0/.),)
 PLG_FLAGS+=-D_FSE
-OB+=$(call obj,$(LB)EC/fse/fse_compress_.o $(LB)EC/fse/fse_decompress_.o)
+#OB+=$(call obj,$(LB)EC/FiniteStateEntropy/lib/fse_compress.o $(LB)EC/FiniteStateEntropy/lib/fse_decompress.o $(LB)EC/FiniteStateEntropy/lib/entropy_common.o)
 endif
 
 ifneq ($(wildcard EC/fpaq0p/.),)
