@@ -55,19 +55,30 @@ jobs:
           zig version
       - name: Build
         run: make BLOSC=0 OPENZL=0 PIVCO=0 RUST=0
+      - name: Checkout silesia.tar
+        uses: actions/checkout@v7
+        with:
+          repository: DataCompression/corpus-collection
+          ref: main
+          sparse-checkout: |
+            Silesia-Corpus/silesia.tar.gz
+          sparse-checkout-cone-mode: false   # required when you want an exact file path
+      - name: Extract it
+        run: |
+          gunzip Silesia-Corpus/silesia.tar.gz
+      - name: Benchmark
+        run: |
+          ./turbobench -l2
+          ./turbobench Silesia-Corpus/silesia.tar -U -eFAST -aFAST
 
 #      - name: Download silesia.tar.gz and gunzip → silesia.tar
 #        run: |
 #          curl -L -o silesia.tar.gz \
 #            https://github.com/DataCompression/corpus-collection/raw/main/Silesia-Corpus/silesia.tar.gz
 #          gunzip silesia.tar.gz
-#      - name: Benchmark
-#        run: |
-#          ./turbobench -h
-#          ./turbobench -l2
 #          ./turbobench turbobench -V0 -U -v6
-#          ./turbobench silesia.tar -V0 -U -eBWT -abwt
 #          ./turbobench silesia.tar -V0 -U -eaceapex,21 -abwt
+#          ./turbobench -h
 
 #          ./turbobench blaris/bench/data/* -U -eMICRO -aMICRO -i1,1
 #          cat data@MICRO.tbb
