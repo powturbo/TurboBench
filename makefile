@@ -290,7 +290,8 @@ BZ2_NG_SRCS := $(wildcard bz2-ng/c/lib/*.c)
 BZ2_NG_ALIB  = $(BUILD)/bz2-ng/libbz2.a          
 BZ2_NG_LIB   = $(BUILD)/bz2-ng/libbz2_ng.a
 $(BZ2_NG_ALIB): $(BZ2_NG_SRCS)
-	$(CMAKE) -S bz2-ng/c -B $(BUILD)/bz2-ng -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc -DWIN32=1 -DBZ2NG_BUILD_PROGRAMS=OFF  -DBZ2NG_BUILD_SHARED=OFF -DBZ2NG_BUILD_TESTS=OFF -DBZ2NG_BUILD_BENCH=OFF && $(MAKE) -C $(BUILD)/bz2-ng
+	$(CMAKE) -S bz2-ng/c -B $(BUILD)/bz2-ng -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc -DWIN32=1 -DBZ2NG_BUILD_PROGRAMS=OFF  -DBZ2NG_BUILD_SHARED=OFF -DBZ2NG_BUILD_TESTS=OFF -DBZ2NG_BUILD_BENCH=OFF
+	$(CMAKE) --build $(BUILD)/bz2-ng --config Release 
 ifeq ($(OS),Darwin)
 #  OBJCOPY ?= $(shell which llvm-objcopy || which gobjcopy || echo objcopy)
   OBJCOPY = llvm-objcopy
@@ -1099,6 +1100,7 @@ TSQ_SRCS := $(shell find turbosqueeze -type f -name '*.cpp' -o -name '*.h')
 TSQ_LIB = $(BUILD)/tsq/libturbosqueeze.a
 $(TSQ_LIB): $(TSQ_SRCS)
 	$(CMAKE) -S turbosqueeze -B $(BUILD)/tsq && $(MAKE) -C $(BUILD)/tsq
+	$(CMAKE) --build $(BUILD)/tsq --config Release
 LIBS += $(TSQ_LIB)
 endif
 
@@ -1136,9 +1138,11 @@ XZ_LIB = $(BUILD)/xz/liblzma.a
 ifdef CROSS
 $(XZ_LIB): $(XZ_SRCS)
 	export CC=$(CROSS)-linux-gnu-gcc && $(CMAKE) -S xz -B $(BUILD)/xz && $(MAKE) -C $(BUILD)/xz
+	$(CMAKE) --build $(BUILD)/xz --config Release
 else
 $(XZ_LIB): $(XZ_SRCS)
-	$(CMAKE) -S xz -B $(BUILD)/xz -DXZ_TOOL_XZDEC=OFF -DXZ_TOOL_LZMADEC=OFF -DXZ_TOOL_LZMAINFO=OFF -DXZ_TOOL_XZ=OFF -DXZ_TOOL_SCRIPTS=OFF -DXZ_DOC=OFF && $(MAKE) -C $(BUILD)/xz 
+	$(CMAKE) -S xz -B $(BUILD)/xz -DXZ_TOOL_XZDEC=OFF -DXZ_TOOL_LZMADEC=OFF -DXZ_TOOL_LZMAINFO=OFF -DXZ_TOOL_XZ=OFF -DXZ_TOOL_SCRIPTS=OFF -DXZ_DOC=OFF
+	$(CMAKE) --build $(BUILD)/xz --config Release
 endif
 LIBS += $(XZ_LIB)
 endif
@@ -1262,7 +1266,8 @@ ZXC_CMAKE+= -DCMAKE_SYSTEM_PROCESSOR=$(CROSS)
 endif
 
 $(ZXC_LIB): $(ZXC_SRCS)
-	$(CMAKE) -S zxc -B $(BUILD)/zxc $(ZXC_CMAKE) -DZXC_BUILD_TESTS=0 -DZXC_BUILD_CLI=0 -DZXC_INSTALL=0  && make -C $(BUILD)/zxc
+	$(CMAKE) -S zxc -B $(BUILD)/zxc $(ZXC_CMAKE) -DZXC_BUILD_TESTS=0 -DZXC_BUILD_CLI=0 -DZXC_INSTALL=0
+	$(CMAKE) --build $(BUILD)/zxc --config Release
 LIBS += $(ZXC_LIB)
 endif
 endif
