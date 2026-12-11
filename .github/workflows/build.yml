@@ -60,16 +60,15 @@ jobs:
         with:
           repository: DataCompression/corpus-collection
           ref: main
+          path: corpus    
           sparse-checkout: |
             Silesia-Corpus/silesia.tar.gz
           sparse-checkout-cone-mode: false   # required when you want an exact file path
-      - name: Extract it
-        run: |
-          gunzip Silesia-Corpus/silesia.tar.gz
       - name: Benchmark
         run: |
+          gunzip corpus/Silesia-Corpus/silesia.tar.gz
           ./turbobench -l2
-          ./turbobench Silesia-Corpus/silesia.tar -U -eFAST -aFAST
+          ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eFAST -aFAST
 
 #      - name: Download silesia.tar.gz and gunzip → silesia.tar
 #        run: |
