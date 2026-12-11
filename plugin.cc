@@ -2190,7 +2190,7 @@ unsigned char *rans_uncompress_to_32x16(unsigned char *in,  unsigned int in_size
 extern "C" {
   #endif
   #if _FSE
-#include "EC/fse/fse.h"  
+#include "zstd/lib/common/fse.h"  
   #endif
   #if _FSEHUF
 //#include "fse/huf.h"  
