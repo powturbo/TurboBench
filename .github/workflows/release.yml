@@ -83,16 +83,6 @@ jobs:
             sudo update-alternatives --install /usr/bin/clang   clang   /usr/bin/clang-20   100
             sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-20 100 || true
           fi
-      - name: silesia.tar (Linux)
-        if: matrix.platform == 'linux' 
-        uses: actions/checkout@v7
-        with:
-          repository: DataCompression/corpus-collection
-          ref: main
-          path: corpus    
-          sparse-checkout: Silesia-Corpus/silesia.tar.gz
-          sparse-checkout-cone-mode: false
-          lfs: true  
       - name: Build (Linux)
         if: matrix.platform == 'linux'
         run: |
@@ -104,6 +94,16 @@ jobs:
           else
             make STATIC=1 PHAZ=0
           fi
+      - name: silesia.tar (Linux)
+        if: matrix.platform == 'linux' 
+        uses: actions/checkout@v7
+        with:
+          repository: DataCompression/corpus-collection
+          ref: main
+          path: corpus    
+          sparse-checkout: Silesia-Corpus/silesia.tar.gz
+          sparse-checkout-cone-mode: false
+          lfs: true  
       - name: Benchmark (Linux)
         if: matrix.platform == 'linux' 
         run: |
