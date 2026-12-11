@@ -140,8 +140,8 @@ jobs:
       - name: Build (macOS)
         if: matrix.platform == 'macos'
         run: make
-        if: matrix.platform == 'macos'
       - name: silesia.tar (macOS)
+        if: matrix.platform == 'macos'
         uses: actions/checkout@v7
         with:
           repository: DataCompression/corpus-collection
