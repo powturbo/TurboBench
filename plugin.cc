@@ -2153,6 +2153,22 @@ extern "C" size_t phaz_compress(const void *src, size_t n, void *dst, size_t cap
 extern "C" size_t phaz_decompress(const void *src, size_t n, void *dst, size_t cap, void *st);
   #endif
 
+  #if _FSE
+//#include "zstd/lib/common/fse.h"
+#undef FSE_H
+//#include "EC/FiniteStateEntropy/lib/fse.h"
+#define FSE_PUBLIC_API  
+extern "C" FSE_PUBLIC_API size_t FSE_compress(void* dst, size_t dstCapacity,  const void* src, size_t srcSize);
+extern "C" FSE_PUBLIC_API size_t FSE_decompress(void* dst,  size_t dstCapacity, const void* cSrc, size_t cSrcSize);
+  #endif
+
+  #if _FSEHUF
+//#include "fse/huf.h"  
+#define HUF_PUBLIC_API 
+extern "C" HUF_PUBLIC_API size_t HUF_compress(void* dst, size_t dstCapacity, const void* src, size_t srcSize);
+extern "C" HUF_PUBLIC_API size_t HUF_decompress(void* dst,  size_t originalSize, const void* cSrc, size_t cSrcSize);
+  #endif
+
   #if __cplusplus
 extern "C" {
   #endif
@@ -2186,21 +2202,6 @@ unsigned char *rans_uncompress_to_32x16(unsigned char *in,  unsigned int in_size
 }
   #endif
 
-  #if __cplusplus
-extern "C" {
-  #endif
-  #if _FSE
-#include "zstd/lib/common/fse.h"  
-  #endif
-  #if _FSEHUF
-//#include "fse/huf.h"  
-#define HUF_PUBLIC_API 
-HUF_PUBLIC_API size_t HUF_compress(void* dst, size_t dstCapacity, const void* src, size_t srcSize);
-HUF_PUBLIC_API size_t HUF_decompress(void* dst,  size_t originalSize, const void* cSrc, size_t cSrcSize);
-  #endif
-  #if __cplusplus
-}
-  #endif
   
 //------------------------------------------------- registry -------------------------------------------------------------------------------------------------
 plugs_t plugs[] = {
