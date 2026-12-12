@@ -125,7 +125,7 @@ jobs:
           clang --version || true
           rustc --version
           cargo --version
-      - name: Build 
+      - name: build 
         run: make AOCL=0 BLOSC=0 BROTLI=0 FLZMA=0 GLZA=0 KANZI=0 LIZARD=0 LZFSE=0 LZHAM=0 LZO=0 LZRAVEN=0 LZSA=0 MINIZ=0 OPENZL=0 OPENMP=0 PIVCO=0 RUST=0 WZIP=0 XZ=0
 
 #      - name: Download silesia.tar.gz and gunzip → silesia.tar
@@ -161,7 +161,7 @@ jobs:
       - uses: mlugg/setup-zig@v2
         with:
           version: '0.17.0'
-      - name: Build
+      - name: build
         run: make OPENZL=0 PIVCO=0 RUST=0
 
 #      - name: benchmark
@@ -221,7 +221,7 @@ jobs:
         run: make OPENZL=0 PIVCO=0 RUST=0
   update-benchmark-md:
     name: copy *.tbb
-#    needs: build
+    needs: build
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
     permissions:
