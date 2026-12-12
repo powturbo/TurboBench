@@ -225,6 +225,13 @@ static char *strratio(double r, char *s) {
   return s;
 }
 
+static char *strmbs(double r, char *s) {
+  if(r>100.0)     sprintf(s, "%8u   ", (unsigned)r);
+  else if(r>=1.0) sprintf(s, "%10.1f ",  r);
+  else            sprintf(s, "%11.2f",   r);
+  return s;
+}
+
 static void pr(size_t l, size_t n) {
   double r = (double)l*100.0/n;
   char s[16];
