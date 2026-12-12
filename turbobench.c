@@ -1504,6 +1504,94 @@ void plugprttf(FILE *f, int fmt) {
 
 double tc_smin, td_smin; // show only if greater than
 
+#if 0
+void plugprt(plug_t *plug, unsigned long long totinlen, char *finame, int fmt, double *ptc, double *ptd, FILE *f) {
+  double ratio  = RATIO(plug->len,totinlen),           //ratio  = FACTOR(plug->len,totinlen),
+         ftc     = TMBS(totinlen,plug->tc), ftd = TMBS(totinlen,plug->td);
+  unsigned score = SCORE(plug,totinlen);
+  char   name[256], sratio[16], stc[16], std[16];
+  strratio(ratio, sratio);
+  strmbs(ftc, stc); strmbs(ftd, std);
+  if(ftc < tc_smin) return;  if(ftd < td_smin) return;
+  if(plug->lev != INVLEV)
+    sprintf(name, "%s%s %d%s", plug->err?"?":"", plug->s, plug->lev, plug->prm);
+  else
+    sprintf(name, "%s%s%s",    plug->err?"?":"", plug->s,            plug->prm);
+
+  int c = 0, d = 0, n = 0;
+  if(!plug->err && ftc > *ptc) { c++; n++; *ptc = ftc; }
+  if(!plug->err && ftd > *ptd) { d++; n++; *ptd = ftd; }
+  switch(fmt) {
+    case FMT_TEXT:
+      if(f == stdout) {
+          #ifdef _WIN32
+        static int once = 0;
+        if(!once) { SetConsoleOutputCP(65001); once = 1; }
+        HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
+        fprintf(f, "%12"PRId64" %s", plug->len, sratio);
+        #define BBOLD 2 //2=green, 15=white
+        if(c) SetConsoleTextAttribute(h, BBOLD);
+        fprintf(f, "%s ", stc);
+        if(c) SetConsoleTextAttribute(h, 7);
+
+        if(d) SetConsoleTextAttribute(h, BBOLD);
+        fprintf(f, "%s ", std);
+        if(d) SetConsoleTextAttribute(h, 7);
+
+        if(n) SetConsoleTextAttribute(h, BBOLD);
+        fprintf(f, "%3d %s", score, score<MEDALMAX?medal[score]:"  ");
+        if(n) SetConsoleTextAttribute(h, 7);
+        if(memout) fprintf(f, "%9llu %9llu %9llu %9llu ", plug->memc, plug->stkc, plug->memd, plug->stkd);   
+
+        if(n) SetConsoleTextAttribute(h, BBOLD);
+        fprintf(f, "%-16s", name);
+        if(n) SetConsoleTextAttribute(h, 7);
+        fprintf(f, "%s\n", finame);
+        #undef BBOLD
+          #else
+        fprintf(f, "%12"PRId64" %s%s%s%s %s%s%s %s%3d%s%s   ",
+          plug->len, sratio, c?BOLDB:"", stc, c?BOLDE:"",  d?BOLDB:"", std, d?BOLDE:"", n?BOLDB:"", score, score<MEDALMAX?medal[score]:"  ", n?BOLDE:"", n?BOLDB:"", name, n?BOLDE:"");
+        if(memout) fprintf(f, "%9llu %9llu %9llu %9llu ", plug->memc, plug->stkc, plug->memd, plug->stkd);   
+        fprintf(f, "%s%s%-16s%s%s\n", n?BOLDB:"", emojiget(plug->s), name, n?BOLDE:"", finame);
+          #endif
+      }
+      else
+        fprintf(f,"%12"PRId64" %s   %s   %s %3d   %s%-32s %s\n", plug->len, sratio, stc, std, score, emojiget(plug->s), name, finame);
+      break;
+    case FMT_VBULLETIN:
+      fprintf(f, "%12"PRId64"|%s|%s%s%s|%s%s%s|%s%s%-16s%s|%s\n",
+        plug->len, sratio, c?"[B]":"", stc, c?"[/B]":"",  d?"[B]":"", std, d?"[/B]":"", n?"[B]":"", emojiget(plug->s), name, n?"[/B]":"", finame);
+      break;
+    case FMT_VBULLETIN2:
+      fprintf(f, "%12"PRId64" %s   %s%s%s   %s%s%s %s%s%-16s%s%s\n",
+        plug->len, sratio, c?"[B]":"", stc, c?"[/B]":"",  d?"[B]":"", std, d?"[/B]":"", n?"[B]":"", emojiget(plug->s), name, n?"[/B]":"", finame);
+      break;
+    case FMT_HTMLT:
+      fprintf(f, "%12"PRId64" %s   %s%s%s   %s%s%s %s%s%-16s%s%s\n",
+        plug->len, sratio, c?"<b>":"", stc, c?"</b>":"",  d?"<b>":"", std, d?"</b>":"", n?"<b>":"", emojiget(plug->s), name, n?"</b>":"", finame);
+      break;
+    case FMT_HTML:
+      fprintf(f, "<tr><td align=\"right\">%11"PRId64"</td><td align=\"right\">%s</td><td align=\"right\">%s%11s%s</td><td align=\"right\">%s%11s%s</td><td>%s%-16s%s</td><td align=\"right\">%"PRIu64"</td><td align=\"right\">%"PRIu64"</td><td>%s%s</td></tr>\n",
+        plug->len, sratio, c?"<b>":"", stc, c?"</b>":"",  d?"<b>":"", std, d?"</b>":"", n?"<b>":"", emojiget(plug->s), name, n?"</b>":"",
+        plug->memc, plug->memd,
+        finame);
+      break;
+    case FMT_GITHUB: case FMT_MARKDOWN: { char sname[256],*p,*q;
+      char *MD_B = "$\\color{green}{\\textbf{", *MD_E = "}}$";
+      if(fmt == FMT_MARKDOWN) MD_B = "**", MD_E = "**";
+      for(p = name, q=sname; *p; p++,q++) { if(*p == '_') { *q++ = '\\'; *q++ = '\\'; } *q = *p; } *q = 0;
+      if(memout)
+        fprintf(f, "|%"PRIu64"|%s|%s%s%s|%s%s%s|%d%s|%llu|%llu|%llu|%llu|%s%s%s%s|%s|\n", plug->len, sratio, c?MD_B:"",  stc, c?MD_E:"",    d?MD_B:"",  std, d?MD_E:"", score, score<MEDALMAX?medal[score]:" ", 
+                      plug->memc, plug->stkc, plug->memd, plug->stkd, n?MD_B:"",  emojiget(plug->s), n?sname:name, n?MD_E:"",   finame);
+      else        
+        fprintf(f, "|%"PRId64"|%s|%s%s%s|%s%s%s|%d%s|%s%s%s|%s|\n", plug->len, sratio, c?MD_B:"",  stc, c?MD_E:"",    d?MD_B:"",  std, d?MD_E:"", score, score<MEDALMAX?medal[score]:" ",  n?MD_B:"",  n?sname:name, n?MD_E:"",   finame); 
+    } break;
+    case FMT_CSV:    fprintf(f,"%12"PRId64",%11"PRId64",%s,%s,%s,%s%-16s,%s\n",       totinlen, plug->len, sratio, stc, std, emojiget(plug->s), name, finame);  break;
+    case FMT_TSV:    fprintf(f,"%12"PRId64"\t%11"PRId64"\t%s\t%s\t%s\t%s%-16s\t%s\n", totinlen, plug->len, sratio, stc, std, emojiget(plug->s), name, finame);  break;
+      break;
+  }
+}
+#else
 void plugprt(plug_t *plug, unsigned long long totinlen, char *finame, int fmt, double *ptc, double *ptd, FILE *f) {
   double ratio  = RATIO(plug->len,totinlen),           //ratio  = FACTOR(plug->len,totinlen),
          tc     = TMBS(totinlen,plug->tc), td = TMBS(totinlen,plug->td);
@@ -1589,6 +1677,7 @@ void plugprt(plug_t *plug, unsigned long long totinlen, char *finame, int fmt, d
       break;
   }
 }
+#endif
 
 static unsigned blknum, speedup;
 enum { SP_SPEEDUPC=1, SP_SPEEDUPD, SP_TRANSFERC, SP_TRANSFERD, SP_SPEEDUP, SP_TRANSFER };
