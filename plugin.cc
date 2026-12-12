@@ -2197,7 +2197,7 @@ unsigned char *rans_uncompress_to_32x16(unsigned char *in,  unsigned int in_size
   
 //------------------------------------------------- registry -------------------------------------------------------------------------------------------------
 plugs_t plugs[] = {
-  { P_ACE,           "aceapex",       _ACEAPEX,   "aceapex",              "aceapex",                         "1,2,3,4,11,12,13,14,15,16,17,18,21/t#" },
+  { P_ACE,           "aceapex",       _ACEAPEX,   "aceapex",              "aceapex",                         "1,2,3,4,9,11,12,13,14,15,16,17,18,21,22,23/t#" },
   { P_AOCL_LZ4,      "aocl-lz4",      _AOCL,      "aocl-compression",     "AMD aocl-compression lz4",        "0,1,2,3,4,5,6,7,8,9,10,11,12" },
   { P_AOCL_LZMA,     "aocl-lzma",     _AOCL,      "aocl-compression",     "AMD aocl-compression lzma",       "1,2,3,4,5,6,7,8,9" },
   { P_AOCL_BZIP2,    "aocl-bzip2",    _AOCL,      "aocl-compression",     "AMD aocl-compression bzip2",      "" },
