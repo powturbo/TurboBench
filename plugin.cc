@@ -2163,16 +2163,12 @@ extern "C" FSE_PUBLIC_API size_t FSE_decompress(void* dst,  size_t dstCapacity, 
   #endif
 
   #if _FSEHUF
-//#include "fse/huf.h"  
 #define HUF_PUBLIC_API 
 extern "C" HUF_PUBLIC_API size_t HUF_compress(void* dst, size_t dstCapacity, const void* src, size_t srcSize);
 extern "C" HUF_PUBLIC_API size_t HUF_decompress(void* dst,  size_t originalSize, const void* cSrc, size_t cSrcSize);
   #endif
 
-  #if __cplusplus
-extern "C" {
-  #endif
-
+EXTERN_C_BEGIN
   #if _FASTARI
 #include "EC/FastARI/FastAri.h"
   #endif
@@ -2185,6 +2181,7 @@ extern "C" {
 #define NIBRANS_STATIC
 #include "EC/nibrans/nibrans.h"
   #endif
+EXTERN_C_END
 
 /*  #if _RANS_S
 #include "EC/rans_static/rANS_static.h"
@@ -2196,12 +2193,7 @@ unsigned char *rans_uncompress_to_32x16(unsigned char *in,  unsigned int in_size
                        int order);
 #define X_PACK 0x80
 #define X_RLE  0x40
-  #endif*/
-
-  #if __cplusplus
-}
-  #endif
-
+  #endif */
   
 //------------------------------------------------- registry -------------------------------------------------------------------------------------------------
 plugs_t plugs[] = {
