@@ -17,18 +17,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
-            compiler: gcc
-            cxx: g++
-          - os: ubuntu-latest
-            compiler: clang
-            cxx: clang++
-          - os: ubuntu-26.04-arm
-            compiler: gcc
-            cxx: g++
-          - os: ubuntu-26.04-arm
-            compiler: clang
-            cxx: clang++
+          - { os: ubuntu-latest,       compiler: gcc,   cxx: g++,       platform: linux-x86_64-gcc  }
+          - { os: ubuntu-latest,       compiler: clang, cxx: clang++,   platform: linux-x86_64-clang}
+          - { os: ubuntu-26.04-arm,    compiler: gcc,   cxx: g++,       platform: linux-arm64-gcc   }
+          - { os: ubuntu-26.04-arm,    compiler: clang, cxx: clang++,   platform: linux-arm64-clang }
+
     steps:
       - uses: actions/checkout@v7
         with:
@@ -71,11 +64,13 @@ jobs:
           ./turbobench -l2
           ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eFAST -aFAST
       - name: Upload .tbb results
+        if: matrix.compiler == 'gcc'
         uses: actions/upload-artifact@v4
         with:
-          name: tbb-${{ matrix.os }}-${{ matrix.compiler }}
+          name: tbb-${{ matrix.platform }}
           path: '*.tbb'
           if-no-files-found: error
+
 #      - name: Download silesia.tar.gz and gunzip → silesia.tar
 #        run: |
 #          curl -L -o silesia.tar.gz \
@@ -130,8 +125,8 @@ jobs:
           clang --version || true
           rustc --version
           cargo --version
-      - name: build 
-        run: make AOCL=0 BLOSC=0 BROTLI=0 FLZMA=0 GLZA=0 KANZI=0 LIZARD=0 LZFSE=0 LZHAM=0 LZO=0 LZRAVEN=0 LZSA=0 MINIZ=0 OPENZL=0 OPENMP=0 PIVCO=0 RUST=0 WZIP=0 XZ=0
+#      - name: build 
+#        run: make AOCL=0 BLOSC=0 BROTLI=0 FLZMA=0 GLZA=0 KANZI=0 LIZARD=0 LZFSE=0 LZHAM=0 LZO=0 LZRAVEN=0 LZSA=0 MINIZ=0 OPENZL=0 OPENMP=0 PIVCO=0 RUST=0 WZIP=0 XZ=0
 
 #      - name: Download silesia.tar.gz and gunzip → silesia.tar
 #        run: |
@@ -224,6 +219,7 @@ jobs:
           version: '0.17.0'
       - name: build
         run: make OPENZL=0 PIVCO=0 RUST=0
+
   update-benchmark-md:
     name: Copy benchmark results
     needs: [linux, linux-riscv, macos, windows]
@@ -241,27 +237,32 @@ jobs:
       - name: Download benchmark artifacts
         uses: actions/download-artifact@v6
         with:
-          pattern: benchmark-*
+          pattern: tbb-*
           path: artifacts
 
       - name: Save benchmark results
         shell: bash
         run: |
           mkdir -p turbobench_
+          found=0
 
           while IFS= read -r -d '' f; do
             artifact=$(basename "$(dirname "$f")")
-            platform=${artifact#benchmark-}
-            cp "$f" "turbobench_/${platform}.$(basename "$f")"
+            platform=${artifact#tbb-}
+            cp -- "$f" "turbobench_/${platform}.$(basename "$f")"
+            found=1
           done < <(find artifacts -type f -name '*.tbb' -print0)
+
+          if [[ "$found" -eq 0 ]]; then
+            echo "::error::No .tbb files were downloaded"
+            exit 1
+          fi
 
       - name: Commit and push benchmark results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add -- turbobench_/*.tbb
-
+          git add -A -- turbobench_/
           if git diff --staged --quiet; then
             echo "No changes"
           else
