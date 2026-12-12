@@ -217,7 +217,7 @@ jobs:
       - uses: mlugg/setup-zig@v2
         with:
           version: '0.17.0'
-      - name: Build
+      - name: build
         run: make OPENZL=0 PIVCO=0 RUST=0
   update-benchmark-md:
     name: copy *.tbb
