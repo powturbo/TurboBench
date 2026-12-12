@@ -221,7 +221,7 @@ jobs:
         run: make OPENZL=0 PIVCO=0 RUST=0
   update-benchmark-md:
     name: copy *.tbb
-    needs: build
+#    needs: build
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
     permissions:
