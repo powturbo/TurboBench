@@ -64,12 +64,13 @@ jobs:
           sparse-checkout: |
             Silesia-Corpus/silesia.tar.gz
           sparse-checkout-cone-mode: false   # required when you want an exact file path
+          lfs: true
       - name: Benchmark
         run: |
           gunzip corpus/Silesia-Corpus/silesia.tar.gz
           ./turbobench -l2
           ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eFAST -aFAST
-
+          cp silesia.tar.tbb turbobench_/
 #      - name: Download silesia.tar.gz and gunzip → silesia.tar
 #        run: |
 #          curl -L -o silesia.tar.gz \
@@ -218,6 +219,41 @@ jobs:
           version: '0.17.0'
       - name: Build
         run: make OPENZL=0 PIVCO=0 RUST=0
+  update-benchmark-md:
+    name: copy *.tbb
+    needs: build
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v6
+        with:
+          path: artifacts
+      - name: save *.tbb
+        run: |
+          for f in $(find artifacts \( -name '*.silesia.tar*.tbb' -o -name '*.turbobench.exe*.tbb' -o -name '*.data.tbb' \) | sort ); do
+            platform=$(basename "$f" | sed -E 's/\.(silesia|turbobench|data)\..*$//')
+            cp "$f" turbobench_ 
+          done
+      - name: Commit and push benchmark.md
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add turbobench_/*.tbb
+          if git diff --staged --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update tbb from build ${{ github.ref_name || github.sha }}"
+            git push
+          fi
+
 
 #      - uses: goto-bus-stop/setup-zig@v2
 #        with:
