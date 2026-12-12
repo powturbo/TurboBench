@@ -125,8 +125,32 @@ jobs:
           clang --version || true
           rustc --version
           cargo --version
-#      - name: build 
-#        run: make AOCL=0 BLOSC=0 BROTLI=0 FLZMA=0 GLZA=0 KANZI=0 LIZARD=0 LZFSE=0 LZHAM=0 LZO=0 LZRAVEN=0 LZSA=0 MINIZ=0 OPENZL=0 OPENMP=0 PIVCO=0 RUST=0 WZIP=0 XZ=0
+      - name: build 
+        run: make AOCL=0 BLOSC=0 BROTLI=0 FLZMA=0 GLZA=0 KANZI=0 LIZARD=0 LZFSE=0 LZHAM=0 LZO=0 LZRAVEN=0 LZSA=0 MINIZ=0 OPENZL=0 OPENMP=0 PIVCO=0 RUST=0 WZIP=0 XZ=0
+      - name: Checkout silesia.tar
+        uses: actions/checkout@v7
+        with:
+          repository: DataCompression/corpus-collection
+          ref: main
+          path: corpus    
+          sparse-checkout: |
+            Silesia-Corpus/silesia.tar.gz
+          sparse-checkout-cone-mode: false   # required when you want an exact file path
+          lfs: true
+      - name: Benchmark
+        run: |
+          gunzip corpus/Silesia-Corpus/silesia.tar.gz
+          ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eMICRO -aMICRO
+      - name: Upload .tbb results
+        if: matrix.compiler == 'gcc'
+        uses: actions/upload-artifact@v4
+        with:
+          name: tbb-${{ matrix.platform }}
+          path: '*.tbb'
+          if-no-files-found: error
+
+
+
 
 #      - name: Download silesia.tar.gz and gunzip → silesia.tar
 #        run: |
@@ -163,6 +187,49 @@ jobs:
           version: '0.17.0'
       - name: build
         run: make OPENZL=0 PIVCO=0 RUST=0
+      - name: Checkout silesia.tar
+        uses: actions/checkout@v7
+        with:
+          repository: DataCompression/corpus-collection
+          ref: main
+          path: corpus    
+          sparse-checkout: |
+            Silesia-Corpus/silesia.tar.gz
+          sparse-checkout-cone-mode: false   # required when you want an exact file path
+          lfs: true
+      - name: Benchmark
+        run: |
+          gunzip corpus/Silesia-Corpus/silesia.tar.gz
+          ./turbobench -l2
+          ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eFAST -aFAST
+      - name: Upload .tbb results
+        if: matrix.compiler == 'gcc'
+        uses: actions/upload-artifact@v4
+        with:
+          name: tbb-${{ matrix.platform }}
+          path: '*.tbb'
+          if-no-files-found: error
+      - name: Checkout silesia.tar
+        uses: actions/checkout@v7
+        with:
+          repository: DataCompression/corpus-collection
+          ref: main
+          path: corpus    
+          sparse-checkout: |
+            Silesia-Corpus/silesia.tar.gz
+          sparse-checkout-cone-mode: false   # required when you want an exact file path
+          lfs: true
+      - name: Benchmark
+        run: |
+          gunzip corpus/Silesia-Corpus/silesia.tar.gz
+          ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eFAST -aFAST
+      - name: Upload .tbb results
+        if: matrix.compiler == 'gcc'
+        uses: actions/upload-artifact@v4
+        with:
+          name: tbb-${{ matrix.platform }}
+          path: '*.tbb'
+          if-no-files-found: error
 
 #      - name: benchmark
 #        run: |
