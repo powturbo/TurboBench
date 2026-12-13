@@ -6,55 +6,57 @@
 
 ## Platform: linux-x86_64
 
-#### TurboBench: 2026.12.12 07:19 - AMD EPYC 9V74 80-Core Processor (bold = pareto)  MB=1.000.000
+#### TurboBench: 2026.12.13 05:22 - Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|[ratio%](benchmark_ratio.md)|[C MB/s](benchmark_CMBs.md)|[D MB/s](benchmark_DMBs.md)|[Rank](benchmark_Rank.md)|[Name](benchmark_Name.md)|**File**|
 |---:|---:|---:|---:|---:|:---|:---|
-|49426256|23.32%|$\color{green}{\textbf{0.46}}$|$\color{green}{\textbf{250.08}}$|20|$\color{green}{\textbf{brotli 11}}$|silesia.tar|
-|52284094|24.67%|$\color{green}{\textbf{1.68}}$|$\color{green}{\textbf{1076.68}}$|7|$\color{green}{\textbf{zstd 22}}$|silesia.tar|
-|52598845|24.82%|$\color{green}{\textbf{1.74}}$|$\color{green}{\textbf{2782.85}}$|1👑|$\color{green}{\textbf{misa77 13}}$|silesia.tar|
-|54663714|25.79%|$\color{green}{\textbf{2.94}}$|1869.14|4🥈|$\color{green}{\textbf{minlz 9}}$|silesia.tar|
-|58060327|27.39%|$\color{green}{\textbf{39.43}}$|2573.77|2🏆|$\color{green}{\textbf{misa77 11}}$|silesia.tar|
-|58470485|27.59%|$\color{green}{\textbf{40.82}}$|421.38|12|$\color{green}{\textbf{brotli 6}}$|silesia.tar|
-|59071700|27.87%|$\color{green}{\textbf{57.91}}$|1299.64|6|$\color{green}{\textbf{zstd 9}}$|silesia.tar|
-|64122989|30.25%|$\color{green}{\textbf{64.77}}$|418.86|15|$\color{green}{\textbf{brotli 4}}$|silesia.tar|
-|64586596|30.47%|2.74|606.01|18|zlib-turbo 12|silesia.tar|
-|64678729|30.52%|8.77|847.68|10|libdeflate 12|silesia.tar|
-|66133500|31.20%|$\color{green}{\textbf{220.06}}$|1210.16|5🥉|$\color{green}{\textbf{zstd 3}}$|silesia.tar|
-|67510621|31.85%|92.60|829.24|8|libdeflate 6|silesia.tar|
-|67584996|31.89%|32.96|735.00|14|zlib-ng 9|silesia.tar|
-|67644548|31.92%|9.59|606.72|33|zlib 9|silesia.tar|
-|68068548|32.12%|$\color{green}{\textbf{233.74}}$|2249.93|3🥇|$\color{green}{\textbf{minlz 6}}$|silesia.tar|
-|68228431|32.19%|27.11|620.54|26|zlib-turbo 6|silesia.tar|
-|68228431|32.19%|24.01|601.91|31|zlib 6|silesia.tar|
-|68541226|32.34%|2.26|$\color{green}{\textbf{5620.76}}$|9|$\color{green}{\textbf{misa77 6}}$|silesia.tar|
-|68891640|32.50%|73.21|705.65|17|zlib-ng 6|silesia.tar|
-|70060671|33.06%|9.58|2503.34|21|zxc 7|silesia.tar|
-|73193704|34.53%|$\color{green}{\textbf{373.33}}$|1344.57|11|$\color{green}{\textbf{zstd 1}}$|silesia.tar|
-|73216492|34.54%|65.97|2337.11|13|lzav 2|silesia.tar|
-|73499222|34.68%|214.12|344.10|38|brotli 1|silesia.tar|
-|73502797|34.68%|192.79|768.90|19|libdeflate 1|silesia.tar|
-|75126016|35.45%|191.26|759.04|25|igzip 3|silesia.tar|
-|76581595|36.13%|$\color{green}{\textbf{433.83}}$|732.40|23|$\color{green}{\textbf{igzip 2}}$|silesia.tar|
-|77259029|36.45%|122.61|566.42|40|zlib-turbo 1|silesia.tar|
-|77259029|36.45%|93.42|550.73|42|zlib 1|silesia.tar|
-|77385621|36.51%|10.69|3609.09|30|lz4 12|silesia.tar|
-|78111974|36.85%|$\color{green}{\textbf{461.24}}$|716.08|34|$\color{green}{\textbf{igzip 1}}$|silesia.tar|
-|79354817|37.44%|220.51|585.24|41|zlib-ng 1|silesia.tar|
-|80028646|37.76%|13.88|$\color{green}{\textbf{6061.53}}$|32|$\color{green}{\textbf{misa77 5}}$|silesia.tar|
-|81441820|38.43%|82.10|3289.99|35|lz4 3|silesia.tar|
-|83147688|39.23%|414.18|2452.64|24|lzav 1|silesia.tar|
-|84774649|40.00%|121.37|4207.39|27|zxc 5|silesia.tar|
-|87550858|41.31%|433.32|671.09|43|igzip 0|silesia.tar|
-|88245984|41.64%|$\color{green}{\textbf{603.46}}$|2708.25|16|$\color{green}{\textbf{minlz 4}}$|silesia.tar|
-|90280397|42.60%|93.72|$\color{green}{\textbf{7108.04}}$|36|$\color{green}{\textbf{misa77 3}}$|silesia.tar|
-|95266170|44.95%|12.41|6312.66|44|aceapex 3|silesia.tar|
-|97928142|46.20%|212.87|4898.37|37|zxc 3|silesia.tar|
-|100338342|47.34%|533.65|3626.82|28|lz4 1|silesia.tar|
-|101737172|48.00%|575.74|3661.27|29|aocl-lz4 0|silesia.tar|
-|125918634|59.41%|$\color{green}{\textbf{3431.07}}$|2172.82|39|$\color{green}{\textbf{memlz}}$|silesia.tar|
-|130490328|61.57%|582.76|$\color{green}{\textbf{10079.78}}$|22|$\color{green}{\textbf{aceapex 1}}$|silesia.tar|
-|211947520|100.00%|$\color{green}{\textbf{15705.63}}$|$\color{green}{\textbf{15838.25}}$|45|$\color{green}{\textbf{memcpy}}$|silesia.tar|
+|49426256|23.32%|$\color{green}{\textbf{0.45}}$|$\color{green}{\textbf{237.58}}$|22|$\color{green}{\textbf{brotli 11}}$|silesia.tar|
+|52284094|24.67%|$\color{green}{\textbf{1.43}}$|$\color{green}{\textbf{902.91}}$|7|$\color{green}{\textbf{zstd 22}}$|silesia.tar|
+|52598845|24.82%|$\color{green}{\textbf{1.60}}$|$\color{green}{\textbf{2172.68}}$|2🏆|$\color{green}{\textbf{misa77 13}}$|silesia.tar|
+|54663714|25.79%|$\color{green}{\textbf{2.12}}$|1784.66|4🥈|$\color{green}{\textbf{minlz 9}}$|silesia.tar|
+|58060327|27.39%|$\color{green}{\textbf{31.12}}$|2096.35|1👑|$\color{green}{\textbf{misa77 11}}$|silesia.tar|
+|58470485|27.59%|29.38|390.00|13|brotli 6|silesia.tar|
+|59071700|27.87%|$\color{green}{\textbf{44.73}}$|991.48|6|$\color{green}{\textbf{zstd 9}}$|silesia.tar|
+|64122989|30.25%|41.40|377.49|16|brotli 4|silesia.tar|
+|64586596|30.47%|2.65|609.82|17|zlib-turbo 12|silesia.tar|
+|64678729|30.52%|8.42|900.27|11|libdeflate 12|silesia.tar|
+|66133500|31.20%|$\color{green}{\textbf{219.30}}$|1112.64|5🥉|$\color{green}{\textbf{zstd 3}}$|silesia.tar|
+|66632815|31.44%|111.67|891.17|8|aceapex 13|silesia.tar|
+|67510621|31.85%|100.98|887.41|9|libdeflate 6|silesia.tar|
+|67584996|31.89%|38.44|738.04|14|zlib-ng 9|silesia.tar|
+|67644548|31.92%|11.39|595.19|32|zlib 9|silesia.tar|
+|68068548|32.12%|$\color{green}{\textbf{245.94}}$|$\color{green}{\textbf{2521.98}}$|3🥇|$\color{green}{\textbf{minlz 6}}$|silesia.tar|
+|68228431|32.19%|36.42|625.32|27|zlib-turbo 6|silesia.tar|
+|68228431|32.19%|28.86|590.07|33|zlib 6|silesia.tar|
+|68541226|32.34%|1.90|$\color{green}{\textbf{4704.51}}$|10|$\color{green}{\textbf{misa77 6}}$|silesia.tar|
+|68891640|32.50%|85.08|722.39|19|zlib-ng 6|silesia.tar|
+|70060671|33.06%|10.64|2499.76|20|zxc 7|silesia.tar|
+|73193704|34.53%|$\color{green}{\textbf{425.30}}$|1339.40|12|$\color{green}{\textbf{zstd 1}}$|silesia.tar|
+|73216492|34.54%|41.01|1695.17|18|lzav 2|silesia.tar|
+|73499222|34.68%|243.39|343.80|38|brotli 1|silesia.tar|
+|73502797|34.68%|205.87|836.19|21|libdeflate 1|silesia.tar|
+|75093839|35.43%|224.59|784.42|24|igzip 3|silesia.tar|
+|76581595|36.13%|$\color{green}{\textbf{442.07}}$|760.63|23|$\color{green}{\textbf{igzip 2}}$|silesia.tar|
+|77259029|36.45%|138.37|581.46|41|zlib-turbo 1|silesia.tar|
+|77259029|36.45%|100.18|547.22|43|zlib 1|silesia.tar|
+|77385621|36.51%|12.09|3347.46|29|lz4 12|silesia.tar|
+|78111974|36.85%|$\color{green}{\textbf{473.87}}$|737.58|34|$\color{green}{\textbf{igzip 1}}$|silesia.tar|
+|79354817|37.44%|234.18|608.58|42|zlib-ng 1|silesia.tar|
+|80028646|37.76%|12.41|$\color{green}{\textbf{5318.90}}$|35|$\color{green}{\textbf{misa77 5}}$|silesia.tar|
+|81441820|38.43%|91.95|3105.14|36|lz4 3|silesia.tar|
+|83147688|39.23%|394.46|2065.56|26|lzav 1|silesia.tar|
+|84774649|40.00%|127.10|3890.59|28|zxc 5|silesia.tar|
+|87550858|41.31%|$\color{green}{\textbf{484.42}}$|698.97|44|$\color{green}{\textbf{igzip 0}}$|silesia.tar|
+|88245984|41.64%|$\color{green}{\textbf{748.06}}$|3132.54|15|$\color{green}{\textbf{minlz 4}}$|silesia.tar|
+|90023179|42.47%|0.52|$\color{green}{\textbf{5896.28}}$|46|$\color{green}{\textbf{aceapex 9}}$|silesia.tar|
+|90280397|42.60%|100.20|5809.01|37|misa77 3|silesia.tar|
+|95266170|44.95%|8.96|5387.86|45|aceapex 3|silesia.tar|
+|97928142|46.20%|226.39|4229.65|39|zxc 3|silesia.tar|
+|100338342|47.34%|588.79|3301.62|30|lz4 1|silesia.tar|
+|101737172|48.00%|633.57|3300.85|31|aocl-lz4 0|silesia.tar|
+|125918634|59.41%|$\color{green}{\textbf{3165.62}}$|2016.22|40|$\color{green}{\textbf{memlz}}$|silesia.tar|
+|130490328|61.57%|622.48|$\color{green}{\textbf{6279.55}}$|25|$\color{green}{\textbf{aceapex 1}}$|silesia.tar|
+|211947520|100.00%|$\color{green}{\textbf{11377.90}}$|$\color{green}{\textbf{11533.93}}$|47|$\color{green}{\textbf{memcpy}}$|silesia.tar|
 
 ![Compression and decompression speed versus ratio](charts/benchmark_speed_vs_ratio.png)
 
