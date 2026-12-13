@@ -62,7 +62,11 @@ jobs:
         run: |
           gunzip corpus/Silesia-Corpus/silesia.tar.gz
           ./turbobench -l2
-          ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eFAST -aFAST
+          ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -eFAST -aFAST -U
+          if [ '${{ matrix.arch }}' = 'x86_64' ]; then
+            ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -aBWT -eBWT 
+            ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -aBWT -ebwtsatan,7b68m,8b68m,9b68m -b68m -U
+          fi
       - name: Upload .tbb results
         if: matrix.compiler == 'gcc'
         uses: actions/upload-artifact@v4
@@ -187,7 +191,9 @@ jobs:
       - name: Benchmark
         run: |
           gunzip corpus/Silesia-Corpus/silesia.tar.gz
-          ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eFAST -aFAST
+          ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -aFAST -eFAST -U 
+          ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -aBWT -eBWT 
+          ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -aBWT -ebwtsatan,7b68m,8b68m,9b68m -b68m
       - name: Upload .tbb results
         uses: actions/upload-artifact@v4
         with:
