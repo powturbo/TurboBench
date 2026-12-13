@@ -71,85 +71,71 @@ jobs:
           path: '*.tbb'
           if-no-files-found: error
 
-#      - name: Download silesia.tar.gz and gunzip → silesia.tar
+#  linux-riscv:
+#    runs-on: ubuntu-24.04-riscv
+#    strategy:
+#      fail-fast: false
+#      matrix:
+#        compiler: ["gcc"]
+#    env:
+#      CC: ${{ matrix.compiler }}
+#    steps:
+#      - uses: actions/checkout@v7
+#        with:
+#          submodules: 'true'
+#      - run: git submodule update --init --recursive
+#      - name: Install 
+#        uses: dtolnay/rust-toolchain@stable
+#      - name: Setup Zig (master)
+#        uses: mlugg/setup-zig@v2
+#        with:
+#          version: '0.17.0'
+#      - run: |
+#          sudo apt-get update -qq
+#          sudo apt-get install -y -qq build-essential nasm make libomp-dev golang
+#          sudo apt-get install -y -qq gcc-14 g++-14 clang-20
+#          sudo update-alternatives --install /usr/bin/gcc  gcc  /usr/bin/gcc-14  100
+#          sudo update-alternatives --install /usr/bin/g++  g++  /usr/bin/g++-14  100
+#          sudo update-alternatives --install /usr/bin/cc   cc   /usr/bin/gcc-14  100
+#          sudo update-alternatives --install /usr/bin/c++  c++  /usr/bin/g++-14  100
+#          sudo update-alternatives --install /usr/bin/clang   clang   /usr/bin/clang-20   100
+#          sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-20 100 || true
+
+#      - name: Show environment
 #        run: |
-#          curl -L -o silesia.tar.gz \
-#            https://github.com/DataCompression/corpus-collection/raw/main/Silesia-Corpus/silesia.tar.gz
-#          gunzip silesia.tar.gz
-#          ./turbobench turbobench -V0 -U -v6
-#          ./turbobench silesia.tar -V0 -U -eaceapex,21 -abwt
-#          ./turbobench -h
+#          uname -m
+#          lscpu
+#          echo "=== Using CC=$CC ==="
+#          make -p -f /dev/null | grep '^CXX'
+#          $CC --version
+#          gcc --version
+#          clang --version || true
+#          rustc --version
+#          cargo --version
+#      - name: build 
+#        run: make AOCL=0 BLOSC=0 BROTLI=0 FLZMA=0 GLZA=0 KANZI=0 LIZARD=0 LZFSE=0 LZHAM=0 LZO=0 LZRAVEN=0 LZSA=0 MINIZ=0 OPENZL=0 OPENMP=0 PIVCO=0 RUST=0 WZIP=0 XZ=0
 
-#          ./turbobench blaris/bench/data/* -U -eMICRO -aMICRO -i1,1
-#          cat data@MICRO.tbb
-#      - run: ./turbobench silesia.tar -V0 -U
-
-  linux-riscv:
-    runs-on: ubuntu-24.04-riscv
-    strategy:
-      fail-fast: false
-      matrix:
-        compiler: ["gcc"]
-    env:
-      CC: ${{ matrix.compiler }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          submodules: 'true'
-      - run: git submodule update --init --recursive
-      - name: Install 
-        uses: dtolnay/rust-toolchain@stable
-      - name: Setup Zig (master)
-        uses: mlugg/setup-zig@v2
-        with:
-          version: '0.17.0'
-      - run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq build-essential nasm make libomp-dev golang
-          sudo apt-get install -y -qq gcc-14 g++-14 clang-20
-          sudo update-alternatives --install /usr/bin/gcc  gcc  /usr/bin/gcc-14  100
-          sudo update-alternatives --install /usr/bin/g++  g++  /usr/bin/g++-14  100
-          sudo update-alternatives --install /usr/bin/cc   cc   /usr/bin/gcc-14  100
-          sudo update-alternatives --install /usr/bin/c++  c++  /usr/bin/g++-14  100
-          sudo update-alternatives --install /usr/bin/clang   clang   /usr/bin/clang-20   100
-          sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-20 100 || true
-
-      - name: Show environment
-        run: |
-          uname -m
-          lscpu
-          echo "=== Using CC=$CC ==="
-          make -p -f /dev/null | grep '^CXX'
-          $CC --version
-          gcc --version
-          clang --version || true
-          rustc --version
-          cargo --version
-      - name: build 
-        run: make AOCL=0 BLOSC=0 BROTLI=0 FLZMA=0 GLZA=0 KANZI=0 LIZARD=0 LZFSE=0 LZHAM=0 LZO=0 LZRAVEN=0 LZSA=0 MINIZ=0 OPENZL=0 OPENMP=0 PIVCO=0 RUST=0 WZIP=0 XZ=0
-      - name: Checkout silesia.tar
-        uses: actions/checkout@v7
-        with:
-          repository: DataCompression/corpus-collection
-          ref: main
-          path: corpus    
-          sparse-checkout: |
-            Silesia-Corpus/silesia.tar.gz
-          sparse-checkout-cone-mode: false   # required when you want an exact file path
-          lfs: true
-      - name: Benchmark
-        run: |
-          gunzip corpus/Silesia-Corpus/silesia.tar.gz
-          ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eMICRO -aMICRO
-      - name: Upload .tbb results
-        if: matrix.compiler == 'gcc'
-        uses: actions/upload-artifact@v4
-        with:
-          name: tbb-${{ matrix.platform }}
-          path: '*.tbb'
-          if-no-files-found: error
-
-
+#      - name: Checkout silesia.tar
+#        uses: actions/checkout@v7
+#        with:
+#          repository: DataCompression/corpus-collection
+#          ref: main
+#          path: corpus    
+#          sparse-checkout: |
+#            Silesia-Corpus/silesia.tar.gz
+#          sparse-checkout-cone-mode: false   # required when you want an exact file path
+#          lfs: true
+#      - name: Benchmark
+#        run: |
+#          gunzip corpus/Silesia-Corpus/silesia.tar.gz
+#          ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eMICRO -aMICRO
+#      - name: Upload .tbb results
+#        if: matrix.compiler == 'gcc'
+#        uses: actions/upload-artifact@v4
+#        with:
+#          name: tbb-${{ matrix.platform }}
+#          path: '*.tbb'
+#          if-no-files-found: error
 
 
 #      - name: Download silesia.tar.gz and gunzip → silesia.tar
@@ -289,7 +275,8 @@ jobs:
 
   update-benchmark-md:
     name: Copy benchmark results
-    needs: [linux, linux-riscv, macos, windows]
+    needs: [linux, macos, windows]
+#    needs: [linux, linux-riscv, macos, windows]
     runs-on: ubuntu-latest
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     permissions:
