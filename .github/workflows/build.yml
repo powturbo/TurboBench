@@ -156,6 +156,7 @@ jobs:
       matrix:
         os: [macos-latest]
         compiler: ["clang"]
+        platform: ["macos-aarch64"]
     env:
       CC: ${{ matrix.compiler }}
     steps:
@@ -196,6 +197,10 @@ jobs:
 
   windows:
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: ["windows-x86_64"]
     defaults:
       run:
         shell: msys2 {0}
