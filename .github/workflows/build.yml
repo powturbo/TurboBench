@@ -300,28 +300,6 @@ jobs:
             git push origin HEAD:master
           fi
 
-#      - uses: goto-bus-stop/setup-zig@v2
-#        with:
-#          version: 0.16.0      
-#          ZIG_DIR=$(find "D:\a\_temp" -name "zig.exe" -printf '%h\n' | head -1)
-#          echo "ZIG_DIR=$ZIG_DIR" >> $GITHUB_OUTPUT
-#          echo "$ZIG_DIR" >> $GITHUB_PATH 
-#     - name: Download silesia.tar.gz and gunzip → silesia.tar
- #       run: |
- #         curl -L -o silesia.tar.gz \
- #           https://github.com/DataCompression/corpus-collection/raw/main/Silesia-Corpus/silesia.tar.gz
- #         gunzip silesia.tar.gz
- #         wget ftp://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz
- #         gunzip NASA_access_log_Jul95.gz
- #         wget https://codeberg.org/pbm/former/raw/branch/master/data/enwik8.gz 
- #         gunzip enwik8.gz
- #     - run: ./turbobench -l2
- #     - run: ./turbobench turbobench.exe -U -V0
- #     - run: ./turbobench.exe silesia.tar -U -V0
- #     - run: ./turbobench silesia.tar -V0 -eBWT -abwt
- #     - run: ./turbobench silesia.tar -V0 -ebwtsatan,7b68m,8b68m,9b68m -b68m -abwt
- #     - run: ./turbobench NASA_access_log_Jul95 -V0 -eBWT -abwt 
- #     - run: ./turbobench enwik8 -V0 -eBWT -abwt 
 #riscv64
 #         sudo apt install libomp-dev
 
