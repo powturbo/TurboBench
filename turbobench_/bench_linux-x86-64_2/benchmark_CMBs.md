@@ -2,22 +2,43 @@
 
 <!-- bench-views:platform-nav --> 
 [All](../benchmark.md) · [linux-aarch64](../bench_linux-aarch64/benchmark_CSize.md) · [linux-riscv64](../bench_linux-riscv64/benchmark_CSize.md) · [linux-x86_64](../bench_linux-x86-64/benchmark_CSize.md) · 
-**linux-x86_64 (2)** · [macos-aarch64](../bench_macos-aarch64/benchmark_CSize.md) · [macos-aarch64 (2)](../bench_macos-aarch64_2/benchmark_CSize.md) · [windows-x86_64](../bench_windows-x86-64/benchmark_CSize.md)
+**linux-x86_64 (2)** · [macos-aarch64](../bench_macos-aarch64/benchmark_CSize.md) · [windows-x86_64](../bench_windows-x86-64/benchmark_CSize.md)
 
 ## Platform: linux-x86_64
 
-#### TurboBench: 2026.12.13 05:22 - Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz (bold = pareto)  MB=1.000.000
+#### TurboBench: 2026.12.14 09:22 - AMD EPYC 7763 64-Core Processor (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|[ratio%](benchmark_ratio.md)|**C MB/s**|[D MB/s](benchmark_DMBs.md)|[Rank](benchmark_Rank.md)|[Name](benchmark_Name.md)|[File](benchmark_File.md)|
 |---:|---:|---:|---:|---:|:---|:---|
-|48377021|22.82%|$\color{green}{\textbf{17.88}}$|$\color{green}{\textbf{33.56}}$|2🏆|$\color{green}{\textbf{bwtsatan 7b68m}}$|silesia.tar|
-|47179633|22.26%|$\color{green}{\textbf{11.88}}$|$\color{green}{\textbf{15.13}}$|1👑|$\color{green}{\textbf{bwtsatan 8b68m}}$|silesia.tar|
-|47120849|22.23%|$\color{green}{\textbf{9.62}}$|$\color{green}{\textbf{12.12}}$|3🥇|$\color{green}{\textbf{bwtsatan 9b68m}}$|silesia.tar|
+|211947520|100.00%|$\color{green}{\textbf{20195.09}}$|$\color{green}{\textbf{19884.37}}$|24|$\color{green}{\textbf{memcpy}}$|silesia.tar|
+|54572811|25.75%|$\color{green}{\textbf{42.40}}$|116.73|14|$\color{green}{\textbf{bz2-ng}}$|silesia.tar|
+|50689508|23.92%|$\color{green}{\textbf{34.26}}$|13.97|21|$\color{green}{\textbf{bsc 4}}$|silesia.tar|
+|50266774|23.72%|$\color{green}{\textbf{23.80}}$|43.51|7|$\color{green}{\textbf{bsc 0e0}}$|silesia.tar|
+|49534911|23.37%|$\color{green}{\textbf{22.46}}$|40.77|4🥈|$\color{green}{\textbf{bwtsatan 7t4}}$|silesia.tar|
+|50335503|23.75%|21.81|41.45|10|bwtsatan 4|silesia.tar|
+|50264987|23.72%|20.66|36.87|15|bwtsatan 5|silesia.tar|
+|49295208|23.26%|$\color{green}{\textbf{20.19}}$|30.14|11|$\color{green}{\textbf{bsc 0}}$|silesia.tar|
+|48377021|22.82%|$\color{green}{\textbf{20.06}}$|$\color{green}{\textbf{32.82}}$|2🏆|$\color{green}{\textbf{bwtsatan 7b68m}}$|silesia.tar|
+|49726407|23.46%|19.96|34.99|8|bwtsatan 6|silesia.tar|
+|49534911|23.37%|18.75|31.71|13|bwtsatan 7|silesia.tar|
+|54026020|25.49%|18.70|41.82|20|kanzi 5|silesia.tar|
+|48743676|23.00%|15.35|16.84|6|bsc 0e2|silesia.tar|
+|49517577|23.36%|14.73|29.36|16|kanzi 6|silesia.tar|
+|47179633|22.26%|$\color{green}{\textbf{13.17}}$|$\color{green}{\textbf{16.50}}$|3🥇|$\color{green}{\textbf{bwtsatan 8b68m}}$|silesia.tar|
+|48730243|22.99%|12.78|12.07|18|bzip3 512|silesia.tar|
+|54572811|25.75%|12.76|33.12|23|bzip2|silesia.tar|
+|48451935|22.86%|12.71|16.24|12|bwtsatan 8|silesia.tar|
+|47308169|22.32%|10.50|13.66|5🥉|kanzi 7|silesia.tar|
+|48809250|23.03%|10.42|6.26|19|bcm|silesia.tar|
+|47120849|22.23%|$\color{green}{\textbf{10.09}}$|$\color{green}{\textbf{13.18}}$|9|$\color{green}{\textbf{bwtsatan 9b68m}}$|silesia.tar|
+|48389379|22.83%|9.87|13.04|17|bwtsatan 9|silesia.tar|
+|48682007|22.97%|2.36|$\color{green}{\textbf{92.88}}$|1👑|$\color{green}{\textbf{lzma 9}}$|silesia.tar|
+|52284094|24.67%|1.86|$\color{green}{\textbf{1113.54}}$|22|$\color{green}{\textbf{zstd 22}}$|silesia.tar|
 
 ![Compression and decompression speed versus ratio](charts/benchmark_speed_vs_ratio.png)
 
-Each point is one codec level. Color is the codec family. The line is the Pareto front (nothing else is both smaller and faster) and only that front is labeled. Every codec is named on the bar chart.
+Each point is one codec level. Color is the codec family. The line is the Pareto front (nothing else is both smaller and faster) and only that front is labeled. Every codec is named on the bar chart. memcpy is omitted so the scale stays readable.
 
 ![Decompression speed](charts/benchmark_decomp_speed.png)
 
-Fastest decompression at the top. The ratio is next to the name. Bold names are on the decompression Pareto front.
+Fastest decompression at the top. The ratio is next to the name. Bold names are on the decompression Pareto front. memcpy is omitted so the scale stays readable.
