@@ -536,6 +536,23 @@ $(KANZI_LIB): $(KANZI_SRCS)
 LIBS += $(KANZI_LIB)
 endif
 
+ifneq ($(if $(wildcard KittenRed/.),$(if $(filter 0,$(KITTENRED)),,1)),)
+ifneq ($(ARCH),aarch64)
+PLG_FLAGS+=-D_KITTENRED
+KITTENRED_SRCS := $(wildcard KittenRed/lib/src/*.c)
+KITTENRED_OBJS := $(call obj,$(KITTENRED_SRCS))
+$(KITTENRED_OBJS): $(BUILD)/%.o: %.c | $(BUILD)
+	@mkdir -p $(dir $@)
+	$(CC) -O3 -c -IKittenRed/lib/include $< -o $@
+KITTENRED_LIB = $(BUILD)/KittenRed/libkittenred.a
+#$(BUILD)/KittenRed:
+#	@mkdir -p $@
+$(KITTENRED_LIB): $(KITTENRED_OBJS) | $(BUILD)/KittenRed
+	$(AR) rcs $@ $^
+LIBS += $(KITTENRED_LIB)
+endif
+endif
+
 #---- L ------------------------------------------------------------------------------------------------------------------------
 ifneq ($(wildcard lib/.),)
 PLG_FLAGS+=-D_LIB
