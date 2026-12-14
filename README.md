@@ -22,7 +22,7 @@ Tired of misleading benchmarks with I/O overhead, cache effects, and CPU throttl
 - Built to avoid common pitfalls like cache scenarios and throttling found in other tools.
 - Unlock peak performance — TurboBench reduces **throttling** by intelligently controlling the **CPU frequency**
 - Automatic sorting, updating, and merging of result files.
-- A **nightly github [release](https://github.com/powturbo/TurboBench/releases) and [benchmarks](https://github.com/powturbo/TurboBench/blob/master/benchmark.md)** are created automatically whenever submodules change.
+- A **nightly github [release](https://github.com/powturbo/TurboBench/releases) and [benchmarks](https://github.com/powturbo/TurboBench/blob/master/turbobench_/benchmark.md)** are created automatically whenever submodules change.
 - Creates a separate result file (file@SET.tbb) for each compressor set 
 - TurboBench rank aggregation crowns the top compression libraries with 🥇 🏆 👑 — see who's king!
 
@@ -168,6 +168,7 @@ Tired of misleading benchmarks with I/O overhead, cache effects, and CPU throttl
 | [Iguana](https://github.com/ClickHouse/iguana) | 2026/09 |c++  |Not reliable|
 | [Intel(R) ISA-L](https://github.com/01org/isa-l) |  |c  |lz+huffman, zlib compatible|
 | [kanzi](https://github.com/flanglet/kanzi-cpp) | 2026/07 |c++ MT|lz,bwt,paq|
+| [KittenRed](https://github.com/FedNazar/KittenRed) | 2026/12 |c |lz|
 | [lib](https://github.com/vurtun/lib) | 2026/09 |c  |  |
 | [Libdeflate](https://github.com/ebiggers/libdeflate) |  |c  |lz+huffman  |
 | [LibLZF](http://oldhome.schmorp.de/marc/liblzf.html) |  |c  |lz  |
@@ -395,5 +396,5 @@ Tired of misleading benchmarks with I/O overhead, cache effects, and CPU throttl
 Acknowledgements:
 - [seb3773](https://github.com/seb3773) - Contribution enhancing the Markdown benchmark views (multi-sort pages + PNG charts)
 
-Last update: 07 DEC 2026
+Last update: 15 DEC 2026
 
