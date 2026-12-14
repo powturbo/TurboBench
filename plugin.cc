@@ -187,6 +187,10 @@ enum {
 #define _KANZI 0
 #endif
  P_KANZI,
+#ifndef _KITTENRED
+#define _KITTENRED 0
+#endif
+ P_KITTENRED,
  
 #ifndef _LIBBSC
 #define _LIBBSC 0
@@ -1095,6 +1099,13 @@ int64_t kanzi_decompress(char *inbuf, size_t insize, char *outbuf, size_t outsiz
   cis.close();
   return total;
 }
+  #endif
+
+  #if _KITTENRED
+EXTERN_C_BEGIN
+#include "KittenRed/lib/include/KittenRed/compressor.h"
+#include "KittenRed/lib/include/KittenRed/decompressor.h"
+EXTERN_C_END
   #endif
 
 //--- L -------------------------------------------------------  
@@ -2237,6 +2248,7 @@ plugs_t plugs[] = {
   { P_IGUANA,        "iguana",        _IGUANA,    "iguana",               "iguana",                          "" },
   { P_ISA_L,         "igzip",         _ISA_L,     "isa-l",                "igzip",                           "0,1,2,3" },
   { P_KANZI,         "kanzi",         _KANZI,     "kanzi-cpp",            "kanzi",                           "0,1,2,3,4,5,6,7,8,9,10/t#" },
+  { P_KITTENRED,     "kittenred",     _KITTENRED, "KittenRed",            "kittenred",                       "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22" },
   { P_LIB,           "sdefl",         _LIB,       "lib",                  "lib:sdefl/sinfl",                 "0,1,2,3,4,6,7,8" },
   { P_LIBBSC,        "bsc",           _LIBBSC,    "libbsc",               "libbsc/bsc",                      "0,3,4,5,6,7,8/H:Hashsize M:Minlen P:Disable preprocessing t:Multithreading e# encoder (e0,e1,e2)" },
   { P_LIBBSCC,       "bscqlfc",       _LIBBSC,    "libbsc",               "libbsc/bsc",                      "1,2" },
@@ -2990,7 +3002,13 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
       #if _KANZI
     case P_KANZI: { size_t bsize = (q = strchr(prm,'b'))?argtoi(q+(q[1]=='='?2:1), MB):0; bsize = CLAMP(bsize, 0, (1<<30)); return kanzi_compress((char *)in, inlen, (char *)out, outsize, threads?threads:1, lev, bsize); }
       #endif
-      
+
+      #if _KITTENRED
+    case P_KITTENRED: { KittenRed_CompressorSettings s; KittenRed_InitCompressorSettings(&s); s.memoryUsageLevel = KITTEN_RED_COMPRESSOR_MEMORY_USAGE_LEVELS - 1;
+      uint64_t osize;  if(KittenRed_Compress(in, out, inlen, lev, &s, &osize) != KITTEN_RED_SUCCESS) return 0;
+      return osize;
+    }
+      #endif
 //=== L =============================================================================================================================
       #if _LIB
     case P_LIB: { struct sdefl sdefl = {0}; return sdeflate(&sdefl, out, in, inlen, lev); }
@@ -4250,6 +4268,10 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
     case P_KANZI: return kanzi_decompress((char *)in, inlen, (char *)out, outlen, threads?threads:1);
       #endif
 
+      #if _KITTENRED
+    case P_KITTENRED: return KittenRed_Decompress(in, out, inlen, outlen) != KITTEN_RED_SUCCESS?0:outlen;
+      #endif
+
 //=== L =============================================================================================================================
       #if _LIB
     case P_LIB: { return sinflate(out, outlen, in, inlen); }
@@ -5191,6 +5213,10 @@ char *codver(int codec, char *v, char *s) {
 
       #if _KANZI
     case P_KANZI:  sprintf(s,"v%d.%d.%d MT", KANZI_DECOMP_VERSION_MAJOR, KANZI_DECOMP_VERSION_MINOR, KANZI_DECOMP_VERSION_PATCH); break;
+      #endif
+
+      #if _KITTENRED
+    case P_KITTENRED: return "v2026.12.14";
       #endif
 
       #if _LIB
