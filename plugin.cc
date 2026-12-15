@@ -2360,7 +2360,7 @@ plugs_t plugs[] = {
   { P_ZLING,         "zling",         _ZLING,     "libzling",             "Libzling",                        "0,1,2,3,4" },
   { P_ZOPFLI,        "zopfli",        _ZOPFLI,    "zopfli",               "zopfli",                          "" },
   { P_ZSTD,          "zstd",          _ZSTD,      "zstd",                 "zstd",                            "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,-1,-2,-3,-4,-5,-6,-7,-8,-9,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/d#" },
-  { P_ZXC,           "zxc",           _ZXC,       "zxc",                  "zxc",                             "1,2,3,4,5,6,7" },
+  { P_ZXC,           "zxc",           _ZXC,       "zxc",                  "zxc",                             "1,2,3,4,5,6,7/e#d#B#" },
   { P_ZPAQ,          "zpaq",          _ZPAQ,      "zpaq",                 "libzpaq",                         "0,1,2,3,4,5" },
   { P_MCPY,          "imemcpy",       _MEMCPY,    "inline memcpy",        "inline memcpy",                   "" },
   { P_LMCPY,         "memcpy",        _MEMCPY,    "library memcpy",       "library memcpy",                  "" },
@@ -3691,7 +3691,9 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
      * Set to 0 to use the default (512KB). */
     case P_ZXC: { //zxc_compress_opts_t opts = {0}; opts.level = lev; opts.n_threads = threads?threads:1; if(q = strchr(prm,'B')) opts.block_size = 1 << atoi(q+(q[1] == '='?2:1)); 
       zxc_cctx_set_param(_zxc_cctx, ZXC_C_LEVEL, lev);
-      if(threads > 1) zxc_cctx_set_param(_zxc_cctx, ZXC_C_THREADS, threads); 
+      if(threads > 1) zxc_cctx_set_param(_zxc_cctx, ZXC_C_THREADS, threads);
+      if(q = strchr(prm,'e')) zxc_cctx_set_param(_zxc_cctx, ZXC_C_FAVOR_DECODE_SPEED, atoi(q+(q[1] == '='?2:1))); 
+      if(q = strchr(prm,'d')) zxc_cctx_set_param(_zxc_cctx, ZXC_C_FAVOR_ENCODE_SPEED, atoi(q+(q[1] == '='?2:1)));       
       if(q = strchr(prm,'B')) zxc_cctx_set_param(_zxc_cctx, ZXC_C_BLOCK_SIZE, 1 << atoi(q+(q[1] == '='?2:1))); 
       int64_t rc = zxc_compress_cctx(_zxc_cctx, in, inlen, out, outsize);
       return rc > 0?rc:0;
