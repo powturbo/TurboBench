@@ -430,17 +430,6 @@ OB += $(HEATSHRINK_OBJS)
 endif
 
 #--- I -----------------------------------------------------------------------------------------------------------------------------------------------
-ifneq ($(wildcard ../ic/.),)
-PLG_FLAGS+=-D_TURBOPFOR
-IC_DIR=../ic
-IC_SRCS := $(shell find $(IC_DIR)/lib -type f -name '*.[c]' -name '*.[a]')
-IC_LIB = $(BUILD)/ic/libic.a
-$(IC_LIB):  $(IC_SRCS)
-	@mkdir -p $(BUILD)/ic
-	$(MAKE) $(IC_LIB) -C $(IC_DIR) BUILD=$(BUILD)/ic
-LIBS += $(IC_LIB)
-endif
-
 ifneq ($(if $(wildcard iguana/.),$(if $(filter 0,$(IGUANA)),,1)),)
 ifneq ($(filter $(ARCH),aarch64 x86_64),)
 ifneq ($(OS),Windows)
@@ -624,6 +613,16 @@ $(LZ_LIB):  $(LZ_SRCS)
 	@mkdir -p $(BUILD)/lz
 	$(MAKE) $(LZ_LIB) -C $(LZ_DIR) BUILD=$(BUILD)/lz
 LIBS += $(LZ_LIB)
+endif
+ifneq ($(wildcard ../ic/.),)
+PLG_FLAGS+=-D_TURBOPFOR
+IC_DIR=../ic
+IC_SRCS := $(shell find $(IC_DIR)/lib -type f -name '*.[c]' -name '*.[a]')
+IC_LIB = $(BUILD)/ic/libic.a
+$(IC_LIB):  $(IC_SRCS)
+	@mkdir -p $(BUILD)/ic
+	$(MAKE) -C $(IC_DIR) BUILD=$(BUILD)/ic
+LIBS += $(IC_LIB)
 endif
 
 ifneq ($(if $(wildcard lz0/.),$(if $(filter 0,$(LZ0)),,1)),)
