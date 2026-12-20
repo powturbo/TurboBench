@@ -4328,7 +4328,7 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
       #endif
 
       #if _CH
-    case P_LZ4CH: return LZ4D::decompress((const char *)in, (char *)out, inlen, outlen);
+    case P_LZ4CH: { LZ4D::PerformanceStatistics statistics; return LZ4D::decompress((const char *)in, (char *)out, inlen, outlen, statistics); }
       #endif
 
       #if _LZRAVEN
