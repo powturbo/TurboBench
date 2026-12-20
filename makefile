@@ -378,14 +378,14 @@ LIBS += $(LZMAC_LIB)
 endif
 
 ifneq ($(if $(wildcard ClickHouse/.),$(if $(filter 0,$(CLIKHOUSE)),,1)),)
-PLG_FLAGS += -D_CH -IClickHouse/base
+PLG_FLAGS += -D_CH -IClickHouse/base -IClickHouse/base/pcg-random
 CH_SRCS := $(wildcard ClickHouse/src/Compression/MinLZ*.cpp) $(wildcard ClickHouse/src/Compression/LZ4_*.cpp) 
 #$(wildcard ClickHouse/src/Compression/PcoDecoder.cpp)
 #$(wildcard ClickHouse/src/IO/LZMA/*.cpp) 
 CH_OBJS := $(call obj,$(CH_SRCS))
 $(CH_OBJS): $(BUILD)/%.o: %.cpp | $(BUILD)
 	@mkdir -p $(dir $@)
-	$(CXL) -O3 $(_AVX2) -w -fstrict-aliasing -falign-loops=32 -fomit-frame-pointer -IClickHouse/src -IClickHouse/base -std=c++23 -c $< -o $@
+	$(CXL) -O3 $(_AVX2) -w -fstrict-aliasing -falign-loops=32 -fomit-frame-pointer -IClickHouse/src -IClickHouse/base -IClickHouse/base/pcg-random  -std=c++23 -c $< -o $@
 CH_LIB = $(BUILD)/ClickHouse/libCH.a
 $(CH_LIB): $(CH_OBJS) | $(BUILD)/ClickHouse
 	$(AR) rcs $@ $^
