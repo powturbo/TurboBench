@@ -964,6 +964,11 @@ ifneq ($(wildcard zlib-rs/.),)
   RUST_FEATURES += libz-rs-sys/custom-prefix
   RUST_EXP := LIBZ_RS_SYS_PREFIX="zz_"
 endif
+ifneq ($(wildcard turbobench_/simdlz0/.),)
+  RUST_FEATURES += simdlz
+  PLG_FLAGS += -D_SIMDLZ
+endif
+
 ifneq ($(wildcard pcodec/.),)
   RUST_FEATURES += pcodec
   PLG_FLAGS += -D_PCODEC
@@ -1018,6 +1023,7 @@ $(RUST_MANIFEST): $(RUST_DIR)/Cargo.toml | $(PCO_C_BUILD)/Cargo.toml $(SZSTD_CAP
 		-e 's|path\s*=\s*"\.\./pulsar-best"|path = "$(abspath pulsar-best)"|' \
 		-e 's|path\s*=\s*"\.\./zlib-rs/libz-rs-sys"|path = "$(abspath zlib-rs/libz-rs-sys)"|' $@
 
+#		-e 's|path\s*=\s*"\.\./turbobench_/simdlz"|path = "$(abspath turbobench_/simdlz)"|' \
 #		-e 's|path\s*=\s*"\.\./structured-zstd/c-api"|path = "$(abspath $(SZSTD_CAPI_BUILD))"|' 
 
 ifdef CROSS
