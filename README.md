@@ -229,7 +229,6 @@ Tired of misleading benchmarks with I/O overhead, cache effects, and CPU throttl
 | [zlib-turbo](https://github.com/icodywu/zlib-turbo) |  |c MT|lz+huffman |
 | [zopfli](https://code.google.com/p/zopfli) |  |c  |lz+huffman  |
 | [zstd](https://github.com/facebook/zstd) |  |c  MT|lz+huffman/tans  |
-| [zpaq](https://github.com/zpaq/zpaq) |  |c++  |paq+range coder  |
 | [zxc](https://github.com/hellobertrand/zxc) | 2026/05 |c  MT|lz  |
 
 #### BWT - Burrows–Wheeler transform:
@@ -243,6 +242,11 @@ Tired of misleading benchmarks with I/O overhead, cache effects, and CPU throttl
 | [bzip3](https://github.com/iczelia/bzip3) |  |c  |  |
 | [kanzi bwt (level 5,6,7)](https://github.com/flanglet/kanzi-cpp) |2026/07  |c++ MT|  | 
 | [Pulsar / rust](https://github.com/ceedot-rock/pulsar-best) |2026/09  |c  |very slow  | 
+
+#### Context mixing
+| [aceapex](https://github.com/yasha1971-coder/aceapex) |2026/10|c++/cuda MT|lz  |
+| [fluidcompressor](https://github.com/devkancheti4-design/fluidcompressor) |2026/12 |c |  |
+| [zpaq](https://github.com/zpaq/zpaq) |  |c++  |paq+range coder  |
 
 #### Integer / Floating point:
 | Compressor | Added | Language | Comment |
@@ -396,5 +400,5 @@ Tired of misleading benchmarks with I/O overhead, cache effects, and CPU throttl
 Acknowledgements:
 - [seb3773](https://github.com/seb3773) - Contribution enhancing the Markdown benchmark views (multi-sort pages + PNG charts)
 
-Last update: 15 DEC 2026
+Last update: 24 DEC 2026
 
