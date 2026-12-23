@@ -219,3 +219,6 @@
 [submodule "KittenRed"]
 	path = KittenRed
 	url = https://github.com/FedNazar/KittenRed.git
+[submodule "fluidcompressor"]
+	path = fluidcompressor
+	url = https://github.com/devkancheti4-design/fluidcompressor

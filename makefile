@@ -1517,6 +1517,17 @@ PLG_FLAGS+=-D_FASTLZ
 OB+=$(call obj,FastLZ/fastlz.o)
 endif
 
+# FluidCompressor: one C translation unit (fluid_codec.c includes the codec); -fwrapv is required, its integer laws assume
+# 32-bit two's-complement wraparound
+ifneq ($(wildcard fluidcompressor/.),)
+PLG_FLAGS+=-D_FLUID
+FLUID_SRC := fluidcompressor/src
+$(BUILD)/$(FLUID_SRC)/fluid_codec.o: $(FLUID_SRC)/fluid_codec.c $(wildcard $(FLUID_SRC)/codec/*.c $(FLUID_SRC)/codec/*.h)
+	@mkdir -p $(dir $@)
+	$(CC) -O2 -std=gnu11 -fwrapv -w -DLOOP_LAW -DSHZX_NO_MAIN -I$(FLUID_SRC) -I$(FLUID_SRC)/codec -c $< -o $@
+OB += $(BUILD)/$(FLUID_SRC)/fluid_codec.o
+endif
+
 ifneq ($(wildcard gipfeli/.),)
 PLG_FLAGS+=-D_GIPFELI
 OB+=$(call obj,gipfeli/lz77.o gipfeli/entropy.o gipfeli/entropy_code_builder.o gipfeli/decompress.o gipfeli/gipfeli-internal.o)
