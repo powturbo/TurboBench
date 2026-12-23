@@ -2,7 +2,7 @@
 name = "ruststatic"
 version = "0.0.0"
 edition = "2024"
-rust-version = "1.89"
+rust-version = "1.95"
 publish = false
 
 [lib]
@@ -17,6 +17,7 @@ mzstd-ffi = { path = "../mzstd/mzstd-ffi", optional = true }
 orz-ffi = { path = "../turbobench_/orz-ffi", optional = true }
 cpcodec  = { path = "../pcodec/pco_c", optional = true }
 pulsar  = { path = "../pulsar-best",  optional = true }
+#simdlz = { path = "../turbobench_/simdlz", optional = true }
 libz-rs-sys = { path = "../zlib-rs/libz-rs-sys",  optional = true }
 
 #structured-zstd-c = { path = "../structured-zstd/c-api", optional = true }
@@ -31,6 +32,7 @@ mzstd   = ["dep:mzstd-ffi"]
 orz     = ["dep:orz-ffi"]
 pcodec  = ["dep:cpcodec"]
 pulsar  = ["dep:pulsar"]
+#simdlz  = ["dep:simdlz"]
 zlib-rs = ["dep:libz-rs-sys"]
 custom-prefix = []
 

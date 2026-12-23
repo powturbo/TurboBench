@@ -6,54 +6,54 @@
 
 ## Platform: windows-x86_64
 
-#### TurboBench: 2026.12.22 05:50 - AMD EPYC 9V45 96-Core Processor (bold = pareto)  MB=1.000.000
+#### TurboBench: 2026.12.23 05:16 - Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|**ratio%**|[C MB/s](benchmark_CMBs.md)|[D MB/s](benchmark_DMBs.md)|[Rank](benchmark_Rank.md)|[Name](benchmark_Name.md)|[File](benchmark_File.md)|
 |---:|---:|---:|---:|---:|:---|:---|
-|11841798|27.14%|$\color{green}{\textbf{0.47}}$|$\color{green}{\textbf{306.72}}$|19|$\color{green}{\textbf{brotli 11}}$|turbobench.exe|
-|12682132|29.07%|$\color{green}{\textbf{3.97}}$|$\color{green}{\textbf{1186.18}}$|5🥉|$\color{green}{\textbf{zstd 22}}$|turbobench.exe|
-|12874588|29.51%|3.36|$\color{green}{\textbf{2560.90}}$|4🥈|$\color{green}{\textbf{misa77 13}}$|turbobench.exe|
-|13274389|30.42%|$\color{green}{\textbf{3.99}}$|$\color{green}{\textbf{2806.16}}$|3🥇|$\color{green}{\textbf{minlz 9}}$|turbobench.exe|
-|14085400|32.28%|$\color{green}{\textbf{53.38}}$|399.44|11|$\color{green}{\textbf{brotli 6}}$|turbobench.exe|
-|14413175|33.03%|$\color{green}{\textbf{57.17}}$|2405.45|2🏆|$\color{green}{\textbf{misa77 11}}$|turbobench.exe|
-|14546497|33.34%|$\color{green}{\textbf{96.54}}$|1472.35|7|$\color{green}{\textbf{zstd 9}}$|turbobench.exe|
-|15275235|35.01%|4.79|637.80|21|zlib-turbo 12|turbobench.exe|
-|15324287|35.12%|16.48|853.43|10|libdeflate 12|turbobench.exe|
-|15680606|35.94%|$\color{green}{\textbf{378.70}}$|1498.03|6|$\color{green}{\textbf{zstd 3}}$|turbobench.exe|
-|15883695|36.41%|129.39|859.79|8|libdeflate 6|turbobench.exe|
-|15903692|36.45%|43.99|799.61|15|zlib-ng 9|turbobench.exe|
-|15914824|36.48%|14.09|667.09|32|zlib 9|turbobench.exe|
-|15978862|36.62%|$\color{green}{\textbf{410.15}}$|$\color{green}{\textbf{4606.22}}$|1👑|$\color{green}{\textbf{minlz 6}}$|turbobench.exe|
-|15997738|36.67%|61.53|378.18|33|brotli 4|turbobench.exe|
-|16005111|36.68%|41.04|685.95|20|zlib-turbo 6|turbobench.exe|
-|16005111|36.68%|34.44|660.36|23|zlib 6|turbobench.exe|
-|16507483|37.84%|112.36|837.08|14|zlib-ng 6|turbobench.exe|
-|17007065|38.98%|3.76|$\color{green}{\textbf{8081.15}}$|12|$\color{green}{\textbf{misa77 6}}$|turbobench.exe|
-|17283049|39.61%|232.80|856.23|16|libdeflate 1|turbobench.exe|
-|17384583|39.85%|$\color{green}{\textbf{605.58}}$|1689.06|9|$\color{green}{\textbf{zstd 1}}$|turbobench.exe|
-|17579706|40.29%|145.20|596.81|38|zlib-turbo 1|turbobench.exe|
-|17579706|40.29%|108.06|570.31|42|zlib 1|turbobench.exe|
-|17640285|40.43%|388.23|857.51|17|igzip 3|turbobench.exe|
-|17659604|40.48%|306.90|362.92|41|brotli 1|turbobench.exe|
-|17751342|40.69%|19.63|4199.24|22|zxc 7|turbobench.exe|
-|17929774|41.09%|$\color{green}{\textbf{626.46}}$|846.92|26|$\color{green}{\textbf{igzip 2}}$|turbobench.exe|
-|18208649|41.73%|$\color{green}{\textbf{643.18}}$|821.38|31|$\color{green}{\textbf{igzip 1}}$|turbobench.exe|
-|18385574|42.14%|280.17|736.55|34|zlib-ng 1|turbobench.exe|
-|18830986|43.16%|19.16|5334.41|40|lz4 12|turbobench.exe|
-|18887960|43.29%|159.05|2945.39|30|lzav 2|turbobench.exe|
-|19316895|44.27%|128.50|5048.61|29|lz4 3|turbobench.exe|
-|19649243|45.04%|23.98|$\color{green}{\textbf{8355.06}}$|37|$\color{green}{\textbf{misa77 5}}$|turbobench.exe|
-|20499368|46.98%|632.74|783.16|43|igzip 0|turbobench.exe|
-|20568946|47.14%|196.27|6478.12|25|zxc 5|turbobench.exe|
-|20952156|48.02%|$\color{green}{\textbf{685.74}}$|3592.73|27|$\color{green}{\textbf{lzav 1}}$|turbobench.exe|
-|21107278|48.38%|$\color{green}{\textbf{1349.27}}$|5537.52|13|$\color{green}{\textbf{minlz 4}}$|turbobench.exe|
-|21613972|49.54%|130.35|$\color{green}{\textbf{9253.47}}$|35|$\color{green}{\textbf{misa77 3}}$|turbobench.exe|
-|22984532|52.68%|808.74|5192.21|24|lz4 1|turbobench.exe|
-|23253826|53.30%|863.57|4796.10|28|aocl-lz4 0|turbobench.exe|
-|23679654|54.27%|276.45|7492.72|39|zxc 3|turbobench.exe|
-|30542664|70.00%|1021.93|$\color{green}{\textbf{15802.29}}$|18|$\color{green}{\textbf{aceapex 1}}$|turbobench.exe|
-|31762246|72.80%|$\color{green}{\textbf{6082.55}}$|3806.83|36|$\color{green}{\textbf{memlz}}$|turbobench.exe|
-|43630111|100.00%|$\color{green}{\textbf{31823.57}}$|$\color{green}{\textbf{30768.77}}$|44|$\color{green}{\textbf{memcpy}}$|turbobench.exe|
+|11877128|27.16%|$\color{green}{\textbf{0.33}}$|$\color{green}{\textbf{211.21}}$|18|$\color{green}{\textbf{brotli 11}}$|turbobench.exe|
+|12721417|29.09%|$\color{green}{\textbf{2.48}}$|$\color{green}{\textbf{690.81}}$|6|$\color{green}{\textbf{zstd 22}}$|turbobench.exe|
+|12930566|29.57%|2.18|$\color{green}{\textbf{1426.90}}$|2🏆|$\color{green}{\textbf{misa77 13}}$|turbobench.exe|
+|13307851|30.43%|$\color{green}{\textbf{2.48}}$|1366.86|5🥉|$\color{green}{\textbf{minlz 9}}$|turbobench.exe|
+|14125398|32.30%|$\color{green}{\textbf{33.53}}$|292.84|11|$\color{green}{\textbf{brotli 6}}$|turbobench.exe|
+|14488829|33.13%|$\color{green}{\textbf{34.13}}$|1359.30|4🥈|$\color{green}{\textbf{misa77 11}}$|turbobench.exe|
+|14590158|33.37%|$\color{green}{\textbf{52.36}}$|862.22|7|$\color{green}{\textbf{zstd 9}}$|turbobench.exe|
+|15320780|35.04%|3.15|421.29|21|zlib-turbo 12|turbobench.exe|
+|15369638|35.15%|10.61|629.50|10|libdeflate 12|turbobench.exe|
+|15720799|35.95%|$\color{green}{\textbf{221.95}}$|981.14|3🥇|$\color{green}{\textbf{zstd 3}}$|turbobench.exe|
+|15931348|36.43%|88.10|631.19|8|libdeflate 6|turbobench.exe|
+|15947765|36.47%|32.16|566.17|14|zlib-ng 9|turbobench.exe|
+|15961353|36.50%|9.69|452.15|31|zlib 9|turbobench.exe|
+|16009968|36.61%|$\color{green}{\textbf{231.90}}$|$\color{green}{\textbf{2571.74}}$|1👑|$\color{green}{\textbf{minlz 6}}$|turbobench.exe|
+|16045761|36.70%|45.94|283.39|32|brotli 4|turbobench.exe|
+|16051743|36.71%|30.91|445.87|20|zlib-turbo 6|turbobench.exe|
+|16051743|36.71%|25.39|445.69|23|zlib 6|turbobench.exe|
+|16558205|37.87%|81.71|575.84|17|zlib-ng 6|turbobench.exe|
+|17056982|39.01%|2.30|$\color{green}{\textbf{4163.71}}$|12|$\color{green}{\textbf{misa77 6}}$|turbobench.exe|
+|17330820|39.63%|167.56|634.25|13|libdeflate 1|turbobench.exe|
+|17438080|39.88%|$\color{green}{\textbf{401.68}}$|1124.56|9|$\color{green}{\textbf{zstd 1}}$|turbobench.exe|
+|17630260|40.32%|98.43|388.07|36|zlib-turbo 1|turbobench.exe|
+|17630260|40.32%|74.35|384.54|42|zlib 1|turbobench.exe|
+|17693976|40.46%|213.72|630.80|16|igzip 3|turbobench.exe|
+|17714674|40.51%|228.35|261.18|41|brotli 1|turbobench.exe|
+|17793155|40.69%|12.65|2383.87|22|zxc 7|turbobench.exe|
+|17985250|41.13%|$\color{green}{\textbf{404.73}}$|617.33|24|$\color{green}{\textbf{igzip 2}}$|turbobench.exe|
+|18243685|41.72%|$\color{green}{\textbf{433.58}}$|613.32|27|$\color{green}{\textbf{igzip 1}}$|turbobench.exe|
+|18436768|42.16%|198.95|508.78|33|zlib-ng 1|turbobench.exe|
+|18882483|43.18%|11.84|3214.30|38|lz4 12|turbobench.exe|
+|18942361|43.32%|75.58|1834.43|35|lzav 2|turbobench.exe|
+|19369429|44.30%|88.23|3074.62|28|lz4 3|turbobench.exe|
+|19703690|45.06%|13.70|$\color{green}{\textbf{4580.69}}$|34|$\color{green}{\textbf{misa77 5}}$|turbobench.exe|
+|20556899|47.01%|$\color{green}{\textbf{438.22}}$|586.05|43|$\color{green}{\textbf{igzip 0}}$|turbobench.exe|
+|20636475|47.19%|137.02|3415.39|26|zxc 5|turbobench.exe|
+|21008703|48.04%|$\color{green}{\textbf{438.65}}$|2160.87|30|$\color{green}{\textbf{lzav 1}}$|turbobench.exe|
+|21240958|48.58%|$\color{green}{\textbf{726.03}}$|2978.90|15|$\color{green}{\textbf{minlz 4}}$|turbobench.exe|
+|21675105|49.57%|83.72|$\color{green}{\textbf{4664.74}}$|37|$\color{green}{\textbf{misa77 3}}$|turbobench.exe|
+|23046177|52.70%|554.90|3114.48|25|lz4 1|turbobench.exe|
+|23316468|53.32%|600.62|3078.52|29|aocl-lz4 0|turbobench.exe|
+|23658606|54.10%|186.57|3718.62|39|zxc 3|turbobench.exe|
+|30608491|70.00%|598.05|$\color{green}{\textbf{6843.08}}$|19|$\color{green}{\textbf{aceapex 1}}$|turbobench.exe|
+|31763249|72.64%|$\color{green}{\textbf{3120.26}}$|1754.00|40|$\color{green}{\textbf{memlz}}$|turbobench.exe|
+|43727276|100.00%|$\color{green}{\textbf{10778.23}}$|$\color{green}{\textbf{10396.40}}$|44|$\color{green}{\textbf{memcpy}}$|turbobench.exe|
 
 ![Compression and decompression speed versus ratio](charts/benchmark_speed_vs_ratio.png)
 

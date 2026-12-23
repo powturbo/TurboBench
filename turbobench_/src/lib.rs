@@ -22,6 +22,9 @@ pub use mzstd_ffi;
 #[cfg(feature = "orz")]
 pub use orz_ffi;
 
+//#[cfg(feature = "simdlz")]
+//pub use simdlz;
+
 #[cfg(feature = "zlib-rs")]
 pub use libz_rs_sys;
 
