@@ -145,6 +145,10 @@ enum {
 #endif
 
  P_FASTLZ,
+#ifndef _FLUID
+#define _FLUID 0
+#endif
+ P_FLUID,
 #ifndef _FLZMA2
 #define _FLZMA2 0
 #endif
@@ -936,6 +940,11 @@ EXTERN_C_END
 //--- F -----------------------------------------------------------
   #if _FASTLZ
 #include "FastLZ/fastlz.h"
+  #endif
+
+  #if _FLUID
+extern "C" size_t fluid_compress(const uint8_t *mem, size_t ml, const uint8_t *in, size_t n, uint8_t *out);
+extern "C" size_t fluid_decompress(const uint8_t *mem, size_t ml, const uint8_t *in, size_t len, uint8_t *out, size_t cap);
   #endif
 
   #if _FLZMA2
@@ -2238,6 +2247,7 @@ plugs_t plugs[] = {
   { P_DENSITY,       "density",       _DENSITY,   "density",              "Density",                         "1,2,3" },
   { P_DOBOZ,         "doboz",         _DOBOZ,     "doboz",                "Doboz",                           "" },
   { P_FASTLZ,        "fastlz",        _FASTLZ,    "FastLz",               "FastLz",                          "1,2" },
+  { P_FLUID,         "fluid",         _FLUID,     "fluidcompressor",      "FluidCompressor",                 "" },
   { P_FLZMA2,        "flzma2",        _FLZMA2,    "fast-lzma2",           "Fast-lzma2",                      "0,1,2,3,4,5,6,7,8,9,10,11/mt#" },
   { P_GIPFELI,       "gipfeli",       _GIPFELI,   "gipfeli",              "Gipfeli",                         "" },
   { P_GLZA,          "glza",          _GLZA,      "GLZA",                 "glza",                            "" },
@@ -2898,6 +2908,10 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
 //=== F =============================================================================================================================
       #if _FASTLZ
     case P_FASTLZ:  return fastlz_compress_level(lev, in, inlen, out);
+      #endif
+
+      #if _FLUID
+    case P_FLUID: return fluid_compress(NULL, 0, in, inlen, out);  // cold: no stored memory; output <= inlen+21
       #endif
 
       #if _FLZMA2
@@ -4197,6 +4211,10 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
     case P_FASTLZ: fastlz_decompress(in, inlen, out, outlen); break;
       #endif
 
+      #if _FLUID
+    case P_FLUID: return fluid_decompress(NULL, 0, in, inlen, out, outlen) == outlen ? inlen : 0;
+      #endif
+
       #if _FLZMA2
     case P_FLZMA2: { return FL2_decompress(out, outlen,  in, inlen); }
       #endif
@@ -5189,6 +5207,9 @@ char *codver(int codec, char *v, char *s) {
       #endif
       #if _FASTLZ
     case P_FASTLZ: return FASTLZ_VERSION_STRING;
+      #endif
+      #if _FLUID
+    case P_FLUID: return "v1.0.1";
       #endif
       #if _FPC
     case P_FPC : return "v2023.03.08";
