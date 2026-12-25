@@ -2568,7 +2568,7 @@ int main(int argc, char* argv[]) {
       plug_t   *g = &plugt[p - plug];
       if(xbenchupd) {
         uint64_t codectm = getfiletime(p->dir);                                                           /*if(p->dir[0] && codectm == UINT64_MAX) printf("codetm '%s' error", p->dir);*/ if(verbose > 1) printf("codectm:%s=%llu '%s'", p->dir, codectm, p->s); 
-        if(codectm < benchtm) { g->err = 2;                                                               if(verbose > 1) printf("%s not updated\n", p->s); 
+        if(codectm < benchtm) { g->err = 2;                                                               /*if(verbose > 1)*/ printf("%s not updated\n", p->s); 
           continue; 
         }  
       }
