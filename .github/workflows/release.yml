@@ -59,7 +59,7 @@ jobs:
         uses: mlugg/setup-zig@v2
         with:
           version: '0.17.0'
-      # ------------------ Linux ------------------
+      # ------------------- Linux ------------------
       - name: Install (Linux)
         if: matrix.platform == 'linux'
         run: |
@@ -99,7 +99,7 @@ jobs:
         if: matrix.platform == 'linux'
         run: |
           gunzip corpus/Silesia-Corpus/silesia.tar.gz
-          cp turbobench_/${{ matrix.name }}.silesia.tar.tbb" .
+          cp turbobench_/${{ matrix.name }}.silesia.tar.tbb" . 2>/dev/null || true
           if [ '${{ matrix.os }}' = 'ubuntu-24.04-riscv' ]; then
             ./turbobench corpus/Silesia-Corpus/silesia.tar -U -V0 -eTURBO -i1,3 -E
           else 
@@ -107,9 +107,9 @@ jobs:
           fi
           ./turbobench silesia.tar.tbb -p4
           mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar.md"
-          cp silesia.tar.tbb turbobench_/${{ matrix.name }}.silesia.tar.tbb
+          cp silesia.tar.tbb turbobench_/${{ matrix.name }}.silesia.tar.tbb 2>/dev/null || true
           if [ '${{ matrix.arch }}' = 'x86_64' ]; then
-            cp turbobench_/${{ matrix.name }}.silesia.tar@BWT.tbb" .
+            cp turbobench_/${{ matrix.name }}.silesia.tar@BWT.tbb" . 2>/dev/null || true
             ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -eBWT -aBWT -E
             ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -U -ebwtsatan,7b68m,8b68m,9b68m -b68m -aBWT -E
             ./turbobench silesia.tar@BWT.tbb -p4
@@ -142,9 +142,9 @@ jobs:
         if: matrix.platform == 'macos'
         run: |
           gunzip corpus/Silesia-Corpus/silesia.tar.gz
-          cp turbobench_/${{ matrix.name }}.silesia.tar.tbb" .
+          cp turbobench_/${{ matrix.name }}.silesia.tar.tbb" . 2>/dev/null || true
           ./turbobench corpus/Silesia-Corpus/silesia.tar -U -V0 -E
-          cp silesia.tar.tbb turbobench_/${{ matrix.name }}.silesia.tar.tbb"
+          cp silesia.tar.tbb turbobench_/${{ matrix.name }}.silesia.tar.tbb" 2>/dev/null || true
           ./turbobench silesia.tar.tbb -p4
           mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar.md"
       # ------------------ Windows (MSYS2) ------------------
@@ -177,10 +177,10 @@ jobs:
         if: matrix.platform == 'windows'
         shell: msys2 {0}
         run: |
-          cp turbobench_/${{ matrix.name }}.turbobench.exe.tbb" .
+          cp turbobench_/${{ matrix.name }}.turbobench.exe.tbb" . 2>/dev/null || true
           ./turbobench turbobench.exe -eFAST -V0
           ./turbobench turbobench.exe.tbb -p4
-          cp turbobench.exe.tbb turbobench_/${{ matrix.name }}.turbobench.exe.tbb"
+          cp turbobench.exe.tbb turbobench_/${{ matrix.name }}.turbobench.exe.tbb" 2>/dev/null || true
           mv -f turbobench.exe.md "${{ matrix.name }}.turbobench.exe.md"
       # ------------------ Package (Linux / macOS) ------------------
       - name: Package artifact (Linux/macOS)
