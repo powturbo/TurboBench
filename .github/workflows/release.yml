@@ -43,12 +43,6 @@ jobs:
             arch: x86_64
             msystem: UCRT64
             mingw_pkg: mingw-w64-ucrt-x86_64-gcc
-          # - name: windows-aarch64
-          #   os: windows-11-arm
-          #   platform: windows
-          #   arch: aarch64
-          #   msystem: CLANGARM64
-          #   mingw_pkg: mingw-w64-clang-aarch64-gcc-compat
     env:
       CC:  ${{ matrix.compiler || 'gcc' }}
       CXX: ${{ matrix.compiler == 'clang' && 'clang++' || 'g++' }}
@@ -65,9 +59,6 @@ jobs:
         uses: mlugg/setup-zig@v2
         with:
           version: '0.17.0'
-
-#          version: master
-#        uses: dtolnay/rust-toolchain@stable
       # ------------------ Linux ------------------
       - name: Install (Linux)
         if: matrix.platform == 'linux'
@@ -108,18 +99,22 @@ jobs:
         if: matrix.platform == 'linux'
         run: |
           gunzip corpus/Silesia-Corpus/silesia.tar.gz
+          cp turbobench_/${{ matrix.name }}.silesia.tar.tbb" .
           if [ '${{ matrix.os }}' = 'ubuntu-24.04-riscv' ]; then
-            ./turbobench corpus/Silesia-Corpus/silesia.tar -U -V0 -eTURBO -i1,3
+            ./turbobench corpus/Silesia-Corpus/silesia.tar -U -V0 -eTURBO -i1,3 -E
           else 
-            ./turbobench corpus/Silesia-Corpus/silesia.tar -U -V0 -eFAST -i1,3
+            ./turbobench corpus/Silesia-Corpus/silesia.tar -U -V0 -eFAST -i1,3 -E
           fi
           ./turbobench silesia.tar.tbb -p4
           mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar.md"
+          cp silesia.tar.tbb turbobench_/${{ matrix.name }}.silesia.tar.tbb
           if [ '${{ matrix.arch }}' = 'x86_64' ]; then
-            ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -eBWT -aBWT 
-            ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -U -ebwtsatan,7b68m,8b68m,9b68m -b68m -aBWT
+            cp turbobench_/${{ matrix.name }}.silesia.tar@BWT.tbb" .
+            ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -eBWT -aBWT -E
+            ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -U -ebwtsatan,7b68m,8b68m,9b68m -b68m -aBWT -E
             ./turbobench silesia.tar@BWT.tbb -p4
             mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar@BWT.md"
+            cp silesia.tar@BWT.tbb turbobench_/${{ matrix.name }}.silesia.tar@BWT.tbb
           fi
           ls -la *.md
           ls -la *.tbb
@@ -147,13 +142,11 @@ jobs:
         if: matrix.platform == 'macos'
         run: |
           gunzip corpus/Silesia-Corpus/silesia.tar.gz
-          ./turbobench corpus/Silesia-Corpus/silesia.tar -U -V0
+          cp turbobench_/${{ matrix.name }}.silesia.tar.tbb" .
+          ./turbobench corpus/Silesia-Corpus/silesia.tar -U -V0 -E
+          cp silesia.tar.tbb turbobench_/${{ matrix.name }}.silesia.tar.tbb"
           ./turbobench silesia.tar.tbb -p4
           mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar.md"
-#          ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -eBWT -aBWT 
-#          ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -U -ebwtsatan,7b68m,8b68m,9b68m -b68m -aBWT
-#          ./turbobench silesia.tar@BWT.tbb -p4
-#          mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar@BWT.md"
       # ------------------ Windows (MSYS2) ------------------
       - name: Set git to use LF
         if: matrix.platform == 'windows'
@@ -184,8 +177,10 @@ jobs:
         if: matrix.platform == 'windows'
         shell: msys2 {0}
         run: |
+          cp turbobench_/${{ matrix.name }}.turbobench.exe.tbb" .
           ./turbobench turbobench.exe -eFAST -V0
           ./turbobench turbobench.exe.tbb -p4
+          cp turbobench.exe.tbb turbobench_/${{ matrix.name }}.turbobench.exe.tbb"
           mv -f turbobench.exe.md "${{ matrix.name }}.turbobench.exe.md"
       # ------------------ Package (Linux / macOS) ------------------
       - name: Package artifact (Linux/macOS)
@@ -296,6 +291,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add benchmark.md
+          git add turbobench_/*.tbb
           if git diff --staged --quiet; then
             echo "No changes detected"
           else
