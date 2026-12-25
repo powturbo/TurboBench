@@ -1,14 +1,13 @@
 name: Build & Release
-on:
+# Quoted: unquoted `on:` parses as boolean true in YAML 1.1
+"on":
   push:
-    # branches: [main, master]
     tags: ['v*']
   pull_request:
   workflow_dispatch:
 env:
   APP_NAME: turbobench
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-
 jobs:
   build:
     name: Build (${{ matrix.name }})
@@ -25,16 +24,15 @@ jobs:
             os: ubuntu-24.04-arm
             platform: linux
             arch: aarch64
+          # GitHub has no riscv64 hosted runner. Cross-compile here, or
+          # self-host one:  os: [self-hosted, linux, riscv64]
           - name: linux-riscv64
-            os: ubuntu-24.04-riscv
+            os: ubuntu-latest
             platform: linux
             arch: riscv64
-          # - name: macos-x86_64
-          #   os: macos-13
-          #   platform: macos
-          #   arch: x86_64
+            cross: riscv64
           - name: macos-aarch64
-            os: macos-26
+            os: macos-14
             platform: macos
             arch: aarch64
           - name: windows-x86_64
@@ -44,16 +42,17 @@ jobs:
             msystem: UCRT64
             mingw_pkg: mingw-w64-ucrt-x86_64-gcc
     env:
-      CC:  ${{ matrix.compiler || 'gcc' }}
+      CC: ${{ matrix.compiler || 'gcc' }}
       CXX: ${{ matrix.compiler == 'clang' && 'clang++' || 'g++' }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
         with:
           submodules: recursive
       - name: Install Rust
-        uses: dtolnay/rust-toolchain@nightly
+        uses: dtolnay/rust-toolchain@stable
         with:
+          toolchain: nightly
           components: rust-src
       - name: Setup Zig (master)
         uses: mlugg/setup-zig@v2
@@ -65,7 +64,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq build-essential nasm make libomp-dev clang golang
-          if [ '${{ matrix.os }}' = 'ubuntu-24.04-riscv' ]; then
+          if [ '${{ matrix.cross }}' = 'riscv64' ]; then
             sudo apt-get install -y -qq gcc-14 g++-14 clang-20
             sudo update-alternatives --install /usr/bin/gcc  gcc  /usr/bin/gcc-14  100
             sudo update-alternatives --install /usr/bin/g++  g++  /usr/bin/g++-14  100
@@ -80,45 +79,34 @@ jobs:
           echo "Using CC=$CC  CXX=$CXX"
           lscpu
           cat /proc/cpuinfo
-          if [ "${{ matrix.os }}" = "ubuntu-24.04-riscv" ]; then
+          if [ "${{ matrix.cross }}" = "riscv64" ]; then
             make STATIC=1 AOCL=0 BLOSC=0 BROTLI=0 FLZMA=0 GLZA=0 KANZI=0 LIZARD=0 LZFSE=0 LZHAM=0 LZO=0 LZRAVEN=0 LZSA=0 MINIZ=0 MS_COMPRESS=0 OPENZL=0 OPENMP=0 PIVCO=0 RUST=0 WZIP=0 XZ=0
           else
             make STATIC=1 PHAZ=0
           fi
       - name: silesia.tar (Linux)
-        if: matrix.platform == 'linux' 
-        uses: actions/checkout@v7
+        if: matrix.platform == 'linux'
+        uses: actions/checkout@v4
         with:
           repository: DataCompression/corpus-collection
           ref: main
-          path: corpus    
+          path: corpus
           sparse-checkout: Silesia-Corpus/silesia.tar.gz
           sparse-checkout-cone-mode: false
-          lfs: true  
+          lfs: true
       - name: Benchmark (Linux)
         if: matrix.platform == 'linux'
         run: |
           gunzip corpus/Silesia-Corpus/silesia.tar.gz
-          cp turbobench_/${{ matrix.name }}.silesia.tar.tbb" . 2>/dev/null || true
-          if [ '${{ matrix.os }}' = 'ubuntu-24.04-riscv' ]; then
+          cp turbobench_/${{ matrix.name }}.silesia.tar.tbb . 2>/dev/null || true
+          if [ '${{ matrix.cross }}' = 'riscv64' ]; then
             ./turbobench corpus/Silesia-Corpus/silesia.tar -U -V0 -eTURBO -i1,3 -E
-          else 
+          else
             ./turbobench corpus/Silesia-Corpus/silesia.tar -U -V0 -eFAST -i1,3 -E
           fi
           ./turbobench silesia.tar.tbb -p4
           mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar.md"
           cp silesia.tar.tbb turbobench_/${{ matrix.name }}.silesia.tar.tbb 2>/dev/null || true
-#          if [ '${{ matrix.arch }}' = 'x86_64' ]; then
-#            cp turbobench_/${{ matrix.name }}.silesia.tar@BWT.tbb" . 2>/dev/null || true
-#            ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -eBWT -aBWT -E
-#            ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -U -ebwtsatan,7b68m,8b68m,9b68m -b68m -aBWT -E
-#            ./turbobench silesia.tar@BWT.tbb -p4
-#            mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar@BWT.md"
-#            cp silesia.tar@BWT.tbb turbobench_/${{ matrix.name }}.silesia.tar@BWT.tbb
-#          fi
-          ls -la *.md
-          ls -la *.tbb
-
       # ------------------ macOS ------------------
       - name: Install (macOS)
         if: matrix.platform == 'macos'
@@ -129,12 +117,12 @@ jobs:
         if: matrix.platform == 'macos'
         run: make
       - name: silesia.tar (macOS)
-        if: matrix.platform == 'macos' 
-        uses: actions/checkout@v7
+        if: matrix.platform == 'macos'
+        uses: actions/checkout@v4
         with:
           repository: DataCompression/corpus-collection
           ref: main
-          path: corpus    
+          path: corpus
           sparse-checkout: Silesia-Corpus/silesia.tar.gz
           sparse-checkout-cone-mode: false
           lfs: true
@@ -142,13 +130,12 @@ jobs:
         if: matrix.platform == 'macos'
         run: |
           gunzip corpus/Silesia-Corpus/silesia.tar.gz
-          cp turbobench_/${{ matrix.name }}.silesia.tar.tbb" . 2>/dev/null || true
+          cp turbobench_/${{ matrix.name }}.silesia.tar.tbb . 2>/dev/null || true
           ./turbobench corpus/Silesia-Corpus/silesia.tar -U -V0 -E
           ./turbobench silesia.tar.tbb -p4
           ls -l *silesia.tar*
           mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar.md"
-          cp silesia.tar.tbb turbobench_/${{ matrix.name }}.silesia.tar.tbb" 2>/dev/null || true
-
+          cp silesia.tar.tbb turbobench_/${{ matrix.name }}.silesia.tar.tbb 2>/dev/null || true
       # ------------------ Windows (MSYS2) ------------------
       - name: Set git to use LF
         if: matrix.platform == 'windows'
@@ -174,17 +161,15 @@ jobs:
         if: matrix.platform == 'windows'
         shell: msys2 {0}
         run: make STATIC=1 PHAZ=0
-
       - name: Benchmark (Windows)
         if: matrix.platform == 'windows'
         shell: msys2 {0}
         run: |
-          cp turbobench_/${{ matrix.name }}.turbobench.exe.tbb" . 2>/dev/null || true
+          cp turbobench_/${{ matrix.name }}.turbobench.exe.tbb . 2>/dev/null || true
           ./turbobench turbobench.exe -eFAST -V0
           ./turbobench turbobench.exe.tbb -p4
           mv -f turbobench.exe.md "${{ matrix.name }}.turbobench.exe.md"
-          cp turbobench.exe.tbb turbobench_/${{ matrix.name }}.turbobench.exe.tbb" 2>/dev/null || true
-
+          cp turbobench.exe.tbb turbobench_/${{ matrix.name }}.turbobench.exe.tbb 2>/dev/null || true
       # ------------------ Package (Linux / macOS) ------------------
       - name: Package artifact (Linux/macOS)
         if: matrix.platform != 'windows'
@@ -196,12 +181,11 @@ jobs:
           if [ -f "${APP_NAME}" ]; then
             cp "${APP_NAME}" "$DIST/"
           else
-            find . -maxdepth 1 -type f -perm -u+x -iname "${APP_NAME}*" -exec cp {} "$DIST/" \;
+            find . -maxdepth 1 -type f -perm -u+x -iname "${APP_NAME}*" -exec cp {} "$DIST/" ;
           fi
           [ -f README.md ] && cp README.md "$DIST/" || true
           [ -f LICENSE ]   && cp LICENSE   "$DIST/" || true
-          tar -C dist -czf "${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}.tar.gz" \
-            "${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}"
+          tar -C dist -czf "${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}.tar.gz"             "${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}"
       # ------------------ Package (Windows) ------------------
       - name: Package artifact (Windows)
         if: matrix.platform == 'windows'
@@ -219,34 +203,33 @@ jobs:
           [ -f README.md ]      && cp README.md      "$DIST/" || true
           [ -f LICENSE ]        && cp LICENSE        "$DIST/" || true
           cd dist
-          zip -r "../${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}.zip" \
-            "${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}"
+          zip -r "../${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}.zip"             "${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}"
       - name: Upload build artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@v4
         with:
           name: ${{ env.APP_NAME }}-${{ matrix.name }}
           path: |
             ${{ env.APP_NAME }}-${{ matrix.platform }}-${{ matrix.arch }}.tar.gz
             ${{ env.APP_NAME }}-${{ matrix.platform }}-${{ matrix.arch }}.zip
             ${{ matrix.name }}.silesia.tar.md
-            ${{ matrix.name }}.silesia.tar@BWT.md
             ${{ matrix.name }}.turbobench.exe.md
           if-no-files-found: ignore
-
   release:
     name: Create GitHub Release
     needs: build
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
+    permissions:
+      contents: write
     steps:
       - name: Download all build artifacts
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v4
         with:
           path: artifacts
       - name: Flatten artifacts into a release folder
         run: |
           mkdir -p release
-          find artifacts -type f \( -name "*.tar.gz" -o -name "*.zip" \) -exec cp {} release/ \;
+          find artifacts -type f ( -name "*.tar.gz" -o -name "*.zip" ) -exec cp {} release/ ;
           ls -la release
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -266,12 +249,12 @@ jobs:
       contents: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           ref: ${{ github.event.repository.default_branch }}
       - name: Download all build artifacts
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v4
         with:
           path: artifacts
       - name: Concatenate all *.silesia.tar*.md into benchmark.md
@@ -279,8 +262,8 @@ jobs:
           {
             echo "# TurboBench Silesia Corpus x86_64 aarch64 risc-v64"
           } > benchmark.md
-          for f in $(find artifacts \( -name '*.silesia.tar*.md' -o -name '*.turbobench.exe*.md' -o -name '*.data.md' \) | sort ); do
-            platform=$(basename "$f" | sed -E 's/\.(silesia|turbobench|data)\..*$//')
+          find artifacts ( -name '*.silesia.tar*.md' -o -name '*.turbobench.exe*.md' -o -name '*.data.md' ) -print0 | sort -z | while IFS= read -r -d '' f; do
+            platform=$(basename "$f" | sed -E 's/.(silesia|turbobench|data)..*$//')
             echo "## Platform: ${platform}" >> benchmark.md
             echo "" >> benchmark.md
             cat "$f" >> benchmark.md
@@ -292,7 +275,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add benchmark.md
-          git add turbobench_/*.tbb
+          if [ -d turbobench_ ]; then git add turbobench_/*.tbb; fi
           if git diff --staged --quiet; then
             echo "No changes detected"
           else
