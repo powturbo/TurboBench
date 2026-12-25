@@ -32,7 +32,7 @@ jobs:
 #            os: ubuntu-latest
 #            cross: riscv64
           - name: macos-aarch64
-            os: macos-14
+            os: macos-26
             platform: macos
             arch: aarch64
           - name: windows-x86_64
