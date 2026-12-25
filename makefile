@@ -377,9 +377,11 @@ $(LZMAC_LIB): $(LZMAC_OBJS)
 LIBS += $(LZMAC_LIB)
 endif
 
-ifneq ($(if $(wildcard ClickHouse/.),$(if $(filter 0,$(CLIKHOUSE)),,1)),)
-PLG_FLAGS += -D_CH -IClickHouse/base -IClickHouse/base/pcg-random
-CH_SRCS := $(wildcard ClickHouse/src/Compression/MinLZ*.cpp) $(wildcard ClickHouse/src/Compression/LZ4_*.cpp) ClickHouse/src/Compression/CompressionCodecT64.cpp 
+ifneq ($(if $(wildcard ClickHouse0/.),$(if $(filter 0,$(CLIKHOUSE)),,1)),)
+PLG_FLAGS += -D_CH -IClickHouse/base 
+#-IClickHouse/base/pcg-random
+CH_SRCS := $(wildcard ClickHouse/src/Compression/MinLZ*.cpp) $(wildcard ClickHouse/src/Compression/LZ4_*.cpp) 
+#ClickHouse/src/Compression/CompressionCodecT64.cpp 
 #$(wildcard ClickHouse/src/Compression/PcoDecoder.cpp)
 #$(wildcard ClickHouse/src/IO/LZMA/*.cpp) 
 CH_OBJS := $(call obj,$(CH_SRCS))
