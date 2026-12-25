@@ -34,21 +34,71 @@ jobs:
         with:
           version: '0.17.0'
 #          version: master
-      - name: Install dependencies
+      - name: Install (Linux)
         run: |
           sudo apt-get update
           sudo apt-get install -y nasm libomp-dev golang
-      - name: Environemt
-        run: |
-          lscpu
-          gcc --version
-          clang --version || true
-          rustc --version
-          cargo --version
-          zig version
-      - name: Build
+      - name: Build (Linux)
         run: make BLOSC=0 OPENZL=0 PIVCO=0 RUST=0
 
+  macos:
+    runs-on: '${{ matrix.os }}'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest]
+        compiler: ["clang"]
+        platform: ["macos-aarch64"]
+    env:
+      CC: ${{ matrix.compiler }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: 'true'
+      - run: git submodule update --init --recursive
+      - name: Install
+        run: |
+          brew install nasm libomp llvm golang
+          echo "$(brew --prefix llvm)/bin" >> $GITHUB_PATH
+          cc -v
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: '0.17.0'
+      - name: build
+        run: make OPENZL=0 PIVCO=0 RUST=0
+
+  windows:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: ["windows-x86_64"]
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - name: Install
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            git zip make cmake rsync
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-clang
+            mingw-w64-ucrt-x86_64-libgomp
+            mingw-w64-ucrt-x86_64-llvm-openmp
+            mingw-w64-ucrt-x86_64-nasm
+            mingw-w64-ucrt-x86_64-go
+      - name: Install Zig
+        run: git submodule update --init --recursive
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: '0.17.0'
+      - name: build
+        run: make OPENZL=0 PIVCO=0 RUST=0
+ 
+#LINUX
  #     - name: Checkout silesia.tar
  #       uses: actions/checkout@v7
  #       with:
@@ -154,31 +204,20 @@ jobs:
 #          ./turbobench blaris/bench/data/* -U -eMICRO -aMICRO -V0
 #          cat data@MICRO.tbb
 
-  macos:
-    runs-on: '${{ matrix.os }}'
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-latest]
-        compiler: ["clang"]
-        platform: ["macos-aarch64"]
-    env:
-      CC: ${{ matrix.compiler }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          submodules: 'true'
-      - run: git submodule update --init --recursive
-      - name: Install
-        run: |
-          brew install nasm libomp llvm golang
-          echo "$(brew --prefix llvm)/bin" >> $GITHUB_PATH
-          cc -v
-      - uses: mlugg/setup-zig@v2
-        with:
-          version: '0.17.0'
-      - name: build
-        run: make OPENZL=0 PIVCO=0 RUST=0
+
+
+
+#     - name: Benchmark
+#        run: |
+#          ./turbobench turbobench.exe -U -eFAST -aFAST
+#      - name: Upload .tbb results
+#        uses: actions/upload-artifact@v4
+#        with:
+#          name: tbb-${{ matrix.platform }}
+#          path: '*.tbb'
+#          if-no-files-found: error
+
+# MACOS
 #      - name: Checkout silesia.tar
 #        uses: actions/checkout@v7
 #        with:
@@ -193,55 +232,6 @@ jobs:
 #        run: |
 #          gunzip corpus/Silesia-Corpus/silesia.tar.gz
 #          ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -aFAST -eFAST -U 
-#      - name: Upload .tbb results
-#        uses: actions/upload-artifact@v4
-#        with:
-#          name: tbb-${{ matrix.platform }}
-#          path: '*.tbb'
-#          if-no-files-found: error
-
-  windows:
-    runs-on: windows-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        platform: ["windows-x86_64"]
-    defaults:
-      run:
-        shell: msys2 {0}
-    steps:
-      - name: Set git to use LF
-        run: |
-          git config --global core.autocrlf false
-          git config --global core.eol lf
-        shell: bash
-      - uses: actions/checkout@v7
-        with:
-          submodules: 'true'
-      - name: Install
-        uses: msys2/setup-msys2@v2
-        with:
-          msystem: UCRT64
-          update: true
-          install: >-
-            git zip make cmake rsync
-            mingw-w64-ucrt-x86_64-gcc
-            mingw-w64-ucrt-x86_64-clang
-            mingw-w64-ucrt-x86_64-libgomp
-            mingw-w64-ucrt-x86_64-llvm-openmp
-            mingw-w64-ucrt-x86_64-nasm
-            mingw-w64-ucrt-x86_64-go
-      - name: Install Zig
-        run: git submodule update --init --recursive
-      - uses: mlugg/setup-zig@v2
-        with:
-          version: '0.17.0'
-      - name: build
-        run: make OPENZL=0 PIVCO=0 RUST=0
- 
-#     - name: Benchmark
-#        run: |
-#          ./turbobench turbobench.exe -U -eFAST -aFAST
 #      - name: Upload .tbb results
 #        uses: actions/upload-artifact@v4
 #        with:

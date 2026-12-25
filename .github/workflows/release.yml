@@ -108,14 +108,14 @@ jobs:
           ./turbobench silesia.tar.tbb -p4
           mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar.md"
           cp silesia.tar.tbb turbobench_/${{ matrix.name }}.silesia.tar.tbb 2>/dev/null || true
-          if [ '${{ matrix.arch }}' = 'x86_64' ]; then
-            cp turbobench_/${{ matrix.name }}.silesia.tar@BWT.tbb" . 2>/dev/null || true
-            ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -eBWT -aBWT -E
-            ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -U -ebwtsatan,7b68m,8b68m,9b68m -b68m -aBWT -E
-            ./turbobench silesia.tar@BWT.tbb -p4
-            mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar@BWT.md"
-            cp silesia.tar@BWT.tbb turbobench_/${{ matrix.name }}.silesia.tar@BWT.tbb
-          fi
+#          if [ '${{ matrix.arch }}' = 'x86_64' ]; then
+#            cp turbobench_/${{ matrix.name }}.silesia.tar@BWT.tbb" . 2>/dev/null || true
+#            ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -eBWT -aBWT -E
+#            ./turbobench corpus/Silesia-Corpus/silesia.tar -V0 -U -ebwtsatan,7b68m,8b68m,9b68m -b68m -aBWT -E
+#            ./turbobench silesia.tar@BWT.tbb -p4
+#            mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar@BWT.md"
+#            cp silesia.tar@BWT.tbb turbobench_/${{ matrix.name }}.silesia.tar@BWT.tbb
+#          fi
           ls -la *.md
           ls -la *.tbb
 
@@ -144,9 +144,11 @@ jobs:
           gunzip corpus/Silesia-Corpus/silesia.tar.gz
           cp turbobench_/${{ matrix.name }}.silesia.tar.tbb" . 2>/dev/null || true
           ./turbobench corpus/Silesia-Corpus/silesia.tar -U -V0 -E
-          cp silesia.tar.tbb turbobench_/${{ matrix.name }}.silesia.tar.tbb" 2>/dev/null || true
           ./turbobench silesia.tar.tbb -p4
+          ls -l *silesia.tar*
           mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar.md"
+          cp silesia.tar.tbb turbobench_/${{ matrix.name }}.silesia.tar.tbb" 2>/dev/null || true
+
       # ------------------ Windows (MSYS2) ------------------
       - name: Set git to use LF
         if: matrix.platform == 'windows'
@@ -180,8 +182,9 @@ jobs:
           cp turbobench_/${{ matrix.name }}.turbobench.exe.tbb" . 2>/dev/null || true
           ./turbobench turbobench.exe -eFAST -V0
           ./turbobench turbobench.exe.tbb -p4
-          cp turbobench.exe.tbb turbobench_/${{ matrix.name }}.turbobench.exe.tbb" 2>/dev/null || true
           mv -f turbobench.exe.md "${{ matrix.name }}.turbobench.exe.md"
+          cp turbobench.exe.tbb turbobench_/${{ matrix.name }}.turbobench.exe.tbb" 2>/dev/null || true
+
       # ------------------ Package (Linux / macOS) ------------------
       - name: Package artifact (Linux/macOS)
         if: matrix.platform != 'windows'
@@ -229,9 +232,7 @@ jobs:
             ${{ matrix.name }}.silesia.tar@BWT.md
             ${{ matrix.name }}.turbobench.exe.md
           if-no-files-found: ignore
-  # ------------------------------------------------------------------
-  # The release + benchmark jobs stay exactly the same
-  # ------------------------------------------------------------------
+
   release:
     name: Create GitHub Release
     needs: build
