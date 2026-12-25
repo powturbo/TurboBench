@@ -24,13 +24,13 @@ jobs:
             os: ubuntu-24.04-arm
             platform: linux
             arch: aarch64
-          # GitHub has no riscv64 hosted runner. Cross-compile here, or
-          # self-host one:  os: [self-hosted, linux, riscv64]
+          # GitHub has no riscv64 hosted runner. RISE / Cross-compile / self-host one:  os: [self-hosted, linux, riscv64]
           - name: linux-riscv64
-            os: ubuntu-latest
+            os: ubuntu-24.04-riscv
             platform: linux
             arch: riscv64
-            cross: riscv64
+#            os: ubuntu-latest
+#            cross: riscv64
           - name: macos-aarch64
             os: macos-14
             platform: macos
@@ -46,7 +46,7 @@ jobs:
       CXX: ${{ matrix.compiler == 'clang' && 'clang++' || 'g++' }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: recursive
       - name: Install Rust
@@ -86,7 +86,7 @@ jobs:
           fi
       - name: silesia.tar (Linux)
         if: matrix.platform == 'linux'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: DataCompression/corpus-collection
           ref: main
@@ -118,7 +118,7 @@ jobs:
         run: make
       - name: silesia.tar (macOS)
         if: matrix.platform == 'macos'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: DataCompression/corpus-collection
           ref: main
@@ -249,7 +249,7 @@ jobs:
       contents: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           ref: ${{ github.event.repository.default_branch }}
