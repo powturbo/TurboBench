@@ -2372,8 +2372,8 @@ plugs_t plugs[] = {
   { P_ZSTD,          "zstd",          _ZSTD,      "zstd",                 "zstd",                            "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,-1,-2,-3,-4,-5,-6,-7,-8,-9,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/d#" },
   { P_ZXC,           "zxc",           _ZXC,       "zxc",                  "zxc",                             "1,2,3,4,5,6,7/e#d#B#" },
   { P_ZPAQ,          "zpaq",          _ZPAQ,      "zpaq",                 "libzpaq",                         "0,1,2,3,4,5" },
-  { P_MCPY,          "imemcpy",       _MEMCPY,    "inline memcpy",        "inline memcpy",                   "" },
-  { P_LMCPY,         "memcpy",        _MEMCPY,    "library memcpy",       "library memcpy",                  "" },
+  { P_MCPY,          "imemcpy",       _MEMCPY,    "EC",                   "inline memcpy",                   "" },
+  { P_LMCPY,         "memcpy",        _MEMCPY,    "EC",                   "library memcpy",                  "" },
 
   { P_AOM,           "AOM",           _AOM,       "aom_dsp",              "AV1 Entropy coder",               "" },
   { P_DAALA,         "Daala",         _DAALA,     "daala",                "DAALA Entropy Coder",             "" },
