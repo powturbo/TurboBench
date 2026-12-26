@@ -594,7 +594,7 @@ uint64_t getfiletime(char *s) {
   return (uint64_t)((ft.QuadPart - EPOCH_DIFF_100NS) / 10000000ULL);
     #else
   struct stat st; 
-  if (stat(s, &st) != 0) return UINT64_MAX; /* errno is set */  /* stat() follows symlinks. Use lstat() if you want the link itself. */
+  if(stat(s, &st)) return UINT64_MAX; /* errno is set */  /* stat() follows symlinks. Use lstat() if you want the link itself. */
   return (uint64_t)st.st_mtime; /* Linux/macOS: seconds since Unix epoch */
     #endif
 }
