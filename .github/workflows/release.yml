@@ -47,6 +47,16 @@ jobs:
         uses: actions/checkout@v7
         with:
           submodules: recursive
+      - name: Restore timestamps
+        run: |
+          git submodule foreach --recursive '
+          # Timestamp of the commit this submodule is currently checked out to
+          time=$(git log -1 --format=%at)
+          if [ -n "$time" ]; then
+            touch -d "@$time" .
+          fi
+          '   
+          touch -d "$(git log -1 --format=%ai -- turbobench_/benchmark.md)" turbobench_/benchmark.md
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
