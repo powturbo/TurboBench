@@ -45,7 +45,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-        with:
+        with: 
+          fetch-depth: 0         
           submodules: recursive
       - name: Restore timestamps
         shell: bash
@@ -56,11 +57,13 @@ jobs:
             touch -d "@$time" .
           fi
           '   
-          f=turbobench_/benchmark.md
-          ts=$(git log -1 --format=%ct -- "$f")
-          [ -n "$ts" ] || { echo "::error::No commit found for $f"; exit 1; }
-          touch -d "@$ts" "$f"
-          ls -l "$f"
+          ts=$(git log -1 --format=%cI -- turbobench_/benchmark.md)
+          if [ -n "$ts" ]; then
+            touch -d "$ts" -- turbobench_/benchmark.md
+          else
+            echo "::warning::no commit found for turbobench_/benchmark.md"
+          fi
+          ls -l turbobench_/benchmark.md
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
