@@ -76,6 +76,10 @@ jobs:
       run:
         shell: msys2 {0}
     steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: 'true'
+      - run: git submodule update --init --recursive
       - name: Install
         uses: msys2/setup-msys2@v2
         with:
@@ -91,5 +95,4 @@ jobs:
             mingw-w64-ucrt-x86_64-go
       - name: build
         run: make OPENZL=0 PIVCO=0 RUST=0
- 
 
