@@ -278,6 +278,5 @@ jobs:
             git commit -m "Update benchmark.md from build ${{ github.ref_name || github.sha }}"
             git push
           fi
-
 #         if [ '${{ matrix.cross }}' = 'riscv64' ]; then
 

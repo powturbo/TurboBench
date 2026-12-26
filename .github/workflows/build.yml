@@ -38,6 +38,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y nasm libomp-dev golang
+          ls -l
       - name: Build (Linux)
         run: make BLOSC=0 OPENZL=0 PIVCO=0 RUST=0
 
