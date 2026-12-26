@@ -52,14 +52,14 @@ jobs:
         shell: bash
         run: |
           git submodule foreach --recursive '
-          time=$(git log -1 --format=%at)
-          if [ -n "$time" ]; then
-            touch -d "@$time" .
-          fi
-          '   
-          ts=$(git log -1 --format=%cI -- turbobench_/benchmark.md)
+          ts=$(git log -1 --format=%cd --date=format-local:%Y%m%d%H%M.%S)
           if [ -n "$ts" ]; then
-            touch -d "$ts" -- turbobench_/benchmark.md
+            touch -t "$ts" .
+          fi
+          '
+          ts=$(git log -1 --format=%cd --date=format-local:%Y%m%d%H%M.%S -- turbobench_/benchmark.md)
+          if [ -n "$ts" ]; then
+            touch -t "$ts" -- turbobench_/benchmark.md
           else
             echo "::warning::no commit found for turbobench_/benchmark.md"
           fi
