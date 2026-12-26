@@ -1,6 +1,5 @@
 name: Build & Release
-# Quoted: unquoted `on:` parses as boolean true in YAML 1.1
-"on":
+on:
   push:
     tags: ['v*']
   pull_request:
