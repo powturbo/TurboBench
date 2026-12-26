@@ -217,17 +217,15 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
-    permissions:
-      contents: write
     steps:
       - name: Download all build artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v6
         with:
           path: artifacts
       - name: Flatten artifacts into a release folder
         run: |
           mkdir -p release
-          find artifacts -type f ( -name "*.tar.gz" -o -name "*.zip" ) -exec cp {} release/ ;
+          find artifacts -type f \( -name "*.tar.gz" -o -name "*.zip" \) -exec cp {} release/ \;
           ls -la release
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -252,7 +250,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           ref: ${{ github.event.repository.default_branch }}
       - name: Download all build artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v6
         with:
           path: artifacts
       - name: Concatenate all *.silesia.tar*.md into benchmark.md
@@ -260,8 +258,8 @@ jobs:
           {
             echo "# TurboBench Silesia Corpus x86_64 aarch64 risc-v64"
           } > benchmark.md
-          find artifacts ( -name '*.silesia.tar*.md' -o -name '*.turbobench.exe*.md' -o -name '*.data.md' ) -print0 | sort -z | while IFS= read -r -d '' f; do
-            platform=$(basename "$f" | sed -E 's/.(silesia|turbobench|data)..*$//')
+          for f in $(find artifacts \( -name '*.silesia.tar*.md' -o -name '*.turbobench.exe*.md' -o -name '*.data.md' \) | sort ); do
+            platform=$(basename "$f" | sed -E 's/\.(silesia|turbobench|data)\..*$//')
             echo "## Platform: ${platform}" >> benchmark.md
             echo "" >> benchmark.md
             cat "$f" >> benchmark.md
@@ -273,7 +271,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add benchmark.md
-          if [ -d turbobench_ ]; then git add turbobench_/*.tbb; fi
+          git add turbobench_/*.tbb
           if git diff --staged --quiet; then
             echo "No changes detected"
           else
