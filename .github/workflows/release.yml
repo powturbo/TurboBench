@@ -48,6 +48,7 @@ jobs:
         with:
           submodules: recursive
       - name: Restore timestamps
+        shell: bash
         run: |
           git submodule foreach --recursive '
           # Timestamp of the commit this submodule is currently checked out to
@@ -56,9 +57,12 @@ jobs:
             touch -d "@$time" .
           fi
           '   
-          touch -d "$(git log -1 --format=%ai -- turbobench_/benchmark.md)" turbobench_/benchmark.md
-          ls -l
-          ls -l turbobench_
+#          touch -d "$(git log -1 --format=%ai -- turbobench_/benchmark.md)" turbobench_/benchmark.md
+          f=turbobench_/benchmark.md
+          ts=$(git log -1 --format=%ct -- "$f")
+          [ -n "$ts" ] || { echo "::error::No commit found for $f"; exit 1; }
+          touch -d "@$ts" "$f"
+          ls -l "$f"
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
