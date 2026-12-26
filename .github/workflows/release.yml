@@ -57,6 +57,8 @@ jobs:
           fi
           '   
           touch -d "$(git log -1 --format=%ai -- turbobench_/benchmark.md)" turbobench_/benchmark.md
+          ls -l
+          ls -l turbobench_
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
