@@ -51,13 +51,11 @@ jobs:
         shell: bash
         run: |
           git submodule foreach --recursive '
-          # Timestamp of the commit this submodule is currently checked out to
           time=$(git log -1 --format=%at)
           if [ -n "$time" ]; then
             touch -d "@$time" .
           fi
           '   
-#          touch -d "$(git log -1 --format=%ai -- turbobench_/benchmark.md)" turbobench_/benchmark.md
           f=turbobench_/benchmark.md
           ts=$(git log -1 --format=%ct -- "$f")
           [ -n "$ts" ] || { echo "::error::No commit found for $f"; exit 1; }
