@@ -2554,7 +2554,7 @@ int main(int argc, char* argv[]) {
   if(beb) { bebuild(&argvx[optind], argc-optind, recurse, beb, filenmax, delim); exit(0); }
   BEINI;
                                                                                                           if(verbose > 5) printf("Process files\n");fflush(stdout);
-  uint64_t benchtm = getfiletime("turbobench_/benchmark.md");                                             if(verbose > 5) { if(benchtm == UINT64_MAX) printf("benchtm error"); printf("benchtm=%llu\n", benchtm);fflush(stdout);}
+  uint64_t benchtm = getfiletime("turbobench_/benchmark.md");                                             if(verbose > 1) { if(benchtm == UINT64_MAX) printf("benchtm error"); printf("benchtm=%llu\n", benchtm);fflush(stdout);}
   unsigned long long totinlen = 0;
   int       krep;
   plug_t   *p;
@@ -2567,8 +2567,9 @@ int main(int argc, char* argv[]) {
     for(p = plug; p < plug+k; p++) {
       plug_t   *g = &plugt[p - plug];
       if(xbenchupd) {
-        uint64_t codectm = getfiletime(p->dir);                                                           /*if(p->dir[0] && codectm == UINT64_MAX) printf("codetm '%s' error", p->dir);*/ if(verbose > 1) printf("codectm:%s=%llu '%s'", p->dir, codectm, p->s); 
-        if(codectm < benchtm) { g->err = 2;                                                               /*if(verbose > 1)*/ printf("%s not updated\n", p->s); 
+        uint64_t codectm = getfiletime(p->dir);                                                           /*if(p->dir[0] && codectm == UINT64_MAX) printf("codetm '%s' error", p->dir);*/ 
+                                                                                                           if(verbose > 1) printf("codectm:%s=%lld '%s'", p->dir, codectm - benchtm, p->s); 
+        if(codectm <= benchtm) { g->err = 2;                                                               if(verbose > 1) printf("%s not updated\n", p->s); 
           continue; 
         }  
       }
