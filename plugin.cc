@@ -2225,7 +2225,7 @@ plugs_t plugs[] = {
   { P_AOCL_ZLIB,     "aocl-zlib",     _AOCL,      "aocl-compression",     "AMD aocl-compression zlib",       "1,2,3,4,5,6,7,8,9" },
   { P_AOCL_ZSTD,     "aocl-zstd",     _AOCL,      "aocl-compression",     "AMD aocl-compression zstd",       "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,-1,-2,-3,-4,-5,-6,-7,-8,-9,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/d#" },
   { P_AXZ,           "axz",           _AXZ,       "axz",                  "axz",                             "1,2,3,4,5/t#" },
-  { P_BCM,           "bcm",           _BCM,       "bcm",                  "bcm / bwt",                       "" },
+  { P_BCM,           "bcm",           _BCM,       "turbobench_/bcm",      "bcm / bwt",                       "" },
   { P_BLARIS,        "blaris",        _BLARIS,    "blaris",               "blaris",                          "1,2,3,4,5,6,7,8,9" },
   { P_BLAZE,         "blaze",         _BLAZE,     "Blaze",                "blaze",                           "" },
   { P_BPC,           "bpc",           _BPC,       "",                     "bit plane compression",           "" },
