@@ -216,11 +216,37 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Flatten artifacts into a release folder
+        run: |
+          mkdir -p release
+          find artifacts -type f ( -name "*.tar.gz" -o -name "*.zip" ) -exec cp {} release/ ;
+          ls -la release
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*
+          draft: false
+          prerelease: false
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  update-benchmark-md:
+    name: Concatenate silesia results into benchmark.md
+    needs: build
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          fetch-depth: 0
+          ref: ${{ github.event.repository.default_branch }}
       - name: Download all build artifacts
         uses: actions/download-artifact@v4
         with:
@@ -232,21 +258,28 @@ jobs:
           ls -la turbobench_/ || true
       - name: Concatenate all *.silesia.tar*.md into benchmark.md
         run: |
-          { echo "# TurboBench Silesia Corpus x86_64 aarch64 risc-v64"; } > benchmark.md
-          find artifacts \( -name '*.silesia.tar*.md' -o -name '*.turbobench.exe*.md' -o -name '*.data.md' \) | sort | while IFS= read -r f; do
-            platform=$(basename "$f" | sed -E 's/\.(silesia|turbobench|data)\..*$//')
-            echo "## Platform: ${platform}" >> benchmark.md; echo "" >> benchmark.md; cat "$f" >> benchmark.md
+          {
+            echo "# TurboBench Silesia Corpus x86_64 aarch64 risc-v64"
+          } > benchmark.md
+          find artifacts ( -name '*.silesia.tar*.md' -o -name '*.turbobench.exe*.md' -o -name '*.data.md' ) -print0 | sort -z | while IFS= read -r -d '' f; do
+            platform=$(basename "$f" | sed -E 's/.(silesia|turbobench|data)..*$//')
+            echo "## Platform: ${platform}" >> benchmark.md
+            echo "" >> benchmark.md
+            cat "$f" >> benchmark.md
           done
-          head -n 40 benchmark.md; wc -l benchmark.md
-      - name: Commit and push benchmark.md and .tbb files
+          head -n 40 benchmark.md
+          wc -l benchmark.md
+      - name: Commit and push benchmark.md
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch master || git checkout master
-          git pull --rebase origin master || true
           git add benchmark.md
           git add turbobench_/*.tbb 2>/dev/null || true
-          if git diff --staged --quiet; then echo "No changes detected";
-          else git commit -m "Update from build ${{ github.ref_name || github.sha }}"
-               git push origin master;
+          if [ -d turbobench_ ]; then git add turbobench_/*.tbb; fi
+          if git diff --staged --quiet; then
+            echo "No changes detected"
+          else
+            git commit -m "Update benchmark.md from build ${{ github.ref_name || github.sha }}"
+            git push
           fi
+
