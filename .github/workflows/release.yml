@@ -116,7 +116,7 @@ jobs:
           gunzip corpus/Silesia-Corpus/silesia.tar.gz
           cp turbobench_/${{ matrix.name }}.silesia.tar.tbb silesia.tar.tbb 2>/dev/null || true
           if [ '${{ matrix.os }}' = 'ubuntu-24.04-riscv' ]; then
-            ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eTURBO -i1,3 -v2
+            ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eTURBO -i1,3 -v2 -E
           else
             cp turbobench_/${{ matrix.name }}.silesia.tar@FAST.tbb silesia.tar@FAST.tbb 2>/dev/null || true
             ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eFAST -i1,3 -E -v2
@@ -128,8 +128,8 @@ jobs:
 
           if [ '${{ matrix.name }}' = 'linux-x86_64' ]; then
             cp turbobench_/${{ matrix.name }}.silesia.tar@BWT.tbb silesia.tar@BWT.tbb 2>/dev/null || true
-            ./turbobench corpus/Silesia-Corpus/silesia.tar -eBWT -aBWT -v2
-            ./turbobench corpus/Silesia-Corpus/silesia.tar -U -ebwtsatan,7b68m,8b68m,9b68m -b68m -aBWT -v2
+            ./turbobench corpus/Silesia-Corpus/silesia.tar -eBWT -aBWT -v2 -E
+            ./turbobench corpus/Silesia-Corpus/silesia.tar -U -ebwtsatan,7b68m,8b68m,9b68m -b68m -aBWT -v2 -E
             ./turbobench silesia.tar@BWT.tbb -p4
             mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar@BWT.md"
             cp silesia.tar@BWT.tbb turbobench_/${{ matrix.name }}.silesia.tar@BWT.tbb
@@ -194,98 +194,56 @@ jobs:
         shell: msys2 {0}
         run: |
           cp turbobench_/${{ matrix.name }}.turbobench.exe.tbb turbobench.exe.tbb 2>/dev/null || true
-          ./turbobench turbobench.exe -eFAST -V0
+          ./turbobench turbobench.exe -eFAST -V0 -E
           ./turbobench turbobench.exe.tbb -p4
           mv -f turbobench.exe.md "${{ matrix.name }}.turbobench.exe.md"
           cp turbobench.exe.tbb turbobench_/${{ matrix.name }}.turbobench.exe.tbb 2>/dev/null || true
-      # ------------------ Package (Linux / macOS) ------------------
-      - name: Package artifact (Linux/macOS)
-        if: matrix.platform != 'windows'
-        shell: bash
-        run: |
-          set -e
-          DIST="dist/${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}"
-          mkdir -p "$DIST"
-          if [ -f "${APP_NAME}" ]; then
-            cp "${APP_NAME}" "$DIST/"
-          else
-            find . -maxdepth 1 -type f -perm -u+x -iname "${APP_NAME}*" -exec cp {} "$DIST/" ;
-          fi
-          [ -f README.md ] && cp README.md "$DIST/" || true
-          [ -f LICENSE ]   && cp LICENSE   "$DIST/" || true
-          tar -C dist -czf "${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}.tar.gz"             "${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}"
-      # ------------------ Package (Windows) ------------------
-      - name: Package artifact (Windows)
-        if: matrix.platform == 'windows'
-        shell: msys2 {0}
-        run: |
-          set -e
-          DIST="dist/${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}"
-          mkdir -p "$DIST"
-          if [ -f "${APP_NAME}.exe" ]; then
-            cp "${APP_NAME}.exe" "$DIST/"
-          elif [ -f "${APP_NAME}" ]; then
-            cp "${APP_NAME}" "$DIST/${APP_NAME}.exe"
-          fi
-          [ -f turbobench.ini ] && cp turbobench.ini "$DIST/" || true
-          [ -f README.md ]      && cp README.md      "$DIST/" || true
-          [ -f LICENSE ]        && cp LICENSE        "$DIST/" || true
-          cd dist
-          zip -r "../${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}.zip"             "${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}"
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ env.APP_NAME }}-${{ matrix.name }}
-          path: |
-            ${{ env.APP_NAME }}-${{ matrix.platform }}-${{ matrix.arch }}.tar.gz
-            ${{ env.APP_NAME }}-${{ matrix.platform }}-${{ matrix.arch }}.zip
-            ${{ matrix.name }}.silesia.tar.md
-            ${{ matrix.name }}.turbobench.exe.md
-            turbobench_/${{ matrix.name }}.*.tbb
-          if-no-files-found: ignore
-  release:
-    name: Create GitHub Release
-    needs: build
-    runs-on: ubuntu-latest
-    if: startsWith(github.ref, 'refs/tags/')
-    steps:
-      - name: Download all build artifacts
-        uses: actions/download-artifact@v6
-        with:
-          path: artifacts
+   release:
+  name: Create GitHub Release
+  needs: build
+  runs-on: ubuntu-latest
+  if: startsWith(github.ref, 'refs/tags/')
+  permissions:
+    contents: write            # ← NEW: allow push
 
-      - name: Restore .tbb files into turbobench_/
-        run: |
-          mkdir -p turbobench_
-          # Artifacts land as artifacts/<artifact-name>/turbobench_/*.tbb
-          find artifacts -type f -name '*.tbb' -exec cp -n {} turbobench_/ \;
-          ls -la turbobench_/ || true
+  steps:
+    # ← NEW: this is the missing step that caused exit 128
+    - name: Check out repository
+      uses: actions/checkout@v4
+      with:
+        token: ${{ secrets.GITHUB_TOKEN }}
+        fetch-depth: 0              # full history, needed for push
 
-      - name: Concatenate all *.silesia.tar*.md into benchmark.md
-        run: |
-          {
-            echo "# TurboBench Silesia Corpus x86_64 aarch64 risc-v64"
-          } > benchmark.md
-          for f in $(find artifacts \( -name '*.silesia.tar*.md' -o -name '*.turbobench.exe*.md' -o -name '*.data.md' \) | sort ); do
-            platform=$(basename "$f" | sed -E 's/\.(silesia|turbobench|data)\..*$//')
-            echo "## Platform: ${platform}" >> benchmark.md
-            echo "" >> benchmark.md
-            cat "$f" >> benchmark.md
-          done
-          head -n 40 benchmark.md
-          wc -l benchmark.md
+    - name: Download all build artifacts
+      uses: actions/download-artifact@v4
+      with:
+        path: artifacts
 
-      - name: Commit and push benchmark.md and .tbb files
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add benchmark.md
-          git add turbobench_/*.tbb 2>/dev/null || true
-          if git diff --staged --quiet; then
-            echo "No changes detected"
-          else
-            git commit -m "Update benchmark.md and .tbb from build ${{ github.ref_name || github.sha }}"
-            git push
-          fi 
-#         if [ '${{ matrix.cross }}' = 'riscv64' ]; then
+    - name: Restore .tbb files into turbobench_/
+      run: |
+        mkdir -p turbobench_
+        find artifacts -type f -name '*.tbb' -exec cp -n {} turbobench_/ \;
+        ls -la turbobench_/ || true
+
+    - name: Concatenate all *.silesia.tar*.md into benchmark.md
+      run: |
+        { echo "# TurboBench Silesia Corpus x86_64 aarch64 risc-v64"; } > benchmark.md
+        find artifacts \( -name '*.silesia.tar*.md' -o -name '*.turbobench.exe*.md' -o -name '*.data.md' \) | sort | while IFS= read -r f; do
+          platform=$(basename "$f" | sed -E 's/\.(silesia|turbobench|data)\..*$//')
+          echo "## Platform: ${platform}" >> benchmark.md; echo "" >> benchmark.md; cat "$f" >> benchmark.md
+        done
+        head -n 40 benchmark.md; wc -l benchmark.md
+
+    - name: Commit and push benchmark.md and .tbb files
+      run: |
+        git config user.name  "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git switch main || git checkout main   # ← NEW: escape detached HEAD
+        git pull --rebase origin main || true
+        git add benchmark.md
+        git add turbobench_/*.tbb 2>/dev/null || true
+        if git diff --staged --quiet; then echo "No changes detected";
+        else git commit -m "Update benchmark.md and .tbb from build ${{ github.ref_name || github.sha }}"
+             git push origin main; fi          # ← NEW: explicit target
+
 
