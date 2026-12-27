@@ -86,10 +86,11 @@ jobs:
           restore_ts "turbobench_/bcm"
           restore_ts "EC"
           restore_ts "aocl-compression"
+          restore_ts "isa-l"
           if stat --version >/dev/null 2>&1; then
-            stat -c '%y  %n' -- ./turbobench_/benchmark.md ./turbobench_/bcm ./EC ./aocl-compression
+            stat -c '%y  %n' -- ./turbobench_/benchmark.md ./turbobench_/bcm ./EC ./aocl-compression ./isa-l
           else
-            stat -f '%Sm  %N' -t '%Y-%m-%d %H:%M:%S %z' -- ./turbobench_/benchmark.md ./turbobench_/bcm ./EC ./aocl-compression  # BSD/macOS
+            stat -f '%Sm  %N' -t '%Y-%m-%d %H:%M:%S %z' -- ./turbobench_/benchmark.md ./turbobench_/bcm ./EC ./aocl-compression ./isa-l # BSD/macOS
           fi
           ls -l -- turbobench_/benchmark.md
       - name: Install Rust
@@ -270,11 +271,12 @@ jobs:
         with:
           name: build-${{ matrix.name }}
           path: |
+            ${{ env.APP_NAME }}-${{ matrix.platform }}-${{ matrix.arch }}.tar.gz
+            ${{ env.APP_NAME }}-${{ matrix.platform }}-${{ matrix.arch }}.zip
             turbobench_/*.tbb
             *.md
             *.tbb
           if-no-files-found: warn
-
   release:
     name: Create GitHub Release
     needs: build
@@ -321,7 +323,7 @@ jobs:
       - name: Restore .tbb files into turbobench_/
         run: |
           mkdir -p turbobench_
-          find artifacts -type f -name '*.tbb' -exec cp -n {} turbobench_/ \;
+          find artifacts -type f -name '*.tbb' -exec cp {} turbobench_/ \;
           ls -la turbobench_/ || true
       - name: Concatenate all *.silesia.tar*.md into benchmark.md
         run: |
