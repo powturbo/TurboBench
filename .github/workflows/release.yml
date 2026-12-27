@@ -209,6 +209,7 @@ jobs:
           path: |
             turbobench_/*.tbb
             *.md
+            *.tbb
           if-no-files-found: warn
   release:
     name: Create GitHub Release
@@ -225,7 +226,7 @@ jobs:
       - name: Flatten artifacts into a release folder
         run: |
           mkdir -p release
-          find artifacts -type f ( -name "*.tar.gz" -o -name "*.zip" ) -exec cp {} release/ ;
+          find artifacts -type f \( -name "*.tar.gz" -o -name "*.zip" \) -exec cp {} release/ \;
           ls -la release
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -260,17 +261,17 @@ jobs:
           ls -la turbobench_/ || true
       - name: Concatenate all *.silesia.tar*.md into benchmark.md
         run: |
-          {
-            echo "# TurboBench Silesia Corpus x86_64 aarch64 risc-v64"
-          } > benchmark.md
-          find artifacts ( -name '*.silesia.tar*.md' -o -name '*.turbobench.exe*.md' -o -name '*.data.md' ) -print0 | sort -z | while IFS= read -r -d '' f; do
-            platform=$(basename "$f" | sed -E 's/.(silesia|turbobench|data)..*$//')
-            echo "## Platform: ${platform}" >> benchmark.md
-            echo "" >> benchmark.md
-            cat "$f" >> benchmark.md
-          done
-          head -n 40 benchmark.md
-          wc -l benchmark.md
+         {
+           echo "# TurboBench Silesia Corpus x86_64 aarch64 risc-v64"
+         } > benchmark.md
+         find artifacts \( -name '*.silesia.tar*.md' -o -name '*.turbobench.exe*.md' -o -name '*.data.md' \) -print0 | sort -z | while IFS= read -r -d '' f; do
+           platform=$(basename "$f" | sed -E 's/\.(silesia|turbobench|data)\..*$//')
+           echo "## Platform: ${platform}" >> benchmark.md
+           echo "" >> benchmark.md
+           cat "$f" >> benchmark.md
+         done
+         head -n 40 benchmark.md
+         wc -l benchmark.md
       - name: Commit and push benchmark.md
         run: |
           git config user.name  "github-actions[bot]"
