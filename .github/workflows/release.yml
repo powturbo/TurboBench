@@ -242,11 +242,11 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch main || git checkout main
-          git pull --rebase origin main || true
+          git switch master || git checkout master
+          git pull --rebase origin master || true
           git add benchmark.md
           git add turbobench_/*.tbb 2>/dev/null || true
           if git diff --staged --quiet; then echo "No changes detected";
-          else git commit -m "Update benchmark.md and .tbb from build ${{ github.ref_name || github.sha }}"
+          else git commit -m "Update from build ${{ github.ref_name || github.sha }}"
                git push origin master;
           fi
