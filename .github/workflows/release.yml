@@ -85,8 +85,12 @@ jobs:
           restore_ts "turbobench_/benchmark.md"
           restore_ts "turbobench_/bcm"
           restore_ts "EC"
-          restore_ts "aocl-compression/algos/lz4"
-          stat -c '%y  %n' -- ./turbobench_/benchmark.md ./turbobench_/bcm ./EC ./aocl-compression/algos/lz4
+          restore_ts "aocl-compression"
+          if stat --version >/dev/null 2>&1; then
+            stat -c '%y  %n' -- -- ./turbobench_/benchmark.md ./turbobench_/bcm ./EC ./aocl-compression
+          else
+            stat -f '%Sm  %N' -t '%Y-%m-%d %H:%M:%S %z' -- ./turbobench_/benchmark.md ./turbobench_/bcm ./EC ./aocl-compression  # BSD/macOS
+          fi
           ls -l -- turbobench_/benchmark.md
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
