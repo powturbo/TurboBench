@@ -48,23 +48,46 @@ jobs:
         with: 
           fetch-depth: 0         
           submodules: recursive
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: recursive
       - name: Restore timestamps
         shell: bash
         run: |
+          set -uo pipefail
+          restore_ts() {
+            local path="$1" ts
+            ts=$(git log -1 --format=%cd --date=format-local:%Y%m%d%H%M.%S -- "$path")
+            if [ -n "$ts" ]; then
+              touch -t "$ts" -- "./$path"
+              echo "restored: $path ($ts)"
+            else
+              echo "::warning::no commit found for $path"
+            fi
+          }
+          restore_ts_in_submodule() {
+            local sub="$1" rel="$2" ts
+            ts=$(git -C "./$sub" log -1 --format=%cd --date=format-local:%Y%m%d%H%M.%S -- "$rel")
+            if [ -n "$ts" ]; then
+              touch -t "$ts" -- "./$sub/$rel"
+              echo "restored: $sub/$rel ($ts)"
+            else
+              echo "::warning::no commit found for $sub/$rel"
+            fi
+          }
           git submodule foreach --recursive '
-          ts=$(git log -1 --format=%cd --date=format-local:%Y%m%d%H%M.%S)
-          if [ -n "$ts" ]; then
-            touch -t "$ts" .
-          fi
+            ts=$(git log -1 --format=%cd --date=format-local:%Y%m%d%H%M.%S)
+            if [ -n "$ts" ]; then
+              touch -t "$ts" .
+            fi
           '
-          ts=$(git log -1 --format=%cd --date=format-local:%Y%m%d%H%M.%S -- turbobench_/benchmark.md)
-          if [ -n "$ts" ]; then
-            touch -t "$ts" -- turbobench_/benchmark.md
-          else
-            echo "::warning::no commit found for turbobench_/benchmark.md"
-          fi
-          ls -l turbobench_/benchmark.md
-          ls -l
+          restore_ts "turbobench_/benchmark.md"
+          restore_ts "turbobench_/bcm"
+          restore_ts "EC"
+          restore_ts "aocl-compression/algos/lz4"
+          stat -c '%y  %n' -- ./turbobench_/benchmark.md ./turbobench_/bcm ./EC ./aocl-compression/algos/lz4
+          ls -l -- turbobench_/benchmark.md
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -202,6 +225,42 @@ jobs:
           mv -f turbobench.exe.md "${{ matrix.name }}.turbobench.exe.md"
           cp turbobench.exe.tbb turbobench_/${{ matrix.name }}.turbobench.exe.tbb 2>/dev/null || true
           rm turbobench.exe.tbb
+      # ------------------ Package (Linux / macOS) ------------------
+      - name: Package artifact (Linux/macOS)
+        if: matrix.platform != 'windows'
+        shell: bash
+        run: |
+          set -e
+          DIST="dist/${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}"
+          mkdir -p "$DIST"
+          if [ -f "${APP_NAME}" ]; then
+            cp "${APP_NAME}" "$DIST/"
+          else
+            find . -maxdepth 1 -type f -perm -u+x -iname "${APP_NAME}*" -exec cp {} "$DIST/" \;
+          fi
+          [ -f README.md ] && cp README.md "$DIST/" || true
+          [ -f LICENSE ]   && cp LICENSE   "$DIST/" || true
+          tar -C dist -czf "${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}.tar.gz" \
+            "${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}"
+      # ------------------ Package (Windows) ------------------
+      - name: Package artifact (Windows)
+        if: matrix.platform == 'windows'
+        shell: msys2 {0}
+        run: |
+          set -e
+          DIST="dist/${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}"
+          mkdir -p "$DIST"
+          if [ -f "${APP_NAME}.exe" ]; then
+            cp "${APP_NAME}.exe" "$DIST/"
+          elif [ -f "${APP_NAME}" ]; then
+            cp "${APP_NAME}" "$DIST/${APP_NAME}.exe"
+          fi
+          [ -f turbobench.ini ] && cp turbobench.ini "$DIST/" || true
+          [ -f README.md ]      && cp README.md      "$DIST/" || true
+          [ -f LICENSE ]        && cp LICENSE        "$DIST/" || true
+          cd dist
+          zip -r "../${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}.zip" \
+            "${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}"
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -211,6 +270,7 @@ jobs:
             *.md
             *.tbb
           if-no-files-found: warn
+
   release:
     name: Create GitHub Release
     needs: build
