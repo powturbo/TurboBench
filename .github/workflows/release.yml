@@ -273,9 +273,8 @@ jobs:
           path: |
             ${{ env.APP_NAME }}-${{ matrix.platform }}-${{ matrix.arch }}.tar.gz
             ${{ env.APP_NAME }}-${{ matrix.platform }}-${{ matrix.arch }}.zip
-            turbobench_/*.tbb
+            turbobench_/${{ matrix.name }}.*.tbb
             *.md
-            *.tbb
           if-no-files-found: warn
   release:
     name: Create GitHub Release
@@ -323,8 +322,13 @@ jobs:
       - name: Restore .tbb files into turbobench_/
         run: |
           mkdir -p turbobench_
-          find artifacts -type f -name '*.tbb' -exec cp {} turbobench_/ \;
-          ls -la turbobench_/ || true
+          # Take each platform's .tbb only from that platform's own artifact.
+          for dir in artifacts/build-*/; do
+            name=$(basename "$dir")
+            name=${name#build-}
+            find "$dir" -type f -name "${name}.*.tbb" -exec cp -v {} turbobench_/ \;
+          done
+          git status --short -- turbobench_
       - name: Concatenate all *.silesia.tar*.md into benchmark.md
         run: |
          {
