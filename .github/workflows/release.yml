@@ -248,5 +248,5 @@ jobs:
           git add turbobench_/*.tbb 2>/dev/null || true
           if git diff --staged --quiet; then echo "No changes detected";
           else git commit -m "Update benchmark.md and .tbb from build ${{ github.ref_name || github.sha }}"
-               git push origin main;
+               git push origin master;
           fi
