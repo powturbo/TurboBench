@@ -87,7 +87,7 @@ jobs:
           restore_ts "EC"
           restore_ts "aocl-compression"
           if stat --version >/dev/null 2>&1; then
-            stat -c '%y  %n' -- -- ./turbobench_/benchmark.md ./turbobench_/bcm ./EC ./aocl-compression
+            stat -c '%y  %n' -- ./turbobench_/benchmark.md ./turbobench_/bcm ./EC ./aocl-compression
           else
             stat -f '%Sm  %N' -t '%Y-%m-%d %H:%M:%S %z' -- ./turbobench_/benchmark.md ./turbobench_/bcm ./EC ./aocl-compression  # BSD/macOS
           fi
