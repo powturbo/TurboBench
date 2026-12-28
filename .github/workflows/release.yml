@@ -230,7 +230,7 @@ jobs:
         shell: msys2 {0}
         run: make STATIC=1 PHAZ=0
       - name: Benchmark (Windows)
-        if: matrix.platform == 'windows'
+        if: matrix.platform == 'windows-x86_64'
         shell: msys2 {0}
         run: |
           cp turbobench_/${{ matrix.name }}.turbobench.exe.tbb turbobench.exe.tbb 2>/dev/null || true
