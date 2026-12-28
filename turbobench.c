@@ -2567,11 +2567,10 @@ int main(int argc, char* argv[]) {
     for(p = plug; p < plug+k; p++) {
       plug_t   *g = &plugt[p - plug];
       if(xbenchupd) {
-        time_t codectm = getfiletime(p->dir);                                                           /*if(p->dir[0] && codectm == UINT64_MAX) printf("codetm '%s' error", p->dir);*/ 
-                                                                                                           if(verbose > 1) printf("codectm:%lld tm='%s' ['%s','%s'] ", codectm - benchtm, ctime(&codectm), p->s, p->dir); 
-        if(codectm <= benchtm) { g->err = 2;                                                               if(verbose > 1) printf("%s no test\n", p->s); 
+        time_t codectm = getfiletime(p->dir);                                                             if(verbose > 1) printf("codectm:%lld ['%s','%s'] %s tm=%s", codectm - benchtm, p->s, p->dir, codectm <= benchtm?"No Run":"Run", ctime(&codectm)); 
+        if(codectm <= benchtm) { g->err = 2;                                                               
           continue; 
-        }  
+        }                                                                    
       }
       totinlen = 0; g->len = g->tck = g->tdk = g->memc = g->memd = g->stkc = g->stkd = g->rank = 0;
       BEFILE;
