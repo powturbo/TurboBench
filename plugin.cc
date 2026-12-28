@@ -2266,7 +2266,7 @@ plugs_t plugs[] = {
   { P_HEATSHRINK,    "heatshrink",    _HEATSHRINK,"heatshrink",           "heatshrink",                      "0,1,2,3,4" },
   { P_IC,            "ic",            _TURBOPFOR, "../ic",                "TurboPFor",                       "3,4,5,6,7,8,9,10,11" },
   { P_IGUANA,        "iguana",        _IGUANA,    "iguana",               "iguana",                          "" },
-  { P_ISA_L,         "igzip",         _ISA_L,     "isa-l/igzip",          "igzip",                           "0,1,2,3" },
+  { P_ISA_L,         "igzip",         _ISA_L,     "isa-l",                "igzip",                           "0,1,2,3" },
   { P_KANZI,         "kanzi",         _KANZI,     "kanzi-cpp",            "kanzi",                           "0,1,2,3,4,5,6,7,8,9,10/t#" },
   { P_KITTENRED,     "kittenred",     _KITTENRED, "KittenRed",            "kittenred",                       "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22" },
   { P_LIB,           "sdefl",         _LIB,       "lib",                  "lib:sdefl/sinfl",                 "0,1,2,3,4,6,7,8" },
