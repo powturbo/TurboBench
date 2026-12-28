@@ -206,13 +206,13 @@ jobs:
           rm silesia.tar.tbb
       # ------------------ Windows (MSYS2) ------------------
       - name: Set git to use LF
-        if: matrix.platform == 'windows'
+        if: matrix.platform == 'windows-x86_64'
         run: |
           git config --global core.autocrlf false
           git config --global core.eol lf
         shell: bash
       - name: Install (Windows)
-        if: matrix.platform == 'windows'
+        if: matrix.platform == 'windows-x86_64'
         uses: msys2/setup-msys2@v2
         with:
           msystem: ${{ matrix.msystem }}
@@ -226,7 +226,7 @@ jobs:
             mingw-w64-ucrt-x86_64-nasm
             mingw-w64-ucrt-x86_64-go
       - name: Build (Windows)
-        if: matrix.platform == 'windows'
+        if: matrix.platform == 'windows-x86_64'
         shell: msys2 {0}
         run: make STATIC=1 PHAZ=0
       - name: Benchmark (Windows)
@@ -240,7 +240,7 @@ jobs:
           cp turbobench.exe.tbb turbobench_/${{ matrix.name }}.turbobench.exe.tbb 2>/dev/null || true
       # ------------------ Package (Linux / macOS) ------------------
       - name: Package artifact (Linux/macOS)
-        if: matrix.platform != 'windows'
+        if: matrix.platform != 'windows-x86_64'
         shell: bash
         run: |
           set -e
@@ -257,7 +257,7 @@ jobs:
             "${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}"
       # ------------------ Package (Windows) ------------------
       - name: Package artifact (Windows)
-        if: matrix.platform == 'windows'
+        if: matrix.platform == 'windows-x86_64'
         shell: msys2 {0}
         run: |
           set -e
