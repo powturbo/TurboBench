@@ -1002,7 +1002,7 @@ $(SZSTD_CAPI_BUILD)/Cargo.toml: $(SZSTD_SRCS)
 SZSTD_CAPI_CARGO = $(SZSTD_CAPI_BUILD)/Cargo.toml
 endif
 
-ifneq ($(wildcard ultrazip0/.),)
+ifneq ($(wildcard ultrazip/.),)
   RUST_FEATURES += ultrazip
   PLG_FLAGS += -D_ULTRAZIP
 endif
@@ -1029,9 +1029,9 @@ $(RUST_MANIFEST): $(RUST_DIR)/Cargo.toml | $(PCO_C_BUILD)/Cargo.toml $(SZSTD_CAP
 		-e 's|path\s*=\s*"\.\./turbobench_/orz-ffi"|path = "$(abspath turbobench_/orz-ffi)"|' \
 		-e 's|path\s*=\s*"\.\./pcodec/pco_c"|path = "$(abspath $(PCO_C_BUILD))"|' \
 		-e 's|path\s*=\s*"\.\./pulsar-best"|path = "$(abspath pulsar-best)"|' \
+		-e 's|path\s*=\s*"\.\./turbobench_/ultrazip-ffi"|path = "$(abspath turbobench_/ultrazip-ffi)"|' \
 		-e 's|path\s*=\s*"\.\./zlib-rs/libz-rs-sys"|path = "$(abspath zlib-rs/libz-rs-sys)"|' $@
 
-#		-e 's|path\s*=\s*"\.\./turbobench_/ultrazip-ffi"|path = "$(abspath turbobench_/ultrazip-ffi)"|' \
 #		-e 's|path\s*=\s*"\.\./turbobench_/simdlz"|path = "$(abspath turbobench_/simdlz)"|' \
 #		-e 's|path\s*=\s*"\.\./structured-zstd/c-api"|path = "$(abspath $(SZSTD_CAPI_BUILD))"|' 
 
