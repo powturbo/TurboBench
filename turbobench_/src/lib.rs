@@ -25,8 +25,8 @@ pub use orz_ffi;
 //#[cfg(feature = "simdlz")]
 //pub use simdlz;
 
-#[cfg(feature = "ultrazip")]
-pub use ultrazip_ffi;
+//#[cfg(feature = "ultrazip")]
+//pub use ultrazip_ffi;
 
 #[cfg(feature = "zlib-rs")]
 pub use libz_rs_sys;
