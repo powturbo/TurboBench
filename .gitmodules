@@ -222,3 +222,6 @@
 [submodule "fluidcompressor"]
 	path = fluidcompressor
 	url = https://github.com/devkancheti4-design/fluidcompressor
+[submodule "ultrazip"]
+	path = ultrazip
+	url = https://gitlab.com/ultrazip/ultrazip.git
