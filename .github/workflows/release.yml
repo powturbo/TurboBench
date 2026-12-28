@@ -144,10 +144,9 @@ jobs:
           gunzip corpus/Silesia-Corpus/silesia.tar.gz
           cp turbobench_/${{ matrix.name }}.silesia.tar.tbb silesia.tar.tbb 2>/dev/null || true
           if [ '${{ matrix.os }}' = 'ubuntu-24.04-riscv' ]; then
-            ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eTURBO -i1,3 -v2 -E
+#            ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eTURBO -i1,3 -E -v2
           else
-            cp turbobench_/${{ matrix.name }}.silesia.tar@FAST.tbb silesia.tar@FAST.tbb 2>/dev/null || true
-            ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eFAST -i1,3 -E -v2
+            ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eFAST -i1,3 -E -v2 -V0
           fi
           ls -l *.tbb
           ./turbobench silesia.tar.tbb -p4
@@ -190,7 +189,7 @@ jobs:
         run: |
           gunzip corpus/Silesia-Corpus/silesia.tar.gz
           cp turbobench_/${{ matrix.name }}.silesia.tar.tbb silesia.tar.tbb 2>/dev/null || true
-          ./turbobench corpus/Silesia-Corpus/silesia.tar -eFAST -U -E -v2
+          ./turbobench corpus/Silesia-Corpus/silesia.tar -eFAST -U -E -v2 -V0
           ./turbobench silesia.tar.tbb -p4
           mv -f silesia.tar.md "${{ matrix.name }}.silesia.tar.md"
           cp silesia.tar.tbb turbobench_/${{ matrix.name }}.silesia.tar.tbb 2>/dev/null || true
@@ -225,7 +224,7 @@ jobs:
         shell: msys2 {0}
         run: |
           cp turbobench_/${{ matrix.name }}.turbobench.exe.tbb turbobench.exe.tbb 2>/dev/null || true
-          ./turbobench turbobench.exe -eFAST -V0
+          ./turbobench turbobench.exe -eFAST -V0 -E -v2
           ./turbobench turbobench.exe.tbb -p4
           mv -f turbobench.exe.md "${{ matrix.name }}.turbobench.exe.md"
           cp turbobench.exe.tbb turbobench_/${{ matrix.name }}.turbobench.exe.tbb 2>/dev/null || true
