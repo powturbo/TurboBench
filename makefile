@@ -983,6 +983,7 @@ $(PCO_C_BUILD)/Cargo.toml: $(PCODEC_SRCS)
 	cp -a $(PCODEC_SRC)/. $(PCODEC_BUILD)/
 	sed -i.bak 's/crate-type = \["cdylib", "staticlib"\]/crate-type = ["rlib", "cdylib", "staticlib"]/' $(PCO_C_BUILD)/Cargo.toml
 endif
+
 SZSTD_CAPI_CARGO :=
 ifneq ($(wildcard structured-zstd_disabled/.),)
   RUST_FEATURES += szstd
@@ -999,6 +1000,11 @@ $(SZSTD_CAPI_BUILD)/Cargo.toml: $(SZSTD_SRCS)
 		-e 's|crate-type = \["staticlib", "cdylib"\]|crate-type = ["rlib", "cdylib", "staticlib"]|' \
 		-e 's|path = "\.\./zstd"|path = "$(abspath $(SZSTD_SRC)/zstd)"|' $(SZSTD_CAPI_BUILD)/Cargo.toml
 SZSTD_CAPI_CARGO = $(SZSTD_CAPI_BUILD)/Cargo.toml
+endif
+
+ifneq ($(wildcard ultrazip/.),)
+  RUST_FEATURES += ultrazip
+  PLG_FLAGS += -D_ULTRAZIP
 endif
 
 comma := ,
@@ -1023,6 +1029,7 @@ $(RUST_MANIFEST): $(RUST_DIR)/Cargo.toml | $(PCO_C_BUILD)/Cargo.toml $(SZSTD_CAP
 		-e 's|path\s*=\s*"\.\./turbobench_/orz-ffi"|path = "$(abspath turbobench_/orz-ffi)"|' \
 		-e 's|path\s*=\s*"\.\./pcodec/pco_c"|path = "$(abspath $(PCO_C_BUILD))"|' \
 		-e 's|path\s*=\s*"\.\./pulsar-best"|path = "$(abspath pulsar-best)"|' \
+		-e 's|path\s*=\s*"\.\./turbobench_/utltrazip-ffi"|path = "$(abspath turbobench_/ultrazip-ffi)"|' \
 		-e 's|path\s*=\s*"\.\./zlib-rs/libz-rs-sys"|path = "$(abspath zlib-rs/libz-rs-sys)"|' $@
 
 #		-e 's|path\s*=\s*"\.\./turbobench_/simdlz"|path = "$(abspath turbobench_/simdlz)"|' \
