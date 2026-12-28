@@ -145,6 +145,7 @@ jobs:
           cp turbobench_/${{ matrix.name }}.silesia.tar.tbb silesia.tar.tbb 2>/dev/null || true
           if [ '${{ matrix.os }}' = 'ubuntu-24.04-riscv' ]; then
 #            ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eTURBO -i1,3 -E -v2
+            echo "No riscv64 benchmark"
           else
             ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eFAST -i1,3 -E -v2 -V0
           fi
