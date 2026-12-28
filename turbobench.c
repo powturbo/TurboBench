@@ -2568,7 +2568,7 @@ int main(int argc, char* argv[]) {
       plug_t   *g = &plugt[p - plug];
       if(xbenchupd) {
         uint64_t codectm = getfiletime(p->dir);                                                           /*if(p->dir[0] && codectm == UINT64_MAX) printf("codetm '%s' error", p->dir);*/ 
-                                                                                                           if(verbose > 1) printf("codectm:%s=%lld '%s' ", p->dir, codectm - benchtm, p->s); 
+                                                                                                           if(verbose > 1) printf("codectm:%s=%lld,%lld->%lld '%s' '%s'", p->dir, codectm , benchtm, codectm - benchtm, p->s, p->dir); 
         if(codectm <= benchtm) { g->err = 2;                                                               if(verbose > 1) printf("%s no test\n", p->s); 
           continue; 
         }  
