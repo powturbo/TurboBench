@@ -215,6 +215,7 @@ Tired of misleading benchmarks with I/O overhead, cache effects, and CPU throttl
 | [Tinyuz](https://github.com/sisong/tinyuz) | 2026/11 |c |lz Microcontrollers/memory-constrained |
 | [Tornado](http://freearc.org) |  |c++  |lz+huffman  |
 | [Unishox](https://github.com/siara-cc/Unishox) |  |c  |short strings|
+| [ultrazip](https://gitlab.com/ultrazip/ultrazip) |  |Rust | |
 | [velo](https://github.com/davedx/velo) |2026/12  |c  |lz  |
 | [wfLZ](https://github.com/ShaneWF/wflz) |  |c  |lz  |
 | [wzip](https://github.com/icodywu/WZIP) |2026/10  |c  MT|wlz4:lz  wzip:lz+huffman  |
@@ -400,5 +401,5 @@ Tired of misleading benchmarks with I/O overhead, cache effects, and CPU throttl
 Acknowledgements:
 - [seb3773](https://github.com/seb3773) - Contribution enhancing the Markdown benchmark views (multi-sort pages + PNG charts)
 
-Last update: 24 DEC 2026
+Last update: 28 DEC 2026
 
