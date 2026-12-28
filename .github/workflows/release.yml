@@ -52,45 +52,57 @@ jobs:
         with:
           fetch-depth: 0
           submodules: recursive
+
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0         # <-- IMPORTANT: fetch full history so git log finds older commits
+          submodules: recursive  # <-- Ensures submodules are initialized and cloned
+
       - name: Restore timestamps
         shell: bash
         run: |
           set -uo pipefail
           restore_ts() {
-            local path="$1" ts mode
-            mode=$(git ls-files -s -- "$path" | awk '{print $1}')
-            if [ "$mode" = "160000" ] || { [ -d "./$path/.git" ] || [ -f "./$path/.git" ]; }; then
-              ts=$(git -C "./$path" log -1 --format=%cd --date=format-local:%Y%m%d%H%M.%S 2>/dev/null || true)
-              if [ -z "$ts" ]; then
-                ts=$(git log -1 --format=%cd --date=format-local:%Y%m%d%H%M.%S -- ":(literal)$path" || true)
-              fi
-            else
-              ts=$(git log -1 --format=%cd --date=format-local:%Y%m%d%H%M.%S -- ":(literal)$path" || true)
+            local path="$1" ts=""           
+            if [ ! -e "./$path" ]; then
+              echo "::warning::path does not exist: $path"
+              return 0
             fi
+            if [ -f "./$path/.git" ] || [ -d "./$path/.git" ]; then
+              ts=$(git -C "./$path" log -1 --format=%cd --date=format-local:%Y%m%d%H%M.%S 2>/dev/null || true)
+              if [ -n "$ts" ]; then
+                touch -t "$ts" -- "./$path"
+                echo "restored submodule: $path ($ts)"
+                return 0
+              fi
+            fi
+            ts=$(git log -1 --format=%cd --date=format-local:%Y%m%d%H%M.%S -- "$path" 2>/dev/null || true)
             if [ -n "$ts" ]; then
               touch -t "$ts" -- "./$path"
               echo "restored: $path ($ts)"
             else
-              echo "::warning::no commit found for $path"
+              echo "::warning::no commit found for $path (check fetch-depth)"
             fi
           }
+          git submodule foreach --recursive '
+            ts=$(git log -1 --format=%cd --date=format-local:%Y%m%d%H%M.%S 2>/dev/null || true)
+            if [ -n "$ts" ]; then
+              touch -t "$ts" .
+            fi
+          '
           restore_ts "turbobench_/benchmark.md"
           restore_ts "turbobench_/bcm"
           restore_ts "EC"
           restore_ts "aocl-compression"
           restore_ts "isa-l"
-          git submodule foreach --recursive '
-            ts=$(git log -1 --format=%cd --date=format-local:%Y%m%d%H%M.%S)
-            if [ -n "$ts" ]; then
-              touch -t "$ts" .
-            fi
-          '
           if stat --version >/dev/null 2>&1; then
             stat -c '%y  %n' -- ./turbobench_/benchmark.md ./turbobench_/bcm ./EC ./aocl-compression ./isa-l
           else
-            stat -f '%Sm  %N' -t '%Y-%m-%d %H:%M:%S %z' ./turbobench_/benchmark.md ./turbobench_/bcm ./EC ./aocl-compression ./isa-l
+            stat -f '%Sm  %N' -t '%Y-%m-%d %H:%M:%S %z' -- ./turbobench_/benchmark.md ./turbobench_/bcm ./EC ./aocl-compression ./isa-l
           fi
-          ls -l -- turbobench_/benchmark.md
+
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
