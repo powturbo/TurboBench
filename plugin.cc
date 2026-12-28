@@ -1729,7 +1729,7 @@ extern "C" size_t lzpdec(unsigned char *__restrict in, size_t inlen, unsigned ch
 
 //------  U -------------------------------------
   #if _ULTRAZIP
-#include "ultrazip/crates/ultrazip-ffi/include/ultrazip.h""
+#include "turbobench_/ultrazip-ffi/include/ultrazip.h""
   #endif
 
 //------  V -------------------------------------
@@ -3553,7 +3553,7 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
       #endif
 
       #if _ULTRAZIP
-    case P_ULTRAZIP:  return uz_turbo_compress((const uint8_t *)in, inlen, out, outsize, lev, inlen<(64<<20)?inlen:(64<<20) );
+    case P_ULTRAZIP:  return uz_turbo_compress((const uint8_t *)in, inlen, out, outsize, lev, 0/*inlen<(64<<20)?inlen:(64<<20)*/ );
       #endif
 
 //=== V =============================================================================================================================
@@ -5412,6 +5412,10 @@ char *codver(int codec, char *v, char *s) {
      #if _TURBORC
     case P_TURBORC: 
     case P_BWTSATAN: sprintf(s, "%s MT", (char *)turborc_version()); break;
+      #endif
+
+      #if _ULTRAZIP
+    case P_ULTRAZIP: return "v2012.12.28";
       #endif
 
       #if _WZIP
