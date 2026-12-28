@@ -257,7 +257,7 @@ jobs:
             "${APP_NAME}-${{ matrix.platform }}-${{ matrix.arch }}"
       # ------------------ Package (Windows) ------------------
       - name: Package artifact (Windows)
-        if: matrix.platform == 'windows-x86_64'
+        if: matrix.platform == 'windows'
         shell: msys2 {0}
         run: |
           set -e
