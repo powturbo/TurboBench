@@ -505,6 +505,11 @@ enum {
 #define _VELO 0
 #endif
  P_VELO,
+
+#ifndef _ULTRAZIP
+#define _ULTRAZIP 0
+#endif
+ P_ULTRAZIP,
  
 #ifndef _WFLZ
 #define _WFLZ 0
@@ -1722,7 +1727,12 @@ extern "C" size_t lzpdec(unsigned char *__restrict in, size_t inlen, unsigned ch
 #define BWT_OPTIONS(usize) (bwt_flag(usize==2, verbose) | bwt_lzp(lzp_force, lzp_nrev, lzp_lenmin) | bwt_utf8(utf8_o8, utf8_no, utf8_sort, utf8_itmax, bwt_nratio)) 
   #endif
 
-//------  W -------------------------------------
+//------  U -------------------------------------
+  #if _ULTRAZIP
+#include "ultrazip/crates/ultrazip-ffi/include/ultrazip.h""
+  #endif
+
+//------  V -------------------------------------
   #if _VELO
 #include "velo/velo/libvelo.h"
   #endif
@@ -2353,6 +2363,7 @@ plugs_t plugs[] = {
   { P_TSQ,           "tsq",           _TSQ,       "",                     "turbosqueeze",                    "0,1,2,3,4,5,6,7" },
   { P_UNISHOX2,      "unishox2",      _UNISHOX2,  "Unishox",              "unishox2",                        "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16" },
   { P_UNISHOX3,      "unishox3",      _UNISHOX3,  "Unishox",              "unishox3",                        "" },
+  { P_ULTRAZIP,      "ultrazip",      _ULTRAZIP,  "ultrazip",             "ultrazip",                        "1,2,3,4,5,6,7,8,9" },
   { P_VELO,          "velo",          _VELO,      "velo",                 "velo",                            "1,2,3,4,5,6,7,8,9,-1" },
   { P_WFLZ,          "wflz",          _WFLZ,      "wflz",                 "wfLZ",                            "1,2" },
   { P_WLZ4,          "wlz4",          _WZIP,      "WZIP",                 "wlz4",                            "" },
@@ -3541,6 +3552,10 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
     case P_UNISHOX3:  { unishox3 usx3; return usx3.compress(in, inlen, USX3_API_OUT_AND_LEN(out,outsize) ); }
       #endif
 
+      #if _ULTRAZIP
+    case P_ULTRAZIP:  return uz_turbo_compress((const uint8_t *)in, inlen, out, outsize, lev, inlen<(64<<20)?inlen:(64<<20) );
+      #endif
+
 //=== V =============================================================================================================================
       #if _VELO
     case P_VELO: { velo_compress_options_t opts; velo_default_options(&opts);
@@ -4694,6 +4709,10 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
       #endif
       #if _UNISHOX3
     case P_UNISHOX3: { unishox3 usx3; return usx3.decompress(in, inlen, USX3_API_OUT_AND_LEN(out,outlen) ); }
+      #endif
+
+      #if _ULTRAZIP
+    case P_ULTRAZIP:  return uz_turbo_decompress((const uint8_t *)in, inlen, out, outlen, lev, 0);
       #endif
 
 //=== V =============================================================================================================================
