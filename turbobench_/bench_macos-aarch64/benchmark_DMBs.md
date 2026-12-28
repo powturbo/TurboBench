@@ -6,7 +6,7 @@
 
 ## Platform: macos-aarch64
 
-#### TurboBench: 2026.12.28 05:01 - Apple M1 (Virtual) (bold = pareto)  MB=1.000.000
+#### TurboBench: 2026.12.28 20:30 - Apple M1 (Virtual) (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|[ratio](benchmark_ratio.md)|[C MB/s](benchmark_CMBs.md)|**D MB/s**|[Rank](benchmark_Rank.md)|[Name](benchmark_Name.md)|[File](benchmark_File.md)|
 |---:|---:|---:|---:|---:|:---|:---|
@@ -21,7 +21,7 @@
 |125918634|59.41%|$\color{green}{\textbf{5903.17}}$|4480.92|25|$\color{green}{\textbf{memlz}}$|silesia.tar|
 |100338342|47.34%|642.38|4417.87|26|lz4 1|silesia.tar|
 |88245984|41.64%|$\color{green}{\textbf{885.35}}$|4192.75|20|$\color{green}{\textbf{minlz 4}}$|silesia.tar|
-|81441820|38.43%|123.08|3990.73|35|lz4 3|silesia.tar|
+|81441820|38.43%|123.08|3990.73|34|lz4 3|silesia.tar|
 |68068548|32.12%|$\color{green}{\textbf{316.88}}$|$\color{green}{\textbf{3917.77}}$|4🥈|$\color{green}{\textbf{minlz 6}}$|silesia.tar|
 |77385621|36.51%|13.68|3810.50|31|lz4 12|silesia.tar|
 |83147688|39.23%|432.03|3398.88|24|lzav 1|silesia.tar|
@@ -47,12 +47,12 @@
 |77259029|36.45%|131.70|570.78|39|zlib 1|silesia.tar|
 |58470485|27.59%|41.84|451.30|10|brotli 6|silesia.tar|
 |64122989|30.25%|61.68|382.10|15|brotli 4|silesia.tar|
-|73499222|34.68%|227.80|326.20|34|brotli 1|silesia.tar|
+|73499222|34.68%|227.80|326.20|35|brotli 1|silesia.tar|
 |49426256|23.32%|$\color{green}{\textbf{0.47}}$|$\color{green}{\textbf{319.03}}$|16|$\color{green}{\textbf{brotli 11}}$|silesia.tar|
-|75687144|35.71%|130.05|279.26|37|igzip 3|silesia.tar|
-|77806103|36.71%|220.76|267.99|40|igzip 2|silesia.tar|
-|79205669|37.37%|244.96|253.97|41|igzip 1|silesia.tar|
-|88857515|41.92%|320.19|244.58|42|igzip 0|silesia.tar|
+|75687144|35.71%|137.72|279.26|37|igzip 3|silesia.tar|
+|77806103|36.71%|228.42|270.34|40|igzip 2|silesia.tar|
+|79205669|37.37%|245.22|257.44|41|igzip 1|silesia.tar|
+|88857515|41.92%|324.75|254.06|42|igzip 0|silesia.tar|
 
 ![Compression and decompression speed versus ratio](charts/benchmark_speed_vs_ratio.png)
 

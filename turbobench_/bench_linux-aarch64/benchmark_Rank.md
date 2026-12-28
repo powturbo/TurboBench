@@ -6,7 +6,7 @@
 
 ## Platform: linux-aarch64
 
-#### TurboBench: 2026.12.28 05:06 - ARM Neoverse-N2 (bold = pareto)  MB=1.000.000
+#### TurboBench: 2026.12.28 19:29 - ARM Neoverse-N2 (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|[ratio%](benchmark_ratio.md)|[C MB/s](benchmark_CMBs.md)|[D MB/s](benchmark_DMBs.md)|**Rank**|[Name](benchmark_Name.md)|[File](benchmark_File.md)|
 |---:|---:|---:|---:|---:|:---|:---|
@@ -39,19 +39,19 @@
 |67644548|31.92%|14.63|776.12|27|zlib 9|silesia.tar|
 |68228431|32.19%|37.08|769.78|28|zlib 6|silesia.tar|
 |84774649|40.00%|160.23|4475.15|29|zxc 5|silesia.tar|
-|77385621|36.51%|14.64|$\color{green}{\textbf{3900.04}}$|30|$\color{green}{\textbf{lz4 12}}$|silesia.tar|
-|81441820|38.43%|130.60|3922.34|31|lz4 3|silesia.tar|
+|77385621|36.51%|14.66|$\color{green}{\textbf{3900.04}}$|30|$\color{green}{\textbf{lz4 12}}$|silesia.tar|
+|81441820|38.43%|130.63|3922.34|31|lz4 3|silesia.tar|
 |125918634|59.41%|$\color{green}{\textbf{3086.15}}$|2939.63|32|$\color{green}{\textbf{memlz}}$|silesia.tar|
 |73499222|34.68%|246.38|446.19|33|brotli 1|silesia.tar|
 |77259029|36.45%|174.72|796.65|34|zlib-turbo 1|silesia.tar|
 |80028646|37.76%|14.80|$\color{green}{\textbf{4588.60}}$|35|$\color{green}{\textbf{misa77 5}}$|silesia.tar|
 |90280397|42.60%|119.50|$\color{green}{\textbf{5189.32}}$|36|$\color{green}{\textbf{misa77 3}}$|silesia.tar|
-|75650771|35.69%|144.57|458.20|37|igzip 3|silesia.tar|
+|75650771|35.69%|144.76|458.32|37|igzip 3|silesia.tar|
 |79354817|37.44%|290.35|742.15|38|zlib-ng 1|silesia.tar|
 |77259029|36.45%|123.28|691.27|39|zlib 1|silesia.tar|
-|77819465|36.72%|258.65|446.41|40|igzip 2|silesia.tar|
-|79172278|37.35%|262.27|431.46|41|igzip 1|silesia.tar|
-|88773517|41.88%|416.58|430.80|42|igzip 0|silesia.tar|
+|77819465|36.72%|259.41|446.41|40|igzip 2|silesia.tar|
+|79172278|37.35%|262.43|431.67|41|igzip 1|silesia.tar|
+|88773517|41.88%|416.58|431.96|42|igzip 0|silesia.tar|
 |211947520|100.00%|$\color{green}{\textbf{18634.39}}$|$\color{green}{\textbf{18090.43}}$|43|$\color{green}{\textbf{memcpy}}$|silesia.tar|
 
 ![Compression and decompression speed versus ratio](charts/benchmark_speed_vs_ratio.png)
