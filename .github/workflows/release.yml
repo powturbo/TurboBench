@@ -35,7 +35,7 @@ jobs:
             arch: aarch64
           - name: windows-x86_64
             os: windows-latest
-            platform: windows
+            platform: windows-x86_64
             arch: x86_64
             msystem: UCRT64
             mingw_pkg: mingw-w64-ucrt-x86_64-gcc
@@ -57,8 +57,16 @@ jobs:
         run: |
           set -uo pipefail
           restore_ts() {
-            local path="$1" ts
-            ts=$(git log -1 --format=%cd --date=format-local:%Y%m%d%H%M.%S -- "$path")
+            local path="$1" ts mode
+            mode=$(git ls-files -s -- "$path" | awk '{print $1}')
+            if [ "$mode" = "160000" ] || { [ -d "./$path/.git" ] || [ -f "./$path/.git" ]; }; then
+              ts=$(git -C "./$path" log -1 --format=%cd --date=format-local:%Y%m%d%H%M.%S 2>/dev/null || true)
+              if [ -z "$ts" ]; then
+                ts=$(git log -1 --format=%cd --date=format-local:%Y%m%d%H%M.%S -- ":(literal)$path" || true)
+              fi
+            else
+              ts=$(git log -1 --format=%cd --date=format-local:%Y%m%d%H%M.%S -- ":(literal)$path" || true)
+            fi
             if [ -n "$ts" ]; then
               touch -t "$ts" -- "./$path"
               echo "restored: $path ($ts)"
@@ -66,31 +74,21 @@ jobs:
               echo "::warning::no commit found for $path"
             fi
           }
-          restore_ts_in_submodule() {
-            local sub="$1" rel="$2" ts
-            ts=$(git -C "./$sub" log -1 --format=%cd --date=format-local:%Y%m%d%H%M.%S -- "$rel")
-            if [ -n "$ts" ]; then
-              touch -t "$ts" -- "./$sub/$rel"
-              echo "restored: $sub/$rel ($ts)"
-            else
-              echo "::warning::no commit found for $sub/$rel"
-            fi
-          }
+          restore_ts "turbobench_/benchmark.md"
+          restore_ts "turbobench_/bcm"
+          restore_ts "EC"
+          restore_ts "aocl-compression"
+          restore_ts "isa-l"
           git submodule foreach --recursive '
             ts=$(git log -1 --format=%cd --date=format-local:%Y%m%d%H%M.%S)
             if [ -n "$ts" ]; then
               touch -t "$ts" .
             fi
           '
-          restore_ts "turbobench_/benchmark.md"
-          restore_ts "turbobench_/bcm"
-          restore_ts "EC"
-          restore_ts "aocl-compression"
-          restore_ts "isa-l"
           if stat --version >/dev/null 2>&1; then
             stat -c '%y  %n' -- ./turbobench_/benchmark.md ./turbobench_/bcm ./EC ./aocl-compression ./isa-l
           else
-            stat -f '%Sm  %N' -t '%Y-%m-%d %H:%M:%S %z' -- ./turbobench_/benchmark.md ./turbobench_/bcm ./EC ./aocl-compression ./isa-l # BSD/macOS
+            stat -f '%Sm  %N' -t '%Y-%m-%d %H:%M:%S %z' ./turbobench_/benchmark.md ./turbobench_/bcm ./EC ./aocl-compression ./isa-l
           fi
           ls -l -- turbobench_/benchmark.md
       - name: Install Rust
@@ -144,7 +142,7 @@ jobs:
           gunzip corpus/Silesia-Corpus/silesia.tar.gz
           cp turbobench_/${{ matrix.name }}.silesia.tar.tbb silesia.tar.tbb 2>/dev/null || true
           if [ '${{ matrix.os }}' = 'ubuntu-24.04-riscv' ]; then
-            lscpu 
+            ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eTURBO -i1,3 -E -v2 -V0
           else
             ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eFAST -i1,3 -E -v2 -V0
           fi
@@ -354,5 +352,4 @@ jobs:
             git commit -m "Update benchmark.md from build ${{ github.ref_name || github.sha }}"
             git push
           fi
-#            ./turbobench corpus/Silesia-Corpus/silesia.tar -U -eTURBO -i1,3
 
