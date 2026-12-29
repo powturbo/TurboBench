@@ -3659,8 +3659,11 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
       #endif
 
       #if _ZMASH
-    case P_ZMASH: { zmash_compressor *c = zmash_compressor_new(lev); return zmash_compress(c, ZMASH_ZLIB, (const void *)in, inlen, out, outsize); zmash_compressor_free(c); }  
-      //return zmash_ffi_compress((const uint8_t*)in, inlen, (uint8_t*)out, outsize, lev);
+    case P_ZMASH: { zmash_compressor *c = zmash_compressor_new(lev > ZMASH_MAX_LEVEL ? ZMASH_MAX_LEVEL : lev); if(!c) return 0;
+      size_t csize = zmash_compress(c, ZMASH_ZLIB, in, inlen, out, outsize);
+      zmash_compressor_free(c);
+      return csize;
+    }      //return zmash_ffi_compress((const uint8_t*)in, inlen, (uint8_t*)out, outsize, lev);
       #endif
 
       #if _ZOPFLI
@@ -4805,8 +4808,11 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
       #endif
 
       #if _ZMASH
-    case P_ZMASH: { size_t in_used, size_t out_used; zmash_decompressor *d = zmash_decompressor_new(lev); return zmash_decompress(d, ZMASH_ZLIB, (const void *)in, inlen, out, outlen, &in_used, &out_used); zmash_decompressor_free(d); }  
-      // return zmash_ffi_decompress((const uint8_t*)in, inlen, (uint8_t*)out, outlen);
+    case P_ZMASH: { size_t in_used = 0, out_used = 0; zmash_decompressor *d = zmash_decompressor_new(); if(!d) return 0;
+      zmash_status st = zmash_decompress(d, ZMASH_ZLIB, in, inlen, out, outlen, &in_used, &out_used);
+      zmash_decompressor_free(d);
+      return st == ZMASH_OK ? out_used : 0;
+    } // return zmash_ffi_decompress((const uint8_t*)in, inlen, (uint8_t*)out, outlen);
       #endif
 
       #if _ZSTD
