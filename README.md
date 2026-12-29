@@ -170,7 +170,7 @@ Tired of misleading benchmarks with I/O overhead, cache effects, and CPU throttl
 | [kanzi](https://github.com/flanglet/kanzi-cpp) | 2026/07 |c++ MT|lz,bwt,paq|
 | [KittenRed](https://github.com/FedNazar/KittenRed) | 2026/12 |c |lz|
 | [lib](https://github.com/vurtun/lib) | 2026/09 |c  |  |
-| [Libdeflate](https://github.com/ebiggers/libdeflate) |  |c  |lz+huffman  |
+| [Libdeflate](https://github.com/ebiggers/libdeflate) |  |c  |lz+huffman, zlib  |
 | [LibLZF](http://oldhome.schmorp.de/marc/liblzf.html) |  |c  |lz  |
 | [LibLz](https://github.com/mbitsnbites/liblzg) |  |c  |lz  |
 | [LibSLZ](https://github.com/wtarreau/libslz) |  |c  |lz+huffman, zlib |
@@ -223,12 +223,13 @@ Tired of misleading benchmarks with I/O overhead, cache effects, and CPU throttl
 | [yappy v2011]() |  |c  |lz  |
 | [xpack](https://github.com/ebiggers/xpack) |  |  |lz+huffman  |
 | [xz](https://github.com/tukaani-project/xz) | 2026/05 |c  |lz+range coder  |
-| [zlib](http://zlib.net) |  |c  |lz+huffman  |
+| [zlib](http://zlib.net) |  |c  |lz+huffman, zlib  |
 | [zlib cloudflare](https://github.com/cloudflare/zlib) |c  |  |lz+huffman  |
-| [zlib-ng](https://github.com/Dead2/zlib-ng) |  |c  |lz+huffman  |
-| [zlib-rs](https://github.com/trifectatechfoundation/zlib-rs) |2026/11  |rust  |lz+huffman  |
+| [zlib-ng](https://github.com/Dead2/zlib-ng) |  |c  |lz+huffman, zlib  |
+| [zlib-rs](https://github.com/trifectatechfoundation/zlib-rs) |2026/11  |rust  |lz+huffman, zlib |
 | [zlib-turbo](https://github.com/icodywu/zlib-turbo) |  |c MT|lz+huffman |
-| [zopfli](https://code.google.com/p/zopfli) |  |c  |lz+huffman  |
+| [zmash](https://github.com/ptweezy/zmash) |  |c  |lz+huffman, zlib|
+| [zopfli](https://code.google.com/p/zopfli) |  |c  |lz+huffman, zlib  |
 | [zstd](https://github.com/facebook/zstd) |  |c  MT|lz+huffman/tans  |
 | [zxc](https://github.com/hellobertrand/zxc) | 2026/05 |c  MT|lz  |
 
@@ -401,5 +402,5 @@ Tired of misleading benchmarks with I/O overhead, cache effects, and CPU throttl
 Acknowledgements:
 - [seb3773](https://github.com/seb3773) - Contribution enhancing the Markdown benchmark views (multi-sort pages + PNG charts)
 
-Last update: 28 DEC 2026
+Last update: 30 DEC 2026
 
