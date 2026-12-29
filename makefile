@@ -985,20 +985,31 @@ $(PCO_C_BUILD)/Cargo.toml: $(PCODEC_SRCS)
 endif
 
 ZMASH_CAPI_CARGO :=
-ifneq ($(wildcard zmash0/.),)
+ifneq ($(wildcard zmash/.),)
   RUST_FEATURES += zmash
-  PLG_FLAGS += -D_ZMASH
-ZMASH_SRC        := zmash
-ZMASH_SRCS       := $(shell find $(ZMASH_SRC)  -type f -name '*.rs' -print 2>/dev/null; find $(ZMASH_SRC)  -type f -name '*.toml' -print 2>/dev/null)
-ZMASH_CAPI_SRC   := $(ZMASH_SRC)/c-api
-ZMASH_CAPI_BUILD := $(BUILD)/zmash
-$(ZMASH_CAPI_BUILD)/Cargo.toml: $(ZMASH_SRCS)
-	cp -a $(ZMASH_CAPI_SRC)/. $(ZMASH_CAPI_BUILD)/
+  PLG_FLAGS += -D_ZMASH -Izmash/capi/include
+ZMASH_SRCS       := $(shell find zmash -type f \( -name '*.rs' -o -name '*.toml' \) -print 2>/dev/null)
+ZMASH_BUILD      := $(BUILD)/zmash
+ZMASH_CAPI_BUILD := $(ZMASH_BUILD)/capi
+$(ZMASH_CAPI_BUILD)/Cargo.toml: $(ZMASH_SRCS) makefile
+	rm -rf $(ZMASH_BUILD) $(RUST_TARGET_DIR)/release/build/zmash-capi-* $(RUST_TARGET_DIR)/release/build/zmash-*
+	@mkdir -p $(ZMASH_BUILD)
+	cp -a zmash/. $(ZMASH_BUILD)/
+	rm -rf $(ZMASH_BUILD)/.git $(ZMASH_BUILD)/target
 	sed -i.bak -E \
 		-e 's|^name = "zmash"$$|name = "zmash_capi"|' \
-		-e 's|crate-type = \["cdylib", "staticlib"\]|crate-type = ["rlib", "cdylib", "staticlib"]|' \
-		-e 's|crate-type = \["staticlib", "cdylib"\]|crate-type = ["rlib", "cdylib", "staticlib"]|' \
-		-e 's|path = "\.\./zstd"|path = "$(abspath $(ZMASH_SRC)/zstd)"|' $(ZMASH_CAPI_BUILD)/Cargo.toml
+		-e 's|^\s*crate-type\s*=.*$$|crate-type = ["rlib"]|' \
+		$(ZMASH_CAPI_BUILD)/Cargo.toml
+	@echo "--> disable zmash capi build.rs (it builds its own no_std rlib -> E0152)"
+	sed -i -E '/^\s*build\s*=/d' $(ZMASH_CAPI_BUILD)/Cargo.toml
+	rm -f $(ZMASH_CAPI_BUILD)/build.rs
+	@echo "--> strip panic_handler / lang items / global_allocator"
+	grep -rl --include='*.rs' -E 'panic_handler|#\[lang|global_allocator' $(ZMASH_BUILD) | \
+	  xargs -r sed -i -E \
+	    -e 's/#\[panic_handler\]/#[cfg(any())]/g' \
+	    -e 's/#\[lang\b/#[cfg(any())] #[lang/g' \
+	    -e 's/#\[global_allocator\]/#[cfg(any())]/g'
+
 ZMASH_CAPI_CARGO = $(ZMASH_CAPI_BUILD)/Cargo.toml
 endif
 
@@ -1032,9 +1043,8 @@ RUST_FEATURES_CSV := $(subst $(space),$(comma),$(strip $(RUST_FEATURES)))
 RUST_FEATURES_ARG := $(if $(RUST_FEATURES_CSV),--features=$(RUST_FEATURES_CSV))
 
 # ---------- generate ruststatic manifest (patches run first) ----------
-$(RUST_MANIFEST): $(RUST_DIR)/Cargo.toml | $(PCO_C_BUILD)/Cargo.toml $(SZSTD_CAPI_CARGO)
+$(RUST_MANIFEST): $(RUST_DIR)/Cargo.toml | $(PCO_C_BUILD)/Cargo.toml $(ZMASH_CAPI_CARGO) $(SZSTD_CAPI_CARGO)
 	@echo "--> generating $(RUST_MANIFEST)"
-#	@rm -rf $(RUST_MANIFEST_DIR)
 	@mkdir -p $(RUST_MANIFEST_DIR)
 	cp $(RUST_DIR)/Cargo.toml $@
 	cp -a $(RUST_DIR)/src $(RUST_MANIFEST_DIR)/
@@ -1047,10 +1057,9 @@ $(RUST_MANIFEST): $(RUST_DIR)/Cargo.toml | $(PCO_C_BUILD)/Cargo.toml $(SZSTD_CAP
 		-e 's|path\s*=\s*"\.\./turbobench_/orz-ffi"|path = "$(abspath turbobench_/orz-ffi)"|' \
 		-e 's|path\s*=\s*"\.\./pcodec/pco_c"|path = "$(abspath $(PCO_C_BUILD))"|' \
 		-e 's|path\s*=\s*"\.\./pulsar-best"|path = "$(abspath pulsar-best)"|' \
+		-e 's|path\s*=\s*"\.\./zmash/capi"|path = "$(abspath $(ZMASH_CAPI_BUILD))"|' \
 		-e 's|path\s*=\s*"\.\./turbobench_/ultrazip-ffi"|path = "$(abspath turbobench_/ultrazip-ffi)"|' \
 		-e 's|path\s*=\s*"\.\./zlib-rs/libz-rs-sys"|path = "$(abspath zlib-rs/libz-rs-sys)"|' $@
-
-#		-e 's|path\s*=\s*"\.\./zmash/capi"|path = "$(abspath $(ZMASH_CAPI_BUILD))"|' 
 
 #		-e 's|path\s*=\s*"\.\./turbobench_/simdlz"|path = "$(abspath turbobench_/simdlz)"|' \
 #		-e 's|path\s*=\s*"\.\./structured-zstd/c-api"|path = "$(abspath $(SZSTD_CAPI_BUILD))"|' 
@@ -1067,7 +1076,9 @@ endif
 #RUST_SZSTD_MAP := $(RUST_TARGET_DIR)/szstd-redefine.syms
 
 $(RUST_LIB): $(RUST_MANIFEST)
-	$(RUST_EXP) RUSTFLAGS="$(RUSTFLAGS_EXTRA)" cargo build --release $(RUST_TARGET) --manifest-path=$(RUST_MANIFEST) --target-dir=$(RUST_TARGET_DIR) $(RUST_FEATURES_ARG)
+	$(RUST_EXP) RUSTFLAGS="$(RUSTFLAGS_EXTRA) -C panic=abort" cargo build --release $(RUST_TARGET) --manifest-path=$(RUST_MANIFEST) --target-dir=$(RUST_TARGET_DIR) $(RUST_FEATURES_ARG)
+
+
 #	@nm -g --defined-only $@ 2>/dev/null | \
 #		awk '/ ZSTD_/{print $$3, "szstd_" $$3} / ZDICT_/{print $$3, "szstd_" $$3}' | sort -u > $(RUST_SZSTD_MAP)
 #	@if [ -s $(RUST_SZSTD_MAP) ]; then \
