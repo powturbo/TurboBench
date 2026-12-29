@@ -558,7 +558,7 @@ enum {
 #ifndef _ZMASH
 #define _ZMASH 0
 #endif
- P_ZLING,
+ P_ZMASH,
 #ifndef _ZOPFLI
 #define _ZOPFLI 0
 #endif
@@ -1886,7 +1886,7 @@ EXTERN_C_END
   #endif
 
   #if _ZMASH
-#include "zmash/zmash-ffi/include/zmash_ffi.h"
+#include "zmash/capi/include/zmash.h"
   #endif
 
   #ifdef _LZ
@@ -3659,7 +3659,8 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
       #endif
 
       #if _ZMASH
-    case P_ZMASH:  return zmash_ffi_compress((const uint8_t*)in, inlen, (uint8_t*)out, outsize, lev);
+    case P_ZMASH: { zmash_compressor *c = zmash_compressor_new(lev); return zmash_compress(c, ZMASH_ZLIB, (const void *)in, inlen, out, outsize); zmash_compressor_free(c); }  
+      //return zmash_ffi_compress((const uint8_t*)in, inlen, (uint8_t*)out, outsize, lev);
       #endif
 
       #if _ZOPFLI
@@ -4804,7 +4805,8 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
       #endif
 
       #if _ZMASH
-    case P_ZMASH: return zmash_ffi_decompress((const uint8_t*)in, inlen, (uint8_t*)out, outlen);
+    case P_ZMASH: { size_t in_used, size_t out_used; zmash_decompressor *d = zmash_decompressor_new(lev); return zmash_decompress(d, ZMASH_ZLIB, (const void *)in, inlen, out, outlen, &in_used, &out_used); zmash_decompressor_free(d); }  
+      // return zmash_ffi_decompress((const uint8_t*)in, inlen, (uint8_t*)out, outlen);
       #endif
 
       #if _ZSTD
