@@ -984,6 +984,24 @@ $(PCO_C_BUILD)/Cargo.toml: $(PCODEC_SRCS)
 	sed -i.bak 's/crate-type = \["cdylib", "staticlib"\]/crate-type = ["rlib", "cdylib", "staticlib"]/' $(PCO_C_BUILD)/Cargo.toml
 endif
 
+ZMASH_CAPI_CARGO :=
+ifneq ($(wildcard zmash0/.),)
+  RUST_FEATURES += zmash
+  PLG_FLAGS += -D_ZMASH
+ZMASH_SRC        := zmash
+ZMASH_SRCS       := $(shell find $(ZMASH_SRC)  -type f -name '*.rs' -print 2>/dev/null; find $(ZMASH_SRC)  -type f -name '*.toml' -print 2>/dev/null)
+ZMASH_CAPI_SRC   := $(ZMASH_SRC)/c-api
+ZMASH_CAPI_BUILD := $(BUILD)/zmash
+$(ZMASH_CAPI_BUILD)/Cargo.toml: $(ZMASH_SRCS)
+	cp -a $(ZMASH_CAPI_SRC)/. $(ZMASH_CAPI_BUILD)/
+	sed -i.bak -E \
+		-e 's|^name = "zmash"$$|name = "zmash_capi"|' \
+		-e 's|crate-type = \["cdylib", "staticlib"\]|crate-type = ["rlib", "cdylib", "staticlib"]|' \
+		-e 's|crate-type = \["staticlib", "cdylib"\]|crate-type = ["rlib", "cdylib", "staticlib"]|' \
+		-e 's|path = "\.\./zstd"|path = "$(abspath $(ZMASH_SRC)/zstd)"|' $(ZMASH_CAPI_BUILD)/Cargo.toml
+ZMASH_CAPI_CARGO = $(ZMASH_CAPI_BUILD)/Cargo.toml
+endif
+
 SZSTD_CAPI_CARGO :=
 ifneq ($(wildcard structured-zstd_disabled/.),)
   RUST_FEATURES += szstd
@@ -1031,6 +1049,8 @@ $(RUST_MANIFEST): $(RUST_DIR)/Cargo.toml | $(PCO_C_BUILD)/Cargo.toml $(SZSTD_CAP
 		-e 's|path\s*=\s*"\.\./pulsar-best"|path = "$(abspath pulsar-best)"|' \
 		-e 's|path\s*=\s*"\.\./turbobench_/ultrazip-ffi"|path = "$(abspath turbobench_/ultrazip-ffi)"|' \
 		-e 's|path\s*=\s*"\.\./zlib-rs/libz-rs-sys"|path = "$(abspath zlib-rs/libz-rs-sys)"|' $@
+
+#		-e 's|path\s*=\s*"\.\./zmash/capi"|path = "$(abspath $(ZMASH_CAPI_BUILD))"|' 
 
 #		-e 's|path\s*=\s*"\.\./turbobench_/simdlz"|path = "$(abspath turbobench_/simdlz)"|' \
 #		-e 's|path\s*=\s*"\.\./structured-zstd/c-api"|path = "$(abspath $(SZSTD_CAPI_BUILD))"|' 
