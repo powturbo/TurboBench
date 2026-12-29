@@ -234,6 +234,7 @@ jobs:
         shell: msys2 {0}
         run: |
           cp turbobench_/${{ matrix.name }}.turbobench.exe.tbb turbobench.exe.tbb 2>/dev/null || true
+          dir *.tbb
           ./turbobench turbobench.exe -eFAST -V0 -E -v2
           ./turbobench turbobench.exe.tbb -p4
           mv -f turbobench.exe.md "${{ matrix.name }}.turbobench.exe.md"
