@@ -20,7 +20,7 @@ pulsar  = { path = "../pulsar-best",  optional = true }
 #simdlz = { path = "../turbobench_/simdlz", optional = true }
 ultrazip-ffi = { path = "../turbobench_/ultrazip-ffi", optional = true }
 libz-rs-sys = { path = "../zlib-rs/libz-rs-sys",  optional = true }
-#zmash-capi = { path = "../zmash/capi", optional = true }
+zmash-capi = { path = "../zmash/capi", optional = true }
 
 #structured-zstd-c = { path = "../structured-zstd/c-api", optional = true }
 
@@ -37,7 +37,7 @@ pulsar  = ["dep:pulsar"]
 #simdlz  = ["dep:simdlz"]
 ultrazip = ["dep:ultrazip-ffi"]
 zlib-rs = ["dep:libz-rs-sys"]
-#zmash   = ["dep:zmash-capi"]
+zmash   = ["dep:zmash-capi"]
 custom-prefix = []
 
 #szstd = ["dep:structured-zstd-c"]

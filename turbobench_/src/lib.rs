@@ -31,8 +31,8 @@ pub use ultrazip_ffi;
 #[cfg(feature = "zlib-rs")]
 pub use libz_rs_sys;
 
-//#[cfg(feature = "zmash")]
-//pub use zmash_capi;
+#[cfg(feature = "zmash")]
+pub use zmash_capi;
 
 //#[cfg(feature = "szstd")]
 //pub use structured_zstd_c;
