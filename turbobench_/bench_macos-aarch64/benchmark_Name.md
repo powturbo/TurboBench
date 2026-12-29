@@ -6,7 +6,7 @@
 
 ## Platform: macos-aarch64
 
-#### TurboBench: 2026.12.28 20:30 - Apple M1 (Virtual) (bold = pareto)  MB=1.000.000
+#### TurboBench: 2026.12.29 06:17 - Apple M1 (Virtual) (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|[ratio](benchmark_ratio.md)|[C MB/s](benchmark_CMBs.md)|[D MB/s](benchmark_DMBs.md)|[Rank](benchmark_Rank.md)|**Name**|[File](benchmark_File.md)|
 |---:|---:|---:|---:|---:|:---|:---|
@@ -23,7 +23,7 @@
 |64678729|30.52%|9.57|1021.25|11|libdeflate 12|silesia.tar|
 |67510621|31.85%|122.77|1062.76|8|libdeflate 6|silesia.tar|
 |100338342|47.34%|642.38|4417.87|26|lz4 1|silesia.tar|
-|77385621|36.51%|13.68|3810.50|31|lz4 12|silesia.tar|
+|77385621|36.51%|13.80|3810.50|31|lz4 12|silesia.tar|
 |81441820|38.43%|123.08|3990.73|34|lz4 3|silesia.tar|
 |83147688|39.23%|432.03|3398.88|24|lzav 1|silesia.tar|
 |73216492|34.54%|78.49|3043.47|18|lzav 2|silesia.tar|

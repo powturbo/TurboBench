@@ -6,7 +6,7 @@
 
 ## Platform: linux-aarch64
 
-#### TurboBench: 2026.12.28 19:29 - ARM Neoverse-N2 (bold = pareto)  MB=1.000.000
+#### TurboBench: 2026.12.29 06:19 - ARM Neoverse-N2 (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|**ratio%**|[C MB/s](benchmark_CMBs.md)|[D MB/s](benchmark_DMBs.md)|[Rank](benchmark_Rank.md)|[Name](benchmark_Name.md)|[File](benchmark_File.md)|
 |---:|---:|---:|---:|---:|:---|:---|
@@ -34,19 +34,19 @@
 |73216492|34.54%|59.12|1959.23|16|lzav 2|silesia.tar|
 |73499222|34.68%|246.38|446.19|33|brotli 1|silesia.tar|
 |73502797|34.68%|260.20|992.31|19|libdeflate 1|silesia.tar|
-|75650771|35.69%|144.76|458.32|37|igzip 3|silesia.tar|
+|75650771|35.69%|144.76|458.40|37|igzip 3|silesia.tar|
 |77259029|36.45%|174.72|796.65|34|zlib-turbo 1|silesia.tar|
 |77259029|36.45%|123.28|691.27|39|zlib 1|silesia.tar|
 |77385621|36.51%|14.66|$\color{green}{\textbf{3900.04}}$|30|$\color{green}{\textbf{lz4 12}}$|silesia.tar|
-|77819465|36.72%|259.41|446.41|40|igzip 2|silesia.tar|
-|79172278|37.35%|262.43|431.67|41|igzip 1|silesia.tar|
+|77819465|36.72%|259.41|447.03|40|igzip 2|silesia.tar|
+|79172278|37.35%|262.43|432.50|41|igzip 1|silesia.tar|
 |79354817|37.44%|290.35|742.15|38|zlib-ng 1|silesia.tar|
 |80028646|37.76%|14.80|$\color{green}{\textbf{4588.60}}$|35|$\color{green}{\textbf{misa77 5}}$|silesia.tar|
 |81441820|38.43%|130.63|3922.34|31|lz4 3|silesia.tar|
 |83147688|39.23%|426.90|2494.38|23|lzav 1|silesia.tar|
 |84774649|40.00%|160.23|4475.15|29|zxc 5|silesia.tar|
 |88245984|41.64%|$\color{green}{\textbf{735.18}}$|2678.03|24|$\color{green}{\textbf{minlz 4}}$|silesia.tar|
-|88773517|41.88%|416.58|431.96|42|igzip 0|silesia.tar|
+|88773517|41.88%|416.58|432.18|42|igzip 0|silesia.tar|
 |90280397|42.60%|119.50|$\color{green}{\textbf{5189.32}}$|36|$\color{green}{\textbf{misa77 3}}$|silesia.tar|
 |97928142|46.20%|323.83|$\color{green}{\textbf{5337.25}}$|25|$\color{green}{\textbf{zxc 3}}$|silesia.tar|
 |100338342|47.34%|$\color{green}{\textbf{784.41}}$|4493.27|22|$\color{green}{\textbf{lz4 1}}$|silesia.tar|
