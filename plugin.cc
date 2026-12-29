@@ -555,6 +555,10 @@ enum {
 #define _ZLING 0
 #endif
  P_ZLING,
+#ifndef _ZMASH
+#define _ZMASH 0
+#endif
+ P_ZLING,
 #ifndef _ZOPFLI
 #define _ZOPFLI 0
 #endif
@@ -1881,6 +1885,10 @@ EXTERN_C_END
 #include "libzling_/libzling_utils_mem.h"
   #endif
 
+  #if _ZMASH
+#include "zmash/zmash-ffi/include/zmash_ffi.h"
+  #endif
+
   #ifdef _LZ
 #include "../lz/x/beplugi.h"
   #endif
@@ -2379,6 +2387,7 @@ plugs_t plugs[] = {
   { P_ZLIB_RS,       "zlib-rs",       _ZLIB_RS,   "zlib-rs",              "zlib-rs",                         "1,2,3,4,5,6,7,8,9" },
   { P_ZLIB_TURBO,    "zlib-turbo",    _ZLIB_TURBO,"zlib-turbo",           "zlib-turbo",                      "1,2,3,4,5,6,7,8,9,10,11,12/t#" },
   { P_ZLING,         "zling",         _ZLING,     "libzling",             "Libzling",                        "0,1,2,3,4" },
+  { P_ZMASH,         "zmash",         _ZMASH,     "zmash",                "zmash",                           "1,2,3,4,5,6,7,8,9,10" },
   { P_ZOPFLI,        "zopfli",        _ZOPFLI,    "zopfli",               "zopfli",                          "" },
   { P_ZSTD,          "zstd",          _ZSTD,      "zstd",                 "zstd",                            "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,-1,-2,-3,-4,-5,-6,-7,-8,-9,-10,-20,-30,-40,-50.-60,-70,-80,-90,-99/d#" },
   { P_ZXC,           "zxc",           _ZXC,       "zxc",                  "zxc",                             "1,2,3,4,5,6,7/e#d#B#" },
@@ -3646,7 +3655,11 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
       #endif
 
       #if _ZLING
-    case P_ZLING:    return zling_compress(lev, in, inlen, out, outsize);
+    case P_ZLING:  return zling_compress(lev, in, inlen, out, outsize);
+      #endif
+
+      #if _ZMASH
+    case P_ZMASH:  return zmash_ffi_compress((const uint8_t*)in, inlen, (uint8_t*)out, outsize, lev);
       #endif
 
       #if _ZOPFLI
@@ -4790,6 +4803,10 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
     case P_ZLING: zling_decompress(in, inlen, out, outlen); break;
       #endif
 
+      #if _ZMASH
+    case P_ZMASH: return zmash_ffi_decompress((const uint8_t*)in, inlen, (uint8_t*)out, outlen);
+      #endif
+
       #if _ZSTD
     case P_ZSTD: 
       if(zstd_ddict) {
@@ -5429,11 +5446,12 @@ char *codver(int codec, char *v, char *s) {
       #if _ZLIB_NG
     case P_ZLIB_NG:  strcpy(s,zlibng_version()); break;
       #endif
-
      #if _ZLIB_TURBO
     case P_ZLIB_TURBO: sprintf(s, "v%s", zlib_turbo_version()); break;
       #endif
-
+      #if _ZMASH
+    case P_ZMASH:  return "v2026.12.29";
+      #endif
       #if _ZOPFLI
     case P_ZOPFLI:  return "v1.0.3";
       #endif
