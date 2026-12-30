@@ -982,6 +982,7 @@ $(PCO_C_BUILD)/Cargo.toml: $(PCODEC_SRCS)
 	@mkdir -p $(PCODEC_BUILD)
 	cp -a $(PCODEC_SRC)/. $(PCODEC_BUILD)/
 	sed -i.bak 's/crate-type = \["cdylib", "staticlib"\]/crate-type = ["rlib", "cdylib", "staticlib"]/' $(PCO_C_BUILD)/Cargo.toml
+PCO_C_ABS := $(shell cygpath -m '$(abspath $(PCO_C_BUILD))' 2>/dev/null || echo '$(abspath $(PCO_C_BUILD))')
 endif
 
 ZMASH_CAPI_CARGO :=
@@ -1055,7 +1056,7 @@ $(RUST_MANIFEST): $(RUST_DIR)/Cargo.toml | $(PCO_C_BUILD)/Cargo.toml $(ZMASH_CAP
 		-e 's|path[[:space:]]*=[[:space:]]*"\.\./mzstd/mzstd-ffi"|path = "$(abspath mzstd/mzstd-ffi)"|' \
 		-e 's|path[[:space:]]*=[[:space:]]*"\.\./turbobench_/minio-minlz"|path = "$(abspath turbobench_/minio-minlz)"|' \
 		-e 's|path[[:space:]]*=[[:space:]]*"\.\./turbobench_/orz-ffi"|path = "$(abspath turbobench_/orz-ffi)"|' \
-		-e 's|path[[:space:]]*=[[:space:]]*"\.\./pcodec/pco_c"|path = "$(abspath $(PCO_C_BUILD))"|' \
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./pcodec/pco_c"|path = "$(PCO_C_ABS)"|' \
 		-e 's|path[[:space:]]*=[[:space:]]*"\.\./pulsar-best"|path = "$(abspath pulsar-best)"|' \
 		-e 's|path[[:space:]]*=[[:space:]]*"\.\./zmash/capi"|path = "$(abspath $(ZMASH_CAPI_BUILD))"|' \
 		-e 's|path[[:space:]]*=[[:space:]]*"\.\./turbobench_/ultrazip-ffi"|path = "$(abspath turbobench_/ultrazip-ffi)"|' \
