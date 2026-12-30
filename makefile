@@ -986,8 +986,8 @@ endif
 
 ZMASH_CAPI_CARGO :=
 ifneq ($(wildcard zmash/.),)
-  RUST_FEATURES += zmash
-  PLG_FLAGS += -D_ZMASH -Izmash/capi/include
+RUST_FEATURES += zmash
+PLG_FLAGS += -D_ZMASH -Izmash/capi/include
 ZMASH_SRCS       := $(shell find zmash -type f \( -name '*.rs' -o -name '*.toml' \) -print 2>/dev/null)
 ZMASH_BUILD      := $(BUILD)/zmash
 ZMASH_CAPI_BUILD := $(ZMASH_BUILD)/capi
