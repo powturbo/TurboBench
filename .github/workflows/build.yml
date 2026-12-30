@@ -29,11 +29,14 @@ jobs:
       - run: git submodule update --init --recursive
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: nightly
+          components: rust-src
       - name: Setup Zig (master)
         uses: mlugg/setup-zig@v2
         with:
-          version: '0.17.0'
-#          version: master
+          version: master
+#          version: '0.17.0'
       - name: Install (Linux)
         run: |
           sudo apt-get update
@@ -62,6 +65,10 @@ jobs:
           brew install nasm libomp llvm golang
           echo "$(brew --prefix llvm)/bin" >> $GITHUB_PATH
           cc -v
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: nightly
+          components: rust-src
       - uses: mlugg/setup-zig@v2
         with:
           version: '0.17.0'
@@ -96,9 +103,14 @@ jobs:
             mingw-w64-ucrt-x86_64-go
       - name: Install Zig
         run: git submodule update --init --recursive
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: nightly
+          components: rust-src
       - uses: mlugg/setup-zig@v2
         with:
-          version: '0.17.0'
+          version: master
       - name: build
         run: make OPENZL=0 PIVCO=0
 
