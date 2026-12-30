@@ -96,7 +96,7 @@ jobs:
         with:
           toolchain: nightly
           components: rust-src
-      - name: Install Zig
+      - name: Setup Zig (master)
         uses: mlugg/setup-zig@v2
         with:
           version: '0.17.0'
