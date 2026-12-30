@@ -995,21 +995,29 @@ ZMASH_CAPI_BUILD := $(ZMASH_BUILD)/capi
 $(ZMASH_CAPI_BUILD)/Cargo.toml: $(ZMASH_SRCS) makefile
 	rm -rf $(ZMASH_BUILD) $(RUST_TARGET_DIR)/release/build/zmash-capi-* $(RUST_TARGET_DIR)/release/build/zmash-*
 	@mkdir -p $(ZMASH_BUILD)
-	cp -a zmash/. $(ZMASH_BUILD)/
+	cp -Rp zmash/. $(ZMASH_BUILD)/
 	rm -rf $(ZMASH_BUILD)/.git $(ZMASH_BUILD)/target
+	# BSD sed: [[:space:]] instead of \s, no \b
 	sed -i.bak -E \
-		-e 's|^name = "zmash"$$|name = "zmash_capi"|' \
-		-e 's|^\s*crate-type\s*=.*$$|crate-type = ["rlib"]|' \
+		-e 's|^name[[:space:]]*=[[:space:]]*"zmash"[[:space:]]*$$|name = "zmash_capi"|' \
+		-e 's|^[[:space:]]*crate-type[[:space:]]*=.*$$|crate-type = ["rlib"]|' \
 		$(ZMASH_CAPI_BUILD)/Cargo.toml
 	@echo "--> disable zmash capi build.rs (it builds its own no_std rlib -> E0152)"
-	sed -i -E '/^\s*build\s*=/d' $(ZMASH_CAPI_BUILD)/Cargo.toml
+	sed -i -E '/^[[:space:]]*build[[:space:]]*=/d' $(ZMASH_CAPI_BUILD)/Cargo.toml
 	rm -f $(ZMASH_CAPI_BUILD)/build.rs
 	@echo "--> strip panic_handler / lang items / global_allocator"
-	grep -rl --include='*.rs' -E 'panic_handler|#\[lang|global_allocator' $(ZMASH_BUILD) | \
-	  xargs -r sed -i -E \
-	    -e 's/#\[panic_handler\]/#[cfg(any())]/g' \
-	    -e 's/#\[lang\b/#[cfg(any())] #[lang/g' \
-	    -e 's/#\[global_allocator\]/#[cfg(any())]/g'
+	@find $(ZMASH_BUILD) -name '*.rs' -print | \
+		while IFS= read -r f; do \
+			sed -i.bak -E \
+				-e 's/#\[panic_handler\]/#[cfg(any())]/g' \
+				-e 's/#\[lang([[:space:]=])/#[cfg(any())] #[lang\1/g' \
+				-e 's/#\[global_allocator\]/#[cfg(any())]/g' \
+				"$$f"; \
+		done
+	# fail fast with a clear message instead of a cryptic rustc error
+	@grep -q '^[[:space:]]*crate-type[[:space:]]*=[[:space:]]*\["rlib"\]' $(ZMASH_CAPI_BUILD)/Cargo.toml \
+		|| { echo "ERROR: capi crate-type patch did not apply"; exit 1; }
+	@cat $(ZMASH_CAPI_BUILD)/Cargo.toml
 
 ZMASH_CAPI_CARGO = $(ZMASH_CAPI_BUILD)/Cargo.toml
 endif
