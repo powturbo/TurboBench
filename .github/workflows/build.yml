@@ -101,17 +101,18 @@ jobs:
             mingw-w64-ucrt-x86_64-llvm-openmp
             mingw-w64-ucrt-x86_64-nasm
             mingw-w64-ucrt-x86_64-go
-#           mingw-w64-ucrt-x86_64-rust
       - name: Install Zig
         run: git submodule update --init --recursive
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: master
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: nightly
           components: rust-src
-      - uses: mlugg/setup-zig@v2
-        with:
-          version: master
       - name: build
-        run: make OPENZL=0 PIVCO=0
+        run: \
+          export PATH="$(cygpath -u "$USERPROFILE")/.cargo/bin:$PATH"
+          make OPENZL=0 PIVCO=0
 

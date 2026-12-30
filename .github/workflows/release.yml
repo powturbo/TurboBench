@@ -45,21 +45,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-        with: 
-          fetch-depth: 0         
-          submodules: recursive
-      - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-          submodules: recursive
-
-
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0         # <-- IMPORTANT: fetch full history so git log finds older commits
-          submodules: recursive  # <-- Ensures submodules are initialized and cloned
-
+          fetch-depth: 0        
+          submodules: recursive 
       - name: Restore timestamps
         shell: bash
         run: |
@@ -108,10 +96,10 @@ jobs:
         with:
           toolchain: nightly
           components: rust-src
-      - name: Setup Zig (master)
+      - name: Install Zig
         uses: mlugg/setup-zig@v2
         with:
-          version: '0.17.0'
+          version: master
       # ---------------------------- Linux -----------------------------------------------------
       - name: Install (Linux)
         if: matrix.platform == 'linux'
@@ -228,7 +216,9 @@ jobs:
       - name: Build (Windows)
         if: matrix.platform == 'windows'
         shell: msys2 {0}
-        run: make STATIC=1 PHAZ=0
+        run: |
+          export PATH="$(cygpath -u "$USERPROFILE")/.cargo/bin:$PATH"
+          make STATIC=1 PHAZ=0
       - name: Benchmark (Windows)
         if: matrix.platform == 'windows'
         shell: msys2 {0}
