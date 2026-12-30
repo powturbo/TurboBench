@@ -1078,7 +1078,6 @@ endif
 $(RUST_LIB): $(RUST_MANIFEST)
 	$(RUST_EXP) RUSTFLAGS="$(RUSTFLAGS_EXTRA) -C panic=abort" cargo build --release $(RUST_TARGET) --manifest-path=$(RUST_MANIFEST) --target-dir=$(RUST_TARGET_DIR) $(RUST_FEATURES_ARG)
 
-
 #	@nm -g --defined-only $@ 2>/dev/null | \
 #		awk '/ ZSTD_/{print $$3, "szstd_" $$3} / ZDICT_/{print $$3, "szstd_" $$3}' | sort -u > $(RUST_SZSTD_MAP)
 #	@if [ -s $(RUST_SZSTD_MAP) ]; then \
