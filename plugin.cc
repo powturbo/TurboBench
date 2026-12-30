@@ -329,9 +329,10 @@ enum {
 #ifndef _CH
 #define _CH 0
 #endif
- P_MINLZCH,
  P_LZ4CH,
  P_LZMACH,
+ P_MLZCH,
+//P_MLZCHPIVCO,
 #ifndef _MISA77
 #define _MISA77 0
 #endif
@@ -1365,6 +1366,7 @@ size_t _mlzrsdecompress(unsigned char *in, size_t inlen, unsigned char *out, siz
   #if _CH
 //#include "ClickHouse/src/IO/LZMA/LZMA.h"
 #include "ClickHouse/src/Compression/MinLZ.h"
+#include "ClickHouse/src/Compression/MinLZPivco.h"
 #include "ClickHouse/src/Compression/LZ4_compress_faster.h"
 #include "ClickHouse/src/Compression/LZ4_decompress_faster.h"
 
@@ -2314,7 +2316,8 @@ plugs_t plugs[] = {
   { P_MEMLZ,         "memlz",         _MEMLZ,     "memlz",                "memlz",                           "" },
   { P_MINIZ,         "miniz",         _MINIZ,     "miniz",                "miniz",                           "1,2,3,4,5,6,7,8,9" },
   { P_MINLZ,         "minlz",         _MINLZ,     "minlz",                "minlz",                           "0,1,2,3,4,5,6,7,8,9" },
-  { P_MINLZCH,       "minlz-ch",      _CH,        "ClickHouse",           "minlz-CH",                        "1,2,4,5,6,7,-1" },
+  { P_MLZCH,         "minlz-ch",      _CH,        "ClickHouse",           "minlz-CH",                        "1,2,4,5,6,7,-1" },
+//{ P_MLZCHPIVCO,    "minlz-chpivco", _CH,        "ClickHouse",           "minlz-CH pivco",                  "" },
   { P_MINLZRS,       "minlz-rs",      _MINLZRS,   "minlz-rs",             "minlzrs",                         "0,1,2,3,4,5,6,7,8,9" },
   { P_MINLZC,        "minlzc",        _MINLZ,     "turbobench_/minlz-c",  "minlz-c",                         "0,1,2,3,4,5,6,7,8,9" },
   { P_MISA77,        "misa77",        _MISA77,    "misa77",               "misa77",                          "1,2,3,4,5,6,11,12,13" },
@@ -3147,10 +3150,6 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
       }
       #endif
 
-      #if _CH
-    case P_LZ4CH: return LZ4C::compress((const char *)in, inlen, (char *)out);
-      #endif
-
       #if _LZ4ULTRA
     case P_LZ4ULTRA:
       if(!strchr(prm,'Z')) {
@@ -3317,7 +3316,9 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
       #endif
 
       #if _CH
-    case P_MINLZCH: { int64_t rc = _mlzchcompress(in, inlen, out, outsize, lev); return rc; }
+    case P_LZ4CH: return LZ4C::compress((const char *)in, inlen, (char *)out);
+    case P_MLZCH:      { int64_t rc = _mlzchcompress(in, inlen, out, outsize, lev); return rc; }
+    //case P_MLZCHPIVCO:
       #endif
 
       #if _MINLZRS
@@ -4520,7 +4521,7 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
       #endif
 
       #if _CH
-    case P_MINLZCH: return _mlzchdecompress(in, inlen, out, outlen);                          
+    case P_MLZCH: return _mlzchdecompress(in, inlen, out, outlen);                          
       #endif
 
       #if _MINLZRS
