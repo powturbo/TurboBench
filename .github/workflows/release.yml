@@ -201,11 +201,10 @@ jobs:
         shell: bash
       - name: Install (Windows)
         if: matrix.platform == 'windows'
-        uses: msys2/setup-msys2@v2
+        uses: msys2/setup-msys2@v3
         with:
           msystem: ${{ matrix.msystem }}
           update: true
-          path-type: inherit
           install: >-
             git zip make cmake rsync
             mingw-w64-ucrt-x86_64-gcc

@@ -110,8 +110,10 @@ jobs:
       - name: Install Rust
         uses: dtolnay/rust-toolchain@nightly
         with:
+          toolchain: nightly-x86_64-pc-windows-gnu  
           components: rust-src
       - name: build
-        run: \
+        run: |
+          export PATH="$(cygpath -u "$USERPROFILE")/.cargo/bin:$PATH"
           make OPENZL=0 PIVCO=0
 
