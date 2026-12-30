@@ -112,7 +112,7 @@ jobs:
         uses: mlugg/setup-zig@v2
         with:
           version: '0.17.0'
-      # ------------------- Linux ------------------
+      # ---------------------------- Linux -----------------------------------------------------
       - name: Install (Linux)
         if: matrix.platform == 'linux'
         run: |
@@ -175,7 +175,7 @@ jobs:
           ls -l *.tbb >/dev/null || true
           ls -l turbobench_/*.tbb >/dev/null || true
 
-      # ------------------ macOS ------------------
+      # ------------------------------------ macOS ----------------------------------------------------------------------
       - name: Install (macOS)
         if: matrix.platform == 'macos'
         run: |
