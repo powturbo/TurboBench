@@ -921,7 +921,7 @@ endif
 #--- P --------------------------------------------------------------------------------------------------------------------
 #--- R ------------------------------------------------------------------------------------------------------------------
 ifneq ($(RUST), 0) #### Rust static library (ruststatic) 
-ifeq ($(OS), Linux)
+#ifeq ($(OS), Linux)
 RUST_DIR          := turbobench_
 RUST_PKG_NAME     := ruststatic
 RUST_TARGET_DIR   := $(BUILD)/rust
@@ -1092,7 +1092,7 @@ $(RUST_LIB): $(RUST_MANIFEST)
 rustlib: $(RUST_LIB)
 LIBS += $(RUST_LIB)
 .PHONY: rustlib
-endif # OS == Linux
+#endif # OS == Linux
 endif # RUST != 0
 
 #--- S ---------------------------------------------------------------------------------------------------------------------------
