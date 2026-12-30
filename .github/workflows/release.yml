@@ -91,15 +91,16 @@ jobs:
             stat -f '%Sm  %N' -t '%Y-%m-%d %H:%M:%S %z' -- ./turbobench_/benchmark.md ./turbobench_/bcm ./EC ./aocl-compression ./isa-l
           fi
           ls -l
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          toolchain: nightly
-          components: rust-src
       - name: Setup Zig (master)
         uses: mlugg/setup-zig@v2
         with:
           version: '0.17.0'
+      - name: Install Rust
+        if: matrix.platform != 'windows'
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: nightly
+          components: rust-src
       # ---------------------------- Linux -----------------------------------------------------
       - name: Install (Linux)
         if: matrix.platform == 'linux'
@@ -213,10 +214,17 @@ jobs:
             mingw-w64-ucrt-x86_64-llvm-openmp
             mingw-w64-ucrt-x86_64-nasm
             mingw-w64-ucrt-x86_64-go
+      - name: Install Rust
+        if: matrix.platform == 'windows'
+        uses: dtolnay/rust-toolchain@nightly
+        with:
+          toolchain: nightly-x86_64-pc-windows-gnu  
+          components: rust-src
       - name: Build (Windows)
         if: matrix.platform == 'windows'
         shell: msys2 {0}
         run: |
+          export PATH="$(cygpath -u "$USERPROFILE")/.cargo/bin:$PATH"
           make STATIC=1 PHAZ=0
       - name: Benchmark (Windows)
         if: matrix.platform == 'windows'
