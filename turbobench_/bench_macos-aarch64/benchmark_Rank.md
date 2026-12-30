@@ -6,7 +6,7 @@
 
 ## Platform: macos-aarch64
 
-#### TurboBench: 2026.12.29 06:17 - Apple M1 (Virtual) (bold = pareto)  MB=1.000.000
+#### TurboBench: 2026.12.30 06:19 - Apple M1 (Virtual) (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|[ratio](benchmark_ratio.md)|[C MB/s](benchmark_CMBs.md)|[D MB/s](benchmark_DMBs.md)|**Rank**|[Name](benchmark_Name.md)|[File](benchmark_File.md)|
 |---:|---:|---:|---:|---:|:---|:---|
@@ -26,7 +26,7 @@
 |67584996|31.89%|52.18|824.85|14|zlib-ng 9|silesia.tar|
 |64122989|30.25%|61.68|382.10|15|brotli 4|silesia.tar|
 |49426256|23.32%|$\color{green}{\textbf{0.47}}$|$\color{green}{\textbf{319.03}}$|16|$\color{green}{\textbf{brotli 11}}$|silesia.tar|
-|70060671|33.06%|12.74|4836.22|17|zxc 7|silesia.tar|
+|70060671|33.06%|13.03|4836.22|17|zxc 7|silesia.tar|
 |73216492|34.54%|78.49|3043.47|18|lzav 2|silesia.tar|
 |68891640|32.50%|107.51|806.05|19|zlib-ng 6|silesia.tar|
 |88245984|41.64%|$\color{green}{\textbf{885.35}}$|4192.75|20|$\color{green}{\textbf{minlz 4}}$|silesia.tar|
@@ -37,21 +37,21 @@
 |125918634|59.41%|$\color{green}{\textbf{5903.17}}$|4480.92|25|$\color{green}{\textbf{memlz}}$|silesia.tar|
 |100338342|47.34%|642.38|4417.87|26|lz4 1|silesia.tar|
 |68228431|32.19%|33.51|619.82|27|zlib 6|silesia.tar|
-|97928142|46.20%|273.63|7385.96|28|zxc 3|silesia.tar|
+|84774649|40.00%|144.99|7268.93|28|zxc 5|silesia.tar|
 |67644548|31.92%|13.11|609.78|29|zlib 9|silesia.tar|
-|84774649|40.00%|130.53|6949.78|30|zxc 5|silesia.tar|
+|97928142|46.20%|273.63|7637.20|30|zxc 3|silesia.tar|
 |77385621|36.51%|13.80|3810.50|31|lz4 12|silesia.tar|
 |77259029|36.45%|170.27|702.53|32|zlib-turbo 1|silesia.tar|
 |80028646|37.76%|17.42|$\color{green}{\textbf{8381.02}}$|33|$\color{green}{\textbf{misa77 5}}$|silesia.tar|
 |81441820|38.43%|123.08|3990.73|34|lz4 3|silesia.tar|
 |73499222|34.68%|227.80|326.20|35|brotli 1|silesia.tar|
 |90280397|42.60%|117.21|$\color{green}{\textbf{10038.25}}$|36|$\color{green}{\textbf{misa77 3}}$|silesia.tar|
-|75687144|35.71%|137.72|279.26|37|igzip 3|silesia.tar|
-|79354817|37.44%|236.56|691.01|38|zlib-ng 1|silesia.tar|
+|79354817|37.44%|236.56|691.01|37|zlib-ng 1|silesia.tar|
+|75687144|35.71%|139.07|279.26|38|igzip 3|silesia.tar|
 |77259029|36.45%|131.70|570.78|39|zlib 1|silesia.tar|
 |77806103|36.71%|228.42|270.34|40|igzip 2|silesia.tar|
-|79205669|37.37%|245.22|257.44|41|igzip 1|silesia.tar|
-|88857515|41.92%|324.75|254.06|42|igzip 0|silesia.tar|
+|79205669|37.37%|266.17|257.44|41|igzip 1|silesia.tar|
+|88857515|41.92%|324.75|258.91|42|igzip 0|silesia.tar|
 |211947520|100.00%|$\color{green}{\textbf{21146.12}}$|$\color{green}{\textbf{23808.98}}$|43|$\color{green}{\textbf{memcpy}}$|silesia.tar|
 
 ![Compression and decompression speed versus ratio](charts/benchmark_speed_vs_ratio.png)
