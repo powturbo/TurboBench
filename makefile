@@ -1049,17 +1049,17 @@ $(RUST_MANIFEST): $(RUST_DIR)/Cargo.toml | $(PCO_C_BUILD)/Cargo.toml $(ZMASH_CAP
 	cp $(RUST_DIR)/Cargo.toml $@
 	cp -a $(RUST_DIR)/src $(RUST_MANIFEST_DIR)/
 	sed -i.bak -E \
-		-e 's|path\s*=\s*"\.\./density"|path = "$(abspath density)"|' \
-		-e 's|path\s*=\s*"\.\./Glyd"|path = "$(abspath Glyd)"|' \
-		-e 's|path\s*=\s*"\.\./mbrotli/mbrotli-ffi"|path = "$(abspath mbrotli/mbrotli-ffi)"|' \
-		-e 's|path\s*=\s*"\.\./mzstd/mzstd-ffi"|path = "$(abspath mzstd/mzstd-ffi)"|' \
-		-e 's|path\s*=\s*"\.\./turbobench_/minio-minlz"|path = "$(abspath turbobench_/minio-minlz)"|' \
-		-e 's|path\s*=\s*"\.\./turbobench_/orz-ffi"|path = "$(abspath turbobench_/orz-ffi)"|' \
-		-e 's|path\s*=\s*"\.\./pcodec/pco_c"|path = "$(abspath $(PCO_C_BUILD))"|' \
-		-e 's|path\s*=\s*"\.\./pulsar-best"|path = "$(abspath pulsar-best)"|' \
-		-e 's|path\s*=\s*"\.\./zmash/capi"|path = "$(abspath $(ZMASH_CAPI_BUILD))"|' \
-		-e 's|path\s*=\s*"\.\./turbobench_/ultrazip-ffi"|path = "$(abspath turbobench_/ultrazip-ffi)"|' \
-		-e 's|path\s*=\s*"\.\./zlib-rs/libz-rs-sys"|path = "$(abspath zlib-rs/libz-rs-sys)"|' $@
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./density"|path = "$(abspath density)"|' \
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./Glyd"|path = "$(abspath Glyd)"|' \
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./mbrotli/mbrotli-ffi"|path = "$(abspath mbrotli/mbrotli-ffi)"|' \
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./mzstd/mzstd-ffi"|path = "$(abspath mzstd/mzstd-ffi)"|' \
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./turbobench_/minio-minlz"|path = "$(abspath turbobench_/minio-minlz)"|' \
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./turbobench_/orz-ffi"|path = "$(abspath turbobench_/orz-ffi)"|' \
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./pcodec/pco_c"|path = "$(abspath $(PCO_C_BUILD))"|' \
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./pulsar-best"|path = "$(abspath pulsar-best)"|' \
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./zmash/capi"|path = "$(abspath $(ZMASH_CAPI_BUILD))"|' \
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./turbobench_/ultrazip-ffi"|path = "$(abspath turbobench_/ultrazip-ffi)"|' \
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./zlib-rs/libz-rs-sys"|path = "$(abspath zlib-rs/libz-rs-sys)"|' $@
 
 #		-e 's|path\s*=\s*"\.\./turbobench_/simdlz"|path = "$(abspath turbobench_/simdlz)"|' \
 #		-e 's|path\s*=\s*"\.\./structured-zstd/c-api"|path = "$(abspath $(SZSTD_CAPI_BUILD))"|' 
