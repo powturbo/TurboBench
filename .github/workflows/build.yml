@@ -101,14 +101,14 @@ jobs:
             mingw-w64-ucrt-x86_64-llvm-openmp
             mingw-w64-ucrt-x86_64-nasm
             mingw-w64-ucrt-x86_64-go
-            mingw-w64-ucrt-x86_64-rust
+#           mingw-w64-ucrt-x86_64-rust
       - name: Install Zig
         run: git submodule update --init --recursive
-#      - name: Install Rust
-#        uses: dtolnay/rust-toolchain@stable
-#        with:
-#          toolchain: nightly
-#          components: rust-src
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: nightly
+          components: rust-src
       - uses: mlugg/setup-zig@v2
         with:
           version: master
