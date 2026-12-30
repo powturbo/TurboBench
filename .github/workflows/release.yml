@@ -205,6 +205,7 @@ jobs:
         with:
           msystem: ${{ matrix.msystem }}
           update: true
+          path-type: inherit
           install: >-
             git zip make cmake rsync
             mingw-w64-ucrt-x86_64-gcc
@@ -217,7 +218,6 @@ jobs:
         if: matrix.platform == 'windows'
         shell: msys2 {0}
         run: |
-          export PATH="$(cygpath -u "$USERPROFILE")/.cargo/bin:$PATH"
           make STATIC=1 PHAZ=0
       - name: Benchmark (Windows)
         if: matrix.platform == 'windows'
