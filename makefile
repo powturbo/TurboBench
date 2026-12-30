@@ -1102,7 +1102,7 @@ $(RUST_LIB): $(RUST_MANIFEST)
 rustlib: $(RUST_LIB)
 LIBS += $(RUST_LIB)
 ifeq ($(OS),Windows)
-LDFLAGS += -lsynchronization -lws2_32 -lntdll
+LDFLAGS += -lsynchronization -lws2_32 -lntdll -luserenv
 endif
 .PHONY: rustlib
 #endif # OS == Linux
