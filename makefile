@@ -932,13 +932,13 @@ RUSTFLAGS_EXTRA := -C target-feature=+bmi1,+bmi2,+lzcnt,+avx2
 endif
 
 RUST_FEATURES :=
-ifneq ($(wildcard density/.),)
-  RUST_FEATURES += density
-  PLG_FLAGS += -D_DENSITY
-endif
 ifneq ($(wildcard Glyd/.),)
   RUST_FEATURES += glyd
   PLG_FLAGS += -D_GLYD
+endif
+ifneq ($(wildcard density/.),)
+  RUST_FEATURES += density
+  PLG_FLAGS += -D_DENSITY
 endif
 ifneq ($(wildcard mbrotli/.),)
   RUST_FEATURES += mbrotli
@@ -1051,6 +1051,8 @@ space := $(empty) $(empty)
 RUST_FEATURES_CSV := $(subst $(space),$(comma),$(strip $(RUST_FEATURES)))
 RUST_FEATURES_ARG := $(if $(RUST_FEATURES_CSV),--features=$(RUST_FEATURES_CSV))
 
+wpath = $(subst \,/,$(shell cygpath -m '$(abspath $(1))' 2>/dev/null || echo '$(abspath $(1))'))
+
 # ---------- generate ruststatic manifest (patches run first) ----------
 $(RUST_MANIFEST): $(RUST_DIR)/Cargo.toml | $(PCO_C_BUILD)/Cargo.toml $(ZMASH_CAPI_CARGO) $(SZSTD_CAPI_CARGO)
 	@echo "--> generating $(RUST_MANIFEST)"
@@ -1058,17 +1060,17 @@ $(RUST_MANIFEST): $(RUST_DIR)/Cargo.toml | $(PCO_C_BUILD)/Cargo.toml $(ZMASH_CAP
 	cp $(RUST_DIR)/Cargo.toml $@
 	cp -a $(RUST_DIR)/src $(RUST_MANIFEST_DIR)/
 	sed -i.bak -E \
-		-e 's|path[[:space:]]*=[[:space:]]*"\.\./density"|path = "$(abspath density)"|' \
-		-e 's|path[[:space:]]*=[[:space:]]*"\.\./Glyd"|path = "$(abspath Glyd)"|' \
-		-e 's|path[[:space:]]*=[[:space:]]*"\.\./mbrotli/mbrotli-ffi"|path = "$(abspath mbrotli/mbrotli-ffi)"|' \
-		-e 's|path[[:space:]]*=[[:space:]]*"\.\./mzstd/mzstd-ffi"|path = "$(abspath mzstd/mzstd-ffi)"|' \
-		-e 's|path[[:space:]]*=[[:space:]]*"\.\./turbobench_/minio-minlz"|path = "$(abspath turbobench_/minio-minlz)"|' \
-		-e 's|path[[:space:]]*=[[:space:]]*"\.\./turbobench_/orz-ffi"|path = "$(abspath turbobench_/orz-ffi)"|' \
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./density"|path = "$(call wpath,density)"|' \
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./Glyd"|path = "$(call wpath,Glyd)"|' \
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./mbrotli/mbrotli-ffi"|path = "$(call wpath,mbrotli/mbrotli-ffi)"|' \
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./mzstd/mzstd-ffi"|path = "$(call wpath,mzstd/mzstd-ffi)"|' \
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./turbobench_/minio-minlz"|path = "$(call wpath,turbobench_/minio-minlz)"|' \
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./turbobench_/orz-ffi"|path = "$(call wpath,turbobench_/orz-ffi)"|' \
 		-e 's|path[[:space:]]*=[[:space:]]*"\.\./pcodec/pco_c"|path = "$(PCO_C_ABS)"|' \
-		-e 's|path[[:space:]]*=[[:space:]]*"\.\./pulsar-best"|path = "$(abspath pulsar-best)"|' \
-		-e 's|path[[:space:]]*=[[:space:]]*"\.\./zmash/capi"|path = "$(abspath $(ZMASH_CAPI_BUILD))"|' \
-		-e 's|path[[:space:]]*=[[:space:]]*"\.\./turbobench_/ultrazip-ffi"|path = "$(abspath turbobench_/ultrazip-ffi)"|' \
-		-e 's|path[[:space:]]*=[[:space:]]*"\.\./zlib-rs/libz-rs-sys"|path = "$(abspath zlib-rs/libz-rs-sys)"|' $@
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./pulsar-best"|path = "$(call wpath,pulsar-best)"|' \
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./zmash/capi"|path = "$(call wpath,$(ZMASH_CAPI_BUILD))"|' \
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./turbobench_/ultrazip-ffi"|path = "$(call wpath,turbobench_/ultrazip-ffi)"|' \
+		-e 's|path[[:space:]]*=[[:space:]]*"\.\./zlib-rs/libz-rs-sys"|path = "$(call wpath,zlib-rs/libz-rs-sys)"|' $@
 
 #		-e 's|path\s*=\s*"\.\./turbobench_/simdlz"|path = "$(abspath turbobench_/simdlz)"|' \
 #		-e 's|path\s*=\s*"\.\./structured-zstd/c-api"|path = "$(abspath $(SZSTD_CAPI_BUILD))"|' 
