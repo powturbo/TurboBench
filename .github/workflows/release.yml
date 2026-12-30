@@ -99,7 +99,7 @@ jobs:
       - name: Install Zig
         uses: mlugg/setup-zig@v2
         with:
-          version: version: '0.17.0'
+          version: '0.17.0'
       # ---------------------------- Linux -----------------------------------------------------
       - name: Install (Linux)
         if: matrix.platform == 'linux'
