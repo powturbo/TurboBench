@@ -1101,6 +1101,9 @@ $(RUST_LIB): $(RUST_MANIFEST)
 
 rustlib: $(RUST_LIB)
 LIBS += $(RUST_LIB)
+ifeq ($(OS),Windows)
+LDFLAGS += -lsynchronization
+endif
 .PHONY: rustlib
 #endif # OS == Linux
 endif # RUST != 0
