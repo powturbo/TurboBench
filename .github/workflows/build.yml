@@ -40,7 +40,7 @@ jobs:
           sudo apt-get install -y nasm libomp-dev golang
           ls -l
       - name: Build (Linux)
-        run: make BLOSC=0 OPENZL=0 PIVCO=0 RUST=0
+        run: make BLOSC=0 OPENZL=0 PIVCO=0
 
   macos:
     runs-on: '${{ matrix.os }}'
@@ -66,7 +66,7 @@ jobs:
         with:
           version: '0.17.0'
       - name: build
-        run: make OPENZL=0 PIVCO=0 RUST=0
+        run: make OPENZL=0 PIVCO=0
 
   windows:
     runs-on: windows-latest
@@ -100,5 +100,5 @@ jobs:
         with:
           version: '0.17.0'
       - name: build
-        run: make OPENZL=0 PIVCO=0 RUST=0
+        run: make OPENZL=0 PIVCO=0
 
