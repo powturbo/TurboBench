@@ -3300,6 +3300,8 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
       #define BROTLI_DEFAULT_WINDOW 22
       #define BROTLI_DEFAULT_MODE 0
       #define BROTLI_LARGE_MAX_WINDOW_BITS 30
+
+
       unsigned lgwin = BROTLI_DEFAULT_WINDOW, mode = BROTLI_DEFAULT_MODE; size_t esize = outsize;
       if(q = strchr(prm,'w'))              lgwin = atoi(q+(q[1]=='='?2:1));     // window specified by local parameter w
       else if(dsize)                       lgwin = bsr32(dsize)-powof2(dsize);  // window specified by global option -d
