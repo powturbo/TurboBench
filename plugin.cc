@@ -3297,6 +3297,8 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
 //=== M =============================================================================================================================
       #if _MBROTLI
     case P_MBROTLI: { 
+      #define BROTLI_DEFAULT_WINDOW 22
+      #define BROTLI_DEFAULT_MODE 0
       unsigned lgwin = BROTLI_DEFAULT_WINDOW, mode = BROTLI_DEFAULT_MODE; size_t esize = outsize;
       if(q = strchr(prm,'w'))              lgwin = atoi(q+(q[1]=='='?2:1));     // window specified by local parameter w
       else if(dsize)                       lgwin = bsr32(dsize)-powof2(dsize);  // window specified by global option -d
@@ -3304,6 +3306,8 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
       else                               { lgwin = bsr32(inlen)-powof2(inlen); lgwin = min(lgwin,BROTLI_LARGE_MAX_WINDOW_BITS); }// set large window brotli
       int rc = mbrotli_compress((const uint8_t*)in, inlen, (uint8_t*)out, &esize, lev, lgwin);
       return rc?0:esize;
+      #undef BROTLI_DEFAULT_WINDOW
+      #undef BROTLI_DEFAULT_MODE
     }
       #endif
 
