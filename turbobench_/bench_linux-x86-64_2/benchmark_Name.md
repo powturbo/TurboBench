@@ -6,7 +6,7 @@
 
 ## Platform: linux-x86_64
 
-#### TurboBench: 2026.12.30 04:55 - AMD EPYC 9V45 96-Core Processor (bold = pareto)  MB=1.000.000
+#### TurboBench: 2026.12.31 05:27 - AMD EPYC 9V45 96-Core Processor (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|[ratio%](benchmark_ratio.md)|[C MB/s](benchmark_CMBs.md)|[D MB/s](benchmark_DMBs.md)|[Rank](benchmark_Rank.md)|**Name**|[File](benchmark_File.md)|
 |---:|---:|---:|---:|---:|:---|:---|
@@ -22,9 +22,9 @@
 |47179633|22.26%|$\color{green}{\textbf{15.00}}$|$\color{green}{\textbf{20.32}}$|5🥉|$\color{green}{\textbf{bwtsatan 8b68m}}$|silesia.tar|
 |48389379|22.83%|10.97|15.59|12|bwtsatan 9|silesia.tar|
 |47120849|22.23%|$\color{green}{\textbf{11.74}}$|$\color{green}{\textbf{15.80}}$|8|$\color{green}{\textbf{bwtsatan 9b68m}}$|silesia.tar|
-|54047310|25.50%|$\color{green}{\textbf{31.51}}$|$\color{green}{\textbf{74.34}}$|7|$\color{green}{\textbf{kanzi 5}}$|silesia.tar|
+|54047310|25.50%|$\color{green}{\textbf{32.54}}$|$\color{green}{\textbf{77.86}}$|7|$\color{green}{\textbf{kanzi 5}}$|silesia.tar|
 |49370753|23.29%|$\color{green}{\textbf{27.09}}$|47.14|6|$\color{green}{\textbf{kanzi 6}}$|silesia.tar|
-|47194269|22.27%|$\color{green}{\textbf{20.74}}$|$\color{green}{\textbf{30.99}}$|3🥇|$\color{green}{\textbf{kanzi 7}}$|silesia.tar|
+|47194269|22.27%|$\color{green}{\textbf{20.74}}$|$\color{green}{\textbf{31.48}}$|3🥇|$\color{green}{\textbf{kanzi 7}}$|silesia.tar|
 |211947520|100.00%|$\color{green}{\textbf{14845.38}}$|$\color{green}{\textbf{14936.40}}$|16|$\color{green}{\textbf{memcpy}}$|silesia.tar|
 
 ![Compression and decompression speed versus ratio](charts/benchmark_speed_vs_ratio.png)
