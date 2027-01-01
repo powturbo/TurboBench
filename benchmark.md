@@ -1,7 +1,7 @@
 # TurboBench Silesia Corpus x86_64 aarch64 risc-v64
 ## Platform: linux-aarch64
 
-#### TurboBench: 2026.12.31 21:11 - ARM Neoverse-N2 (bold = pareto)  MB=1.000.000
+#### TurboBench: 2027.01.01 05:35 - ARM Neoverse-V3 (bold = pareto)  MB=1.000.000
 |C Size|ratio%|C MB/s|D MB/s|Rank|Name|File|
 |--------:|-----:|--------:|--------:|----------------|----------------|------------------------------|
 |49426256| 23.32%   |$\color{green}{\textbf{0.57}}$|$\color{green}{\textbf{396.93}}$|21 |$\color{green}{\textbf{brotli 11}}$|silesia.tar|
@@ -36,14 +36,14 @@
 |77259029| 36.45%   |123.28|691.27|42 |zlib 1|silesia.tar|
 |77385621| 36.51%   |14.66|3900.04|34 |lz4 12|silesia.tar|
 |77819465| 36.72%   |266.89|465.14|43 |igzip 2|silesia.tar|
-|79172278| 37.35%   |270.71|449.51|44 |igzip 1|silesia.tar|
+|79172278| 37.35%   |271.41|449.51|44 |igzip 1|silesia.tar|
 |79354817| 37.44%   |290.35|742.15|41 |zlib-ng 1|silesia.tar|
 |80028646| 37.76%   |14.80|$\color{green}{\textbf{4588.60}}$|39 |$\color{green}{\textbf{misa77 5}}$|silesia.tar|
 |81441820| 38.43%   |130.63|3922.34|35 |lz4 3|silesia.tar|
 |83147688| 39.23%   |426.90|2494.38|28 |lzav 1|silesia.tar|
-|84774649| 40.00%   |171.98|$\color{green}{\textbf{7138.92}}$|29 |$\color{green}{\textbf{zxc 5}}$|silesia.tar|
+|84774649| 40.00%   |172.35|$\color{green}{\textbf{7138.92}}$|29 |$\color{green}{\textbf{zxc 5}}$|silesia.tar|
 |88245984| 41.64%   |$\color{green}{\textbf{735.18}}$|2678.03|26 |$\color{green}{\textbf{minlz 4}}$|silesia.tar|
-|88773517| 41.88%   |442.24|452.61|45 |igzip 0|silesia.tar|
+|88773517| 41.88%   |442.33|452.61|45 |igzip 0|silesia.tar|
 |90280397| 42.60%   |119.50|5189.32|38 |misa77 3|silesia.tar|
 |97928142| 46.20%   |361.92|$\color{green}{\textbf{8222.99}}$|24 |$\color{green}{\textbf{zxc 3}}$|silesia.tar|
 |100338342| 47.34%   |$\color{green}{\textbf{784.41}}$|4493.27|25 |$\color{green}{\textbf{lz4 1}}$|silesia.tar|
@@ -54,7 +54,7 @@
 
 ## Platform: linux-riscv64
 
-#### TurboBench: 2026.12.31 23:35 - Scaleway EM-RV1-C4M16S128-A (bold = pareto)  MB=1.000.000
+#### TurboBench: 2027.01.01 07:02 - Scaleway EM-RV1-C4M16S128-A (bold = pareto)  MB=1.000.000
 |C Size|ratio%|C MB/s|D MB/s|Rank|Name|File|
 |--------:|-----:|--------:|--------:|----------------|----------------|------------------------------|
 |52284094| 24.67%   |$\color{green}{\textbf{0.34}}$|$\color{green}{\textbf{98.97}}$|18 |$\color{green}{\textbf{zstd 22}}$|silesia.tar|
@@ -93,12 +93,12 @@
 |80028646| 37.76%   |3.14|191.45|39 |misa77 5|silesia.tar|
 |81441820| 38.43%   |27.02|$\color{green}{\textbf{279.85}}$|28 |$\color{green}{\textbf{lz4 3}}$|silesia.tar|
 |83147688| 39.23%   |73.33|207.84|29 |lzav 1|silesia.tar|
-|84774649| 40.00%   |7.63|126.35|41 |zxc 5|silesia.tar|
+|84774649| 40.00%   |7.63|126.50|41 |zxc 5|silesia.tar|
 |88245984| 41.64%   |87.14|67.86|45 |minlz 4|silesia.tar|
 |88857515| 41.92%   |57.09|103.37|42 |igzip 0|silesia.tar|
 |90280397| 42.60%   |16.72|218.10|38 |misa77 3|silesia.tar|
 |95266170| 44.95%   |2.39|$\color{green}{\textbf{303.30}}$|44 |$\color{green}{\textbf{aceapex 3}}$|silesia.tar|
-|97928142| 46.20%   |19.96|134.05|43 |zxc 3|silesia.tar|
+|97928142| 46.20%   |19.97|134.05|43 |zxc 3|silesia.tar|
 |100338342| 47.34%   |$\color{green}{\textbf{161.76}}$|$\color{green}{\textbf{319.71}}$|22 |$\color{green}{\textbf{lz4 1}}$|silesia.tar|
 |125918634| 59.41%   |$\color{green}{\textbf{241.48}}$|284.38|26 |$\color{green}{\textbf{memlz}}$|silesia.tar|
 |130490328| 61.57%   |63.25|$\color{green}{\textbf{422.57}}$|33 |$\color{green}{\textbf{aceapex 1}}$|silesia.tar|
@@ -107,7 +107,7 @@
 
 ## Platform: linux-x86_64
 
-#### TurboBench: 2026.12.31 21:11 - AMD EPYC 9V45 96-Core Processor (bold = pareto)  MB=1.000.000
+#### TurboBench: 2027.01.01 05:49 - AMD EPYC 9V74 80-Core Processor (bold = pareto)  MB=1.000.000
 |C Size|ratio%|C MB/s|D MB/s|Rank|Name|File|
 |--------:|-----:|--------:|--------:|----------------|----------------|------------------------------|
 |49426256| 23.32%   |$\color{green}{\textbf{0.46}}$|$\color{green}{\textbf{251.05}}$|22 |$\color{green}{\textbf{brotli 11}}$|silesia.tar|
@@ -161,7 +161,7 @@
 
 ## Platform: linux-x86_64
 
-#### TurboBench: 2026.12.31 21:13 - AMD EPYC 9V45 96-Core Processor (bold = pareto)  MB=1.000.000
+#### TurboBench: 2027.01.01 05:51 - AMD EPYC 9V74 80-Core Processor (bold = pareto)  MB=1.000.000
 |C Size|ratio%|C MB/s|D MB/s|Rank|Name|File|
 |--------:|-----:|--------:|--------:|----------------|----------------|------------------------------|
 |47120849| 22.23%   |$\color{green}{\textbf{11.74}}$|$\color{green}{\textbf{15.80}}$|8 |$\color{green}{\textbf{bwtsatan 9b68m}}$|silesia.tar|
@@ -184,7 +184,7 @@
 
 ## Platform: macos-aarch64
 
-#### TurboBench: 2026.12.31 21:15 - Apple M1 (Virtual) (bold = pareto)  MB=1.000.000
+#### TurboBench: 2027.01.01 05:42 - Apple M1 (Virtual) (bold = pareto)  MB=1.000.000
 |C Size|ratio|C MB/s|D MB/s|Rank|Name|File|
 |--------:|-----:|--------:|--------:|----------------|----------------|------------------------------|
 |49426256| 23.32%   |$\color{green}{\textbf{0.56}}$|$\color{green}{\textbf{414.54}}$|18 |$\color{green}{\textbf{brotli 11}}$|silesia.tar|
@@ -237,16 +237,16 @@
 
 ## Platform: windows-x86_64
 
-#### TurboBench: 2026.12.31 21:05 - AMD EPYC 9V45 96-Core Processor (bold = pareto)  MB=1.000.000
+#### TurboBench: 2027.01.01 05:41 - INTEL(R) XEON(R) PLATINUM 8573C (bold = pareto)  MB=1.000.000
 |C Size|ratio%|C MB/s|D MB/s|Rank|Name|File|
 |--------:|-----:|--------:|--------:|----------------|----------------|------------------------------|
-|27982870| 36.78%   |$\color{green}{\textbf{20.67}}$|$\color{green}{\textbf{4428.51}}$|1👑|$\color{green}{\textbf{zxc 7}}$|turbobench.exe|
-|28602808| 37.60%   |$\color{green}{\textbf{396.60}}$|913.67|2🏆|$\color{green}{\textbf{igzip 3}}$|turbobench.exe|
-|29174755| 38.35%   |$\color{green}{\textbf{655.69}}$|904.02|3🥇|$\color{green}{\textbf{igzip 2}}$|turbobench.exe|
-|29727800| 39.08%   |$\color{green}{\textbf{707.32}}$|893.19|4🥈|$\color{green}{\textbf{igzip 1}}$|turbobench.exe|
-|32434203| 42.63%   |213.44|$\color{green}{\textbf{6743.25}}$|6 |$\color{green}{\textbf{zxc 5}}$|turbobench.exe|
-|33438906| 43.95%   |701.01|853.42|7 |igzip 0|turbobench.exe|
-|37105639| 48.77%   |$\color{green}{\textbf{906.69}}$|5102.78|5🥉|$\color{green}{\textbf{aocl-lz4 0}}$|turbobench.exe|
-|41326213| 54.32%   |335.80|$\color{green}{\textbf{7869.80}}$|8 |$\color{green}{\textbf{zxc 3}}$|turbobench.exe|
+|27999900| 36.80%   |$\color{green}{\textbf{15.30}}$|$\color{green}{\textbf{3264.79}}$|1👑|$\color{green}{\textbf{zxc 7}}$|turbobench.exe|
+|28603670| 37.59%   |$\color{green}{\textbf{364.75}}$|701.94|2🏆|$\color{green}{\textbf{igzip 3}}$|turbobench.exe|
+|29178640| 38.35%   |$\color{green}{\textbf{498.90}}$|682.57|3🥇|$\color{green}{\textbf{igzip 2}}$|turbobench.exe|
+|29732646| 39.08%   |$\color{green}{\textbf{535.85}}$|677.79|4🥈|$\color{green}{\textbf{igzip 1}}$|turbobench.exe|
+|32424580| 42.62%   |162.79|$\color{green}{\textbf{4820.14}}$|6 |$\color{green}{\textbf{zxc 5}}$|turbobench.exe|
+|33443033| 43.95%   |500.08|645.04|7 |igzip 0|turbobench.exe|
+|37115910| 48.78%   |$\color{green}{\textbf{660.94}}$|3721.67|5🥉|$\color{green}{\textbf{aocl-lz4 0}}$|turbobench.exe|
+|39958795| 52.52%   |237.59|$\color{green}{\textbf{5345.36}}$|8 |$\color{green}{\textbf{zxc 3}}$|turbobench.exe|
 
 
