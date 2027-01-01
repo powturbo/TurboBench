@@ -6,7 +6,7 @@
 
 ## Platform: linux-x86_64
 
-#### TurboBench: 2026.12.31 05:25 - AMD EPYC 9V45 96-Core Processor (bold = pareto)  MB=1.000.000
+#### TurboBench: 2027.01.01 05:49 - AMD EPYC 9V74 80-Core Processor (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|**ratio%**|[C MB/s](benchmark_CMBs.md)|[D MB/s](benchmark_DMBs.md)|[Rank](benchmark_Rank.md)|[Name](benchmark_Name.md)|[File](benchmark_File.md)|
 |---:|---:|---:|---:|---:|:---|:---|
@@ -31,14 +31,14 @@
 |68228431|32.19%|25.56|486.17|37|zlib 6|silesia.tar|
 |68541226|32.34%|2.80|$\color{green}{\textbf{6803.00}}$|9|$\color{green}{\textbf{misa77 6}}$|silesia.tar|
 |68891640|32.50%|113.66|1043.09|16|zlib-ng 6|silesia.tar|
-|70060671|33.06%|15.70|4722.85|17|zxc 7|silesia.tar|
+|70060671|33.06%|15.70|4811.08|17|zxc 7|silesia.tar|
 |73193704|34.53%|$\color{green}{\textbf{404.54}}$|1282.97|14|$\color{green}{\textbf{zstd 1}}$|silesia.tar|
 |73216492|34.54%|61.01|1869.40|18|lzav 2|silesia.tar|
 |73499222|34.68%|233.47|306.47|42|brotli 1|silesia.tar|
 |73502797|34.68%|188.47|754.06|35|libdeflate 1|silesia.tar|
 |75093839|35.43%|$\color{green}{\textbf{431.52}}$|1122.56|21|$\color{green}{\textbf{igzip 3}}$|silesia.tar|
 |75616247|35.68%|$\color{green}{\textbf{910.62}}$|1724.38|11|$\color{green}{\textbf{zmash 1}}$|silesia.tar|
-|76581595|36.13%|663.28|1076.50|24|igzip 2|silesia.tar|
+|76581595|36.13%|671.79|1076.50|24|igzip 2|silesia.tar|
 |77259029|36.45%|126.60|486.03|45|zlib-turbo 1|silesia.tar|
 |77259029|36.45%|90.48|455.29|46|zlib 1|silesia.tar|
 |77385621|36.51%|17.36|5848.76|32|lz4 12|silesia.tar|
@@ -53,7 +53,7 @@
 |90280397|42.60%|120.39|$\color{green}{\textbf{8432.03}}$|38|$\color{green}{\textbf{misa77 3}}$|silesia.tar|
 |97928142|46.20%|358.16|8394.29|28|zxc 3|silesia.tar|
 |100338342|47.34%|802.43|5911.24|26|lz4 1|silesia.tar|
-|101737172|48.00%|886.43|5885.96|27|aocl-lz4 0|silesia.tar|
+|101737172|48.00%|887.81|5885.96|27|aocl-lz4 0|silesia.tar|
 |125918634|59.41%|$\color{green}{\textbf{3538.12}}$|2292.54|39|$\color{green}{\textbf{memlz}}$|silesia.tar|
 |130490328|61.57%|564.43|$\color{green}{\textbf{9668.70}}$|30|$\color{green}{\textbf{aceapex 1}}$|silesia.tar|
 |211947520|100.00%|$\color{green}{\textbf{14477.29}}$|$\color{green}{\textbf{15129.38}}$|47|$\color{green}{\textbf{memcpy}}$|silesia.tar|

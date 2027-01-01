@@ -6,7 +6,7 @@
 
 ## Platform: linux-x86_64
 
-#### TurboBench: 2026.12.31 05:25 - AMD EPYC 9V45 96-Core Processor (bold = pareto)  MB=1.000.000
+#### TurboBench: 2027.01.01 05:49 - AMD EPYC 9V74 80-Core Processor (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|[ratio%](benchmark_ratio.md)|[C MB/s](benchmark_CMBs.md)|**D MB/s**|[Rank](benchmark_Rank.md)|[Name](benchmark_Name.md)|[File](benchmark_File.md)|
 |---:|---:|---:|---:|---:|:---|:---|
@@ -18,10 +18,10 @@
 |84774649|40.00%|184.02|7041.45|29|zxc 5|silesia.tar|
 |68541226|32.34%|2.80|$\color{green}{\textbf{6803.00}}$|9|$\color{green}{\textbf{misa77 6}}$|silesia.tar|
 |100338342|47.34%|802.43|5911.24|26|lz4 1|silesia.tar|
-|101737172|48.00%|886.43|5885.96|27|aocl-lz4 0|silesia.tar|
+|101737172|48.00%|887.81|5885.96|27|aocl-lz4 0|silesia.tar|
 |77385621|36.51%|17.36|5848.76|32|lz4 12|silesia.tar|
 |81441820|38.43%|134.08|5597.30|34|lz4 3|silesia.tar|
-|70060671|33.06%|15.70|4722.85|17|zxc 7|silesia.tar|
+|70060671|33.06%|15.70|4811.08|17|zxc 7|silesia.tar|
 |52598845|24.82%|$\color{green}{\textbf{2.15}}$|$\color{green}{\textbf{3362.97}}$|1👑|$\color{green}{\textbf{misa77 13}}$|silesia.tar|
 |88245984|41.64%|778.04|3253.87|25|minlz 4|silesia.tar|
 |58060327|27.39%|$\color{green}{\textbf{47.96}}$|3139.78|2🏆|$\color{green}{\textbf{misa77 11}}$|silesia.tar|
@@ -37,7 +37,7 @@
 |66133500|31.20%|$\color{green}{\textbf{244.41}}$|1166.01|7|$\color{green}{\textbf{zstd 3}}$|silesia.tar|
 |59071700|27.87%|$\color{green}{\textbf{57.67}}$|1127.43|6|$\color{green}{\textbf{zstd 9}}$|silesia.tar|
 |75093839|35.43%|$\color{green}{\textbf{431.52}}$|1122.56|21|$\color{green}{\textbf{igzip 3}}$|silesia.tar|
-|76581595|36.13%|663.28|1076.50|24|igzip 2|silesia.tar|
+|76581595|36.13%|671.79|1076.50|24|igzip 2|silesia.tar|
 |67584996|31.89%|50.03|1067.83|13|zlib-ng 9|silesia.tar|
 |78111974|36.85%|725.47|1049.25|33|igzip 1|silesia.tar|
 |68891640|32.50%|113.66|1043.09|16|zlib-ng 6|silesia.tar|

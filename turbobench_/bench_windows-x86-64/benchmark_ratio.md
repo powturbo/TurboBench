@@ -6,62 +6,23 @@
 
 ## Platform: windows-x86_64
 
-#### TurboBench: 2026.12.31 05:41 - AMD EPYC 7763 64-Core Processor (bold = pareto)  MB=1.000.000
+#### TurboBench: 2027.01.01 05:41 - INTEL(R) XEON(R) PLATINUM 8573C (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|**ratio%**|[C MB/s](benchmark_CMBs.md)|[D MB/s](benchmark_DMBs.md)|[Rank](benchmark_Rank.md)|[Name](benchmark_Name.md)|[File](benchmark_File.md)|
 |---:|---:|---:|---:|---:|:---|:---|
-|17684827|23.25%|$\color{green}{\textbf{0.38}}$|$\color{green}{\textbf{263.20}}$|18|$\color{green}{\textbf{brotli 11}}$|turbobench.exe|
-|18906425|24.86%|$\color{green}{\textbf{1.90}}$|$\color{green}{\textbf{891.54}}$|7|$\color{green}{\textbf{zstd 22}}$|turbobench.exe|
-|19326552|25.41%|$\color{green}{\textbf{2.51}}$|$\color{green}{\textbf{1456.07}}$|2🏆|$\color{green}{\textbf{misa77 13}}$|turbobench.exe|
-|20068406|26.38%|$\color{green}{\textbf{3.15}}$|$\color{green}{\textbf{1482.17}}$|4🥈|$\color{green}{\textbf{minlz 9}}$|turbobench.exe|
-|21020733|27.64%|$\color{green}{\textbf{43.78}}$|364.64|11|$\color{green}{\textbf{brotli 6}}$|turbobench.exe|
-|21610791|28.41%|41.82|1380.21|5🥉|misa77 11|turbobench.exe|
-|21716401|28.55%|$\color{green}{\textbf{65.06}}$|1120.81|6|$\color{green}{\textbf{zstd 9}}$|turbobench.exe|
-|23744290|31.22%|$\color{green}{\textbf{246.43}}$|1094.78|3🥇|$\color{green}{\textbf{zstd 3}}$|turbobench.exe|
-|23876328|31.39%|62.16|357.23|16|brotli 4|turbobench.exe|
-|24364405|32.03%|$\color{green}{\textbf{254.07}}$|$\color{green}{\textbf{2175.84}}$|1👑|$\color{green}{\textbf{minlz 6}}$|turbobench.exe|
-|24629225|32.38%|1.79|745.74|13|zmash 10|turbobench.exe|
-|24737825|32.52%|3.11|496.62|31|zlib-turbo 12|turbobench.exe|
-|24801035|32.61%|12.21|717.67|15|libdeflate 12|turbobench.exe|
-|25292840|33.25%|152.50|873.26|9|zmash 6|turbobench.exe|
-|25522080|33.55%|2.45|$\color{green}{\textbf{4067.00}}$|8|$\color{green}{\textbf{misa77 6}}$|turbobench.exe|
-|25667671|33.74%|35.25|686.19|20|zlib-ng 9|turbobench.exe|
-|25683486|33.77%|97.24|713.23|12|libdeflate 6|turbobench.exe|
-|25718007|33.81%|10.08|552.34|37|zlib 9|turbobench.exe|
-|25881449|34.03%|25.46|543.36|32|zlib 6|turbobench.exe|
-|25881449|34.03%|29.82|518.73|36|zlib-turbo 6|turbobench.exe|
-|26577148|34.94%|89.76|675.31|24|zlib-ng 6|turbobench.exe|
-|26950563|35.43%|$\color{green}{\textbf{409.15}}$|1184.63|10|$\color{green}{\textbf{zstd 1}}$|turbobench.exe|
-|27506489|36.16%|227.53|300.80|33|brotli 1|turbobench.exe|
-|27973556|36.78%|13.22|2529.01|22|zxc 7|turbobench.exe|
-|28001488|36.81%|191.61|708.65|26|libdeflate 1|turbobench.exe|
-|28161069|37.02%|120.15|2420.45|14|lzav 2|turbobench.exe|
-|28515669|37.49%|188.51|713.19|28|igzip 3|turbobench.exe|
-|28817398|37.89%|83.55|465.56|45|zlib 1|turbobench.exe|
-|28817398|37.89%|113.22|447.86|44|zlib-turbo 1|turbobench.exe|
-|29165071|38.34%|$\color{green}{\textbf{430.88}}$|701.36|35|$\color{green}{\textbf{igzip 2}}$|turbobench.exe|
-|29434627|38.70%|13.06|3790.74|34|lz4 12|turbobench.exe|
-|29521786|38.81%|$\color{green}{\textbf{546.91}}$|820.17|25|$\color{green}{\textbf{zmash 1}}$|turbobench.exe|
-|29720386|39.07%|452.00|685.02|39|igzip 1|turbobench.exe|
-|30027075|39.48%|233.37|589.57|43|zlib-ng 1|turbobench.exe|
-|30276769|39.80%|92.49|3659.08|30|lz4 3|turbobench.exe|
-|31100159|40.89%|14.11|$\color{green}{\textbf{4763.59}}$|42|$\color{green}{\textbf{misa77 5}}$|turbobench.exe|
-|31321098|41.18%|485.32|2601.49|17|lzav 1|turbobench.exe|
-|32389807|42.58%|153.62|4527.95|29|zxc 5|turbobench.exe|
-|33143075|43.57%|$\color{green}{\textbf{628.23}}$|2662.87|19|$\color{green}{\textbf{minlz 4}}$|turbobench.exe|
-|33430113|43.95%|447.60|657.02|46|igzip 0|turbobench.exe|
-|34147480|44.89%|93.96|$\color{green}{\textbf{5659.60}}$|40|$\color{green}{\textbf{misa77 3}}$|turbobench.exe|
-|36682982|48.23%|614.27|3698.22|23|lz4 1|turbobench.exe|
-|37101613|48.78%|$\color{green}{\textbf{648.27}}$|3504.65|27|$\color{green}{\textbf{aocl-lz4 0}}$|turbobench.exe|
-|39740217|52.25%|232.46|5063.57|38|zxc 3|turbobench.exe|
-|47065205|61.87%|600.27|$\color{green}{\textbf{9897.86}}$|21|$\color{green}{\textbf{aceapex 1}}$|turbobench.exe|
-|53074521|69.78%|$\color{green}{\textbf{3088.43}}$|2153.72|41|$\color{green}{\textbf{memlz}}$|turbobench.exe|
-|76065017|100.00%|$\color{green}{\textbf{21664.77}}$|$\color{green}{\textbf{21745.29}}$|47|$\color{green}{\textbf{memcpy}}$|turbobench.exe|
+|27999900|36.80%|$\color{green}{\textbf{15.30}}$|$\color{green}{\textbf{3264.79}}$|1👑|$\color{green}{\textbf{zxc 7}}$|turbobench.exe|
+|28603670|37.59%|$\color{green}{\textbf{364.75}}$|701.94|2🏆|$\color{green}{\textbf{igzip 3}}$|turbobench.exe|
+|29178640|38.35%|$\color{green}{\textbf{498.90}}$|682.57|3🥇|$\color{green}{\textbf{igzip 2}}$|turbobench.exe|
+|29732646|39.08%|$\color{green}{\textbf{535.85}}$|677.79|4🥈|$\color{green}{\textbf{igzip 1}}$|turbobench.exe|
+|32424580|42.62%|162.79|$\color{green}{\textbf{4820.14}}$|6|$\color{green}{\textbf{zxc 5}}$|turbobench.exe|
+|33443033|43.95%|500.08|645.04|7|igzip 0|turbobench.exe|
+|37115910|48.78%|$\color{green}{\textbf{660.94}}$|3721.67|5🥉|$\color{green}{\textbf{aocl-lz4 0}}$|turbobench.exe|
+|39958795|52.52%|237.59|$\color{green}{\textbf{5345.36}}$|8|$\color{green}{\textbf{zxc 3}}$|turbobench.exe|
 
 ![Compression and decompression speed versus ratio](charts/benchmark_speed_vs_ratio.png)
 
-Each point is one codec level. Color is the codec family. The line is the Pareto front (nothing else is both smaller and faster) and only that front is labeled. Every codec is named on the bar chart. memcpy is omitted so the scale stays readable.
+Each point is one codec level. Color is the codec family. The line is the Pareto front (nothing else is both smaller and faster) and only that front is labeled. Every codec is named on the bar chart.
 
 ![Decompression speed](charts/benchmark_decomp_speed.png)
 
-Fastest decompression at the top. The ratio is next to the name. Bold names are on the decompression Pareto front. memcpy is omitted so the scale stays readable.
+Fastest decompression at the top. The ratio is next to the name. Bold names are on the decompression Pareto front.

@@ -6,13 +6,13 @@
 
 ## Platform: linux-aarch64
 
-#### TurboBench: 2026.12.31 05:17 - ARM Neoverse-V3 (bold = pareto)  MB=1.000.000
+#### TurboBench: 2027.01.01 05:35 - ARM Neoverse-V3 (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|[ratio%](benchmark_ratio.md)|[C MB/s](benchmark_CMBs.md)|**D MB/s**|[Rank](benchmark_Rank.md)|[Name](benchmark_Name.md)|[File](benchmark_File.md)|
 |---:|---:|---:|---:|---:|:---|:---|
 |211947520|100.00%|$\color{green}{\textbf{18634.39}}$|$\color{green}{\textbf{18090.43}}$|46|$\color{green}{\textbf{memcpy}}$|silesia.tar|
 |97928142|46.20%|361.92|$\color{green}{\textbf{8222.99}}$|24|$\color{green}{\textbf{zxc 3}}$|silesia.tar|
-|84774649|40.00%|171.98|$\color{green}{\textbf{7138.92}}$|29|$\color{green}{\textbf{zxc 5}}$|silesia.tar|
+|84774649|40.00%|172.35|$\color{green}{\textbf{7138.92}}$|29|$\color{green}{\textbf{zxc 5}}$|silesia.tar|
 |130490328|61.57%|628.18|6248.08|30|aceapex 1|silesia.tar|
 |90280397|42.60%|119.50|5189.32|38|misa77 3|silesia.tar|
 |80028646|37.76%|14.80|$\color{green}{\textbf{4588.60}}$|39|$\color{green}{\textbf{misa77 5}}$|silesia.tar|
@@ -52,8 +52,8 @@
 |64122989|30.25%|59.83|514.65|18|brotli 4|silesia.tar|
 |75650771|35.69%|166.17|477.89|40|igzip 3|silesia.tar|
 |77819465|36.72%|266.89|465.14|43|igzip 2|silesia.tar|
-|88773517|41.88%|442.24|452.61|45|igzip 0|silesia.tar|
-|79172278|37.35%|270.71|449.51|44|igzip 1|silesia.tar|
+|88773517|41.88%|442.33|452.61|45|igzip 0|silesia.tar|
+|79172278|37.35%|271.41|449.51|44|igzip 1|silesia.tar|
 |73499222|34.68%|246.38|446.19|36|brotli 1|silesia.tar|
 |49426256|23.32%|$\color{green}{\textbf{0.57}}$|$\color{green}{\textbf{396.93}}$|21|$\color{green}{\textbf{brotli 11}}$|silesia.tar|
 

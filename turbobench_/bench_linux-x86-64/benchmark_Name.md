@@ -6,19 +6,19 @@
 
 ## Platform: linux-x86_64
 
-#### TurboBench: 2026.12.31 05:25 - AMD EPYC 9V45 96-Core Processor (bold = pareto)  MB=1.000.000
+#### TurboBench: 2027.01.01 05:49 - AMD EPYC 9V74 80-Core Processor (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|[ratio%](benchmark_ratio.md)|[C MB/s](benchmark_CMBs.md)|[D MB/s](benchmark_DMBs.md)|[Rank](benchmark_Rank.md)|**Name**|[File](benchmark_File.md)|
 |---:|---:|---:|---:|---:|:---|:---|
 |130490328|61.57%|564.43|$\color{green}{\textbf{9668.70}}$|30|$\color{green}{\textbf{aceapex 1}}$|silesia.tar|
-|101737172|48.00%|886.43|5885.96|27|aocl-lz4 0|silesia.tar|
+|101737172|48.00%|887.81|5885.96|27|aocl-lz4 0|silesia.tar|
 |73499222|34.68%|233.47|306.47|42|brotli 1|silesia.tar|
 |49426256|23.32%|$\color{green}{\textbf{0.46}}$|$\color{green}{\textbf{251.05}}$|22|$\color{green}{\textbf{brotli 11}}$|silesia.tar|
 |64122989|30.25%|$\color{green}{\textbf{61.69}}$|376.60|19|$\color{green}{\textbf{brotli 4}}$|silesia.tar|
 |58470485|27.59%|40.29|390.91|12|brotli 6|silesia.tar|
 |87550858|41.31%|685.61|953.24|44|igzip 0|silesia.tar|
 |78111974|36.85%|725.47|1049.25|33|igzip 1|silesia.tar|
-|76581595|36.13%|663.28|1076.50|24|igzip 2|silesia.tar|
+|76581595|36.13%|671.79|1076.50|24|igzip 2|silesia.tar|
 |75093839|35.43%|$\color{green}{\textbf{431.52}}$|1122.56|21|$\color{green}{\textbf{igzip 3}}$|silesia.tar|
 |73502797|34.68%|188.47|754.06|35|libdeflate 1|silesia.tar|
 |64678729|30.52%|7.97|820.31|15|libdeflate 12|silesia.tar|
@@ -56,7 +56,7 @@
 |59071700|27.87%|$\color{green}{\textbf{57.67}}$|1127.43|6|$\color{green}{\textbf{zstd 9}}$|silesia.tar|
 |97928142|46.20%|358.16|8394.29|28|zxc 3|silesia.tar|
 |84774649|40.00%|184.02|7041.45|29|zxc 5|silesia.tar|
-|70060671|33.06%|15.70|4722.85|17|zxc 7|silesia.tar|
+|70060671|33.06%|15.70|4811.08|17|zxc 7|silesia.tar|
 
 ![Compression and decompression speed versus ratio](charts/benchmark_speed_vs_ratio.png)
 
