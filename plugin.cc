@@ -89,6 +89,11 @@ enum {
 #define _BROTLI 0
 #endif
  P_BROTLI,
+#ifndef _BULATLZ
+#define _BULATLZ 0
+#endif
+ P_BROTLI,
+
 #ifndef _BZ2_NG
 #define _BZ2_NG 0
 #endif
@@ -787,6 +792,10 @@ int vsrc_reverse(unsigned char * src, unsigned char * dst, size_t src_size);
 #include "brotli/c/include/brotli/decode.h"
 #include "brotli/c/common/version.h"
   #endif
+
+#ifndef _BULATLZ
+#include "bulatlz/include/bulatlz.h"
+#endif
 
   #if _BZIP2
 #include "bzip2/bzlib.h"
@@ -2251,6 +2260,7 @@ plugs_t plugs[] = {
   { P_BPC,           "bpc",           _BPC,       "",                     "bit plane compression",           "" },
   { P_BRIEFLZ,       "brieflz",       _BRIEFLZ,   "brieflz",              "BriefLz",                         "1,3,6,9" },
   { P_BROTLI,        "brotli",        _BROTLI,    "brotli",               "Brotli",                          "0,1,2,3,4,5,6,7,8,9,10,11/d#:V" },
+  { P_BULATLZ,       "bulatlz",       _BULATLZ,   "bulatlz",              "Bulatlz",                         "1,2,3,4,5,6,7,8,9" },
   { P_BWTSATAN,      "bwtsatan",      _BWTSATAN,  "Turbo-Range-Coder",    "BwtSatan",                        "0,3,4,5,6,7,8,9/m#:lzp length,P:utf8, V:verbose, Z:force lzp, s:bwt16" },
   { P_BZ2_NG,        "bz2-ng",        _BZ2_NG,    "bz2-ng",               "Bz2-ng",                          "" },
   { P_BZIP2,         "bzip2",         _BZIP2,     "bzip2",                "Bzip2",                           "" },
@@ -2848,6 +2858,13 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
                                                                            //printf("BROTLI lev=%d lgwin=%d mode=%d l=%d,%d \n", lev, lgwin, mode, inlen, outsize);                                                                         
       int rc = BrotliEncoderCompress(lev, lgwin, (BrotliEncoderMode)mode, (size_t)inlen, (uint8_t*)in, &esize, (uint8_t*)out); // printf("rc=%d ", rc);
       return rc?esize:0;
+    }
+      #endif
+
+      #if _BULATLZ
+    case P_BULATLZ: { bulatlz_cctx *cctx = bulatlz_cctx_create(void); const bulatlz_params p={0}; size_t cs=0, overrun=0; p.level = lev; p.codec = BULATLZ_CODEC_ZSTD; 
+      bulatlz_compress(cctx, &p, (const void*)in, inlen, overrun, out,outsize, &cs, (bulatlz_stats*)NULL); 
+      bulatlz_cctx_destroy(cctx); return cs; 
     }
       #endif
 
@@ -4164,6 +4181,13 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
         BrotliDecoderDestroyInstance(s);
         return rc?total_out:0;
       }
+      #endif
+
+      #if _BULATLZ
+    case P_BULATLZ: { bulatlz_dctx *dctx = bulatlz_dctx_create(void); const bulatlz_params p={0}; size_t cs=0, overrun=0; p.level = lev; p.codec = BULATLZ_CODEC_ZSTD; 
+      bulatlz_compress(cctx, &p, (const void*)in, inlen, overrun, out,outsize, &cs, (bulatlz_stats*)NULL); 
+      bulatlz_cctx_destroy(cctx); return cs; 
+    }
       #endif
 
       #if _BZ2_NG
