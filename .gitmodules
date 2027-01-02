@@ -222,9 +222,15 @@
 [submodule "fluidcompressor"]
 	path = fluidcompressor
 	url = https://github.com/devkancheti4-design/fluidcompressor
-[submodule "ultrazip"]
-	path = ultrazip
-	url = https://gitlab.com/ultrazip/ultrazip.git
 [submodule "zmash"]
 	path = zmash
 	url = https://github.com/ptweezy/zmash.git
+[submodule "ultrazip"]
+	path = ultrazip
+	url = https://gitlab.com/ultrazip/ultrazip.git
+[submodule "libs/libbsc-rs"]
+	path = libs/libbsc-rs
+	url = https://gitlab.com/ultrazip/libbsc-rs.git
+[submodule "libs/libsais-rs"]
+	path = libs/libsais-rs
+	url = https://gitlab.com/ultrazip/libsais-rs.git
