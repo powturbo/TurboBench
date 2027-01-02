@@ -6,7 +6,7 @@
 
 ## Platform: linux-aarch64
 
-#### TurboBench: 2027.01.01 05:35 - ARM Neoverse-V3 (bold = pareto)  MB=1.000.000
+#### TurboBench: 2027.01.02 05:06 - ARM Neoverse-V3 (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|[ratio%](benchmark_ratio.md)|**C MB/s**|[D MB/s](benchmark_DMBs.md)|[Rank](benchmark_Rank.md)|[Name](benchmark_Name.md)|[File](benchmark_File.md)|
 |---:|---:|---:|---:|---:|:---|:---|
@@ -18,9 +18,9 @@
 |130490328|61.57%|628.18|6248.08|30|aceapex 1|silesia.tar|
 |73193704|34.53%|$\color{green}{\textbf{496.40}}$|1491.02|13|$\color{green}{\textbf{zstd 1}}$|silesia.tar|
 |88773517|41.88%|442.33|452.61|45|igzip 0|silesia.tar|
-|83147688|39.23%|426.90|2494.38|28|lzav 1|silesia.tar|
+|83147688|39.23%|426.90|2494.38|27|lzav 1|silesia.tar|
 |97928142|46.20%|361.92|$\color{green}{\textbf{8222.99}}$|24|$\color{green}{\textbf{zxc 3}}$|silesia.tar|
-|79354817|37.44%|290.35|742.15|41|zlib-ng 1|silesia.tar|
+|79354817|37.44%|309.37|767.45|41|zlib-ng 1|silesia.tar|
 |79172278|37.35%|271.41|449.51|44|igzip 1|silesia.tar|
 |77819465|36.72%|266.89|465.14|43|igzip 2|silesia.tar|
 |73502797|34.68%|260.20|992.31|23|libdeflate 1|silesia.tar|
@@ -35,12 +35,12 @@
 |67510621|31.85%|123.89|1073.58|12|libdeflate 6|silesia.tar|
 |77259029|36.45%|123.28|691.27|42|zlib 1|silesia.tar|
 |90280397|42.60%|119.50|5189.32|38|misa77 3|silesia.tar|
-|68891640|32.50%|105.32|847.88|27|zlib-ng 6|silesia.tar|
+|68891640|32.50%|113.21|873.41|22|zlib-ng 6|silesia.tar|
 |59071700|27.87%|$\color{green}{\textbf{60.71}}$|1062.51|6|$\color{green}{\textbf{zstd 9}}$|silesia.tar|
 |64122989|30.25%|59.83|514.65|18|brotli 4|silesia.tar|
 |73216492|34.54%|59.12|1959.23|20|lzav 2|silesia.tar|
-|67584996|31.89%|50.65|875.38|19|zlib-ng 9|silesia.tar|
-|68228431|32.19%|48.35|894.30|22|zlib-turbo 6|silesia.tar|
+|67584996|31.89%|50.65|898.40|19|zlib-ng 9|silesia.tar|
+|68228431|32.19%|48.35|894.30|28|zlib-turbo 6|silesia.tar|
 |58060327|27.39%|$\color{green}{\textbf{44.17}}$|2009.40|2🏆|$\color{green}{\textbf{misa77 11}}$|silesia.tar|
 |58470485|27.59%|39.96|522.04|11|brotli 6|silesia.tar|
 |68228431|32.19%|37.08|769.78|32|zlib 6|silesia.tar|

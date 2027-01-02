@@ -6,7 +6,7 @@
 
 ## Platform: linux-aarch64
 
-#### TurboBench: 2027.01.01 05:35 - ARM Neoverse-V3 (bold = pareto)  MB=1.000.000
+#### TurboBench: 2027.01.02 05:06 - ARM Neoverse-V3 (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|[ratio%](benchmark_ratio.md)|[C MB/s](benchmark_CMBs.md)|[D MB/s](benchmark_DMBs.md)|[Rank](benchmark_Rank.md)|**Name**|[File](benchmark_File.md)|
 |---:|---:|---:|---:|---:|:---|:---|
@@ -25,7 +25,7 @@
 |100338342|47.34%|$\color{green}{\textbf{784.41}}$|4493.27|25|$\color{green}{\textbf{lz4 1}}$|silesia.tar|
 |77385621|36.51%|14.66|3900.04|34|lz4 12|silesia.tar|
 |81441820|38.43%|130.63|3922.34|35|lz4 3|silesia.tar|
-|83147688|39.23%|426.90|2494.38|28|lzav 1|silesia.tar|
+|83147688|39.23%|426.90|2494.38|27|lzav 1|silesia.tar|
 |73216492|34.54%|59.12|1959.23|20|lzav 2|silesia.tar|
 |211947520|100.00%|$\color{green}{\textbf{18634.39}}$|$\color{green}{\textbf{18090.43}}$|46|$\color{green}{\textbf{memcpy}}$|silesia.tar|
 |125918634|59.41%|$\color{green}{\textbf{3086.15}}$|2939.63|33|$\color{green}{\textbf{memlz}}$|silesia.tar|
@@ -40,12 +40,12 @@
 |77259029|36.45%|123.28|691.27|42|zlib 1|silesia.tar|
 |68228431|32.19%|37.08|769.78|32|zlib 6|silesia.tar|
 |67644548|31.92%|14.63|776.12|31|zlib 9|silesia.tar|
-|79354817|37.44%|290.35|742.15|41|zlib-ng 1|silesia.tar|
-|68891640|32.50%|105.32|847.88|27|zlib-ng 6|silesia.tar|
-|67584996|31.89%|50.65|875.38|19|zlib-ng 9|silesia.tar|
+|79354817|37.44%|309.37|767.45|41|zlib-ng 1|silesia.tar|
+|68891640|32.50%|113.21|873.41|22|zlib-ng 6|silesia.tar|
+|67584996|31.89%|50.65|898.40|19|zlib-ng 9|silesia.tar|
 |77259029|36.45%|174.72|796.65|37|zlib-turbo 1|silesia.tar|
 |64586596|30.47%|3.54|873.38|15|zlib-turbo 12|silesia.tar|
-|68228431|32.19%|48.35|894.30|22|zlib-turbo 6|silesia.tar|
+|68228431|32.19%|48.35|894.30|28|zlib-turbo 6|silesia.tar|
 |75235755|35.50%|$\color{green}{\textbf{660.44}}$|1313.87|17|$\color{green}{\textbf{zmash 1}}$|silesia.tar|
 |64393788|30.38%|2.31|1454.08|9|zmash 10|silesia.tar|
 |66498932|31.38%|153.24|1473.43|5🥉|zmash 6|silesia.tar|

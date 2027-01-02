@@ -6,7 +6,7 @@
 
 ## Platform: linux-x86_64
 
-#### TurboBench: 2027.01.01 05:49 - AMD EPYC 9V74 80-Core Processor (bold = pareto)  MB=1.000.000
+#### TurboBench: 2027.01.02 05:17 - Intel(R) Xeon(R) 6975P-C (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|[ratio%](benchmark_ratio.md)|[C MB/s](benchmark_CMBs.md)|[D MB/s](benchmark_DMBs.md)|[Rank](benchmark_Rank.md)|[Name](benchmark_Name.md)|**File**|
 |---:|---:|---:|---:|---:|:---|:---|

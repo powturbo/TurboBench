@@ -6,18 +6,21 @@
 
 ## Platform: windows-x86_64
 
-#### TurboBench: 2027.01.01 05:41 - INTEL(R) XEON(R) PLATINUM 8573C (bold = pareto)  MB=1.000.000
+#### TurboBench: 2027.01.02 05:16 - INTEL(R) XEON(R) PLATINUM 8573C (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|[ratio%](benchmark_ratio.md)|[C MB/s](benchmark_CMBs.md)|[D MB/s](benchmark_DMBs.md)|[Rank](benchmark_Rank.md)|**Name**|[File](benchmark_File.md)|
 |---:|---:|---:|---:|---:|:---|:---|
-|37115910|48.78%|$\color{green}{\textbf{660.94}}$|3721.67|5🥉|$\color{green}{\textbf{aocl-lz4 0}}$|turbobench.exe|
-|33443033|43.95%|500.08|645.04|7|igzip 0|turbobench.exe|
-|29732646|39.08%|$\color{green}{\textbf{535.85}}$|677.79|4🥈|$\color{green}{\textbf{igzip 1}}$|turbobench.exe|
-|29178640|38.35%|$\color{green}{\textbf{498.90}}$|682.57|3🥇|$\color{green}{\textbf{igzip 2}}$|turbobench.exe|
-|28603670|37.59%|$\color{green}{\textbf{364.75}}$|701.94|2🏆|$\color{green}{\textbf{igzip 3}}$|turbobench.exe|
-|39958795|52.52%|237.59|$\color{green}{\textbf{5345.36}}$|8|$\color{green}{\textbf{zxc 3}}$|turbobench.exe|
-|32424580|42.62%|162.79|$\color{green}{\textbf{4820.14}}$|6|$\color{green}{\textbf{zxc 5}}$|turbobench.exe|
-|27999900|36.80%|$\color{green}{\textbf{15.30}}$|$\color{green}{\textbf{3264.79}}$|1👑|$\color{green}{\textbf{zxc 7}}$|turbobench.exe|
+|37051545|48.79%|$\color{green}{\textbf{588.81}}$|3081.02|7|$\color{green}{\textbf{aocl-lz4 0}}$|turbobench.exe|
+|33369155|43.94%|450.43|576.10|11|igzip 0|turbobench.exe|
+|29650373|39.05%|$\color{green}{\textbf{479.57}}$|602.75|6|$\color{green}{\textbf{igzip 1}}$|turbobench.exe|
+|29135747|38.37%|$\color{green}{\textbf{442.70}}$|609.70|3🥇|$\color{green}{\textbf{igzip 2}}$|turbobench.exe|
+|28557448|37.61%|$\color{green}{\textbf{311.08}}$|629.67|1👑|$\color{green}{\textbf{igzip 3}}$|turbobench.exe|
+|29974793|39.47%|199.55|513.89|10|zlib-ng 1|turbobench.exe|
+|26551401|34.97%|$\color{green}{\textbf{85.27}}$|$\color{green}{\textbf{584.65}}$|5🥉|$\color{green}{\textbf{zlib-ng 6}}$|turbobench.exe|
+|25640303|33.77%|$\color{green}{\textbf{32.62}}$|$\color{green}{\textbf{573.78}}$|2🏆|$\color{green}{\textbf{zlib-ng 9}}$|turbobench.exe|
+|39437137|51.94%|210.55|$\color{green}{\textbf{4299.82}}$|9|$\color{green}{\textbf{zxc 3}}$|turbobench.exe|
+|32502369|42.80%|144.87|$\color{green}{\textbf{4025.81}}$|8|$\color{green}{\textbf{zxc 5}}$|turbobench.exe|
+|28005527|36.88%|13.55|$\color{green}{\textbf{2813.55}}$|4🥈|$\color{green}{\textbf{zxc 7}}$|turbobench.exe|
 
 ![Compression and decompression speed versus ratio](charts/benchmark_speed_vs_ratio.png)
 

@@ -6,7 +6,7 @@
 
 ## Platform: macos-aarch64
 
-#### TurboBench: 2027.01.01 05:42 - Apple M1 (Virtual) (bold = pareto)  MB=1.000.000
+#### TurboBench: 2027.01.02 05:16 - Apple M1 (Virtual) (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|[ratio](benchmark_ratio.md)|[C MB/s](benchmark_CMBs.md)|[D MB/s](benchmark_DMBs.md)|**Rank**|[Name](benchmark_Name.md)|[File](benchmark_File.md)|
 |---:|---:|---:|---:|---:|:---|:---|
@@ -28,12 +28,12 @@
 |73216492|34.54%|123.59|3397.14|16|lzav 2|silesia.tar|
 |64122989|30.25%|$\color{green}{\textbf{112.78}}$|477.44|17|$\color{green}{\textbf{brotli 4}}$|silesia.tar|
 |49426256|23.32%|$\color{green}{\textbf{0.56}}$|$\color{green}{\textbf{414.54}}$|18|$\color{green}{\textbf{brotli 11}}$|silesia.tar|
-|64586596|30.47%|3.63|790.28|19|zlib-turbo 12|silesia.tar|
-|70060671|33.06%|13.76|4982.19|20|zxc 7|silesia.tar|
+|70060671|33.06%|13.76|4982.19|19|zxc 7|silesia.tar|
+|64586596|30.47%|3.63|790.28|20|zlib-turbo 12|silesia.tar|
 |67584996|31.89%|52.75|838.05|21|zlib-ng 9|silesia.tar|
 |88245984|41.64%|$\color{green}{\textbf{901.62}}$|4338.39|22|$\color{green}{\textbf{minlz 4}}$|silesia.tar|
-|73502797|34.68%|258.72|1063.62|23|libdeflate 1|silesia.tar|
-|68891640|32.50%|110.07|806.54|24|zlib-ng 6|silesia.tar|
+|68891640|32.50%|110.07|819.62|23|zlib-ng 6|silesia.tar|
+|73502797|34.68%|258.72|1063.62|24|libdeflate 1|silesia.tar|
 |130490328|61.57%|803.16|$\color{green}{\textbf{12929.94}}$|25|$\color{green}{\textbf{aceapex 1}}$|silesia.tar|
 |68228431|32.19%|47.89|827.34|26|zlib-turbo 6|silesia.tar|
 |125918634|59.41%|$\color{green}{\textbf{6152.50}}$|4718.96|27|$\color{green}{\textbf{memlz}}$|silesia.tar|
@@ -49,8 +49,8 @@
 |77385621|36.51%|14.06|3810.50|37|lz4 12|silesia.tar|
 |81441820|38.43%|126.68|3990.73|38|lz4 3|silesia.tar|
 |90280397|42.60%|122.09|$\color{green}{\textbf{10403.35}}$|39|$\color{green}{\textbf{misa77 3}}$|silesia.tar|
-|75687144|35.71%|143.80|284.21|40|igzip 3|silesia.tar|
-|79354817|37.44%|271.76|710.32|41|zlib-ng 1|silesia.tar|
+|75687144|35.71%|143.80|290.44|40|igzip 3|silesia.tar|
+|79354817|37.44%|271.76|722.99|41|zlib-ng 1|silesia.tar|
 |77259029|36.45%|134.49|586.89|42|zlib 1|silesia.tar|
 |77806103|36.71%|234.86|276.95|43|igzip 2|silesia.tar|
 |79205669|37.37%|266.17|267.03|44|igzip 1|silesia.tar|

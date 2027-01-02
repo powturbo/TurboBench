@@ -6,14 +6,14 @@
 
 ## Platform: linux-riscv64
 
-#### TurboBench: 2027.01.01 07:02 - Scaleway EM-RV1-C4M16S128-A (bold = pareto)  MB=1.000.000
+#### TurboBench: 2027.01.02 06:30 - Scaleway EM-RV1-C4M16S128-A (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|[ratio%](benchmark_ratio.md)|**C MB/s**|[D MB/s](benchmark_DMBs.md)|[Rank](benchmark_Rank.md)|[Name](benchmark_Name.md)|[File](benchmark_File.md)|
 |---:|---:|---:|---:|---:|:---|:---|
 |211947520|100.00%|$\color{green}{\textbf{6053.40}}$|$\color{green}{\textbf{6002.14}}$|46|$\color{green}{\textbf{memcpy}}$|silesia.tar|
 |125918634|59.41%|$\color{green}{\textbf{241.48}}$|284.38|26|$\color{green}{\textbf{memlz}}$|silesia.tar|
 |100338342|47.34%|$\color{green}{\textbf{161.76}}$|$\color{green}{\textbf{319.71}}$|22|$\color{green}{\textbf{lz4 1}}$|silesia.tar|
-|79354817|37.44%|$\color{green}{\textbf{103.03}}$|171.28|25|$\color{green}{\textbf{zlib-ng 1}}$|silesia.tar|
+|79354817|37.44%|$\color{green}{\textbf{103.03}}$|171.84|25|$\color{green}{\textbf{zlib-ng 1}}$|silesia.tar|
 |88245984|41.64%|87.14|67.86|45|minlz 4|silesia.tar|
 |73193704|34.53%|$\color{green}{\textbf{81.11}}$|127.78|15|$\color{green}{\textbf{zstd 1}}$|silesia.tar|
 |83147688|39.23%|73.33|207.84|29|lzav 1|silesia.tar|
@@ -34,7 +34,7 @@
 |75687144|35.71%|18.23|110.59|32|igzip 3|silesia.tar|
 |90280397|42.60%|16.72|218.10|38|misa77 3|silesia.tar|
 |68228431|32.19%|15.77|236.37|3🥇|zlib 6|silesia.tar|
-|67584996|31.89%|15.09|182.93|10|zlib-ng 9|silesia.tar|
+|67584996|31.89%|15.09|183.75|10|zlib-ng 9|silesia.tar|
 |68228431|32.19%|12.43|155.51|13|zlib-turbo 6|silesia.tar|
 |73216492|34.54%|8.44|183.61|19|lzav 2|silesia.tar|
 |79006592|37.28%|8.15|195.96|35|lz4 5|silesia.tar|

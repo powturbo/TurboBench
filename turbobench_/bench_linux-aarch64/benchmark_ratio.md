@@ -6,7 +6,7 @@
 
 ## Platform: linux-aarch64
 
-#### TurboBench: 2027.01.01 05:35 - ARM Neoverse-V3 (bold = pareto)  MB=1.000.000
+#### TurboBench: 2027.01.02 05:06 - ARM Neoverse-V3 (bold = pareto)  MB=1.000.000
 
 |[C Size](benchmark_CSize.md)|**ratio%**|[C MB/s](benchmark_CMBs.md)|[D MB/s](benchmark_DMBs.md)|[Rank](benchmark_Rank.md)|[Name](benchmark_Name.md)|[File](benchmark_File.md)|
 |---:|---:|---:|---:|---:|:---|:---|
@@ -24,13 +24,13 @@
 |66133500|31.20%|$\color{green}{\textbf{196.58}}$|1198.00|7|$\color{green}{\textbf{zstd 3}}$|silesia.tar|
 |66498932|31.38%|153.24|1473.43|5🥉|zmash 6|silesia.tar|
 |67510621|31.85%|123.89|1073.58|12|libdeflate 6|silesia.tar|
-|67584996|31.89%|50.65|875.38|19|zlib-ng 9|silesia.tar|
+|67584996|31.89%|50.65|898.40|19|zlib-ng 9|silesia.tar|
 |67644548|31.92%|14.63|776.12|31|zlib 9|silesia.tar|
 |68068548|32.12%|$\color{green}{\textbf{239.36}}$|$\color{green}{\textbf{2259.40}}$|4🥈|$\color{green}{\textbf{minlz 6}}$|silesia.tar|
-|68228431|32.19%|48.35|894.30|22|zlib-turbo 6|silesia.tar|
+|68228431|32.19%|48.35|894.30|28|zlib-turbo 6|silesia.tar|
 |68228431|32.19%|37.08|769.78|32|zlib 6|silesia.tar|
 |68541226|32.34%|2.50|$\color{green}{\textbf{3680.92}}$|14|$\color{green}{\textbf{misa77 6}}$|silesia.tar|
-|68891640|32.50%|105.32|847.88|27|zlib-ng 6|silesia.tar|
+|68891640|32.50%|113.21|873.41|22|zlib-ng 6|silesia.tar|
 |70060671|33.06%|15.44|$\color{green}{\textbf{4074.19}}$|16|$\color{green}{\textbf{zxc 7}}$|silesia.tar|
 |73193704|34.53%|$\color{green}{\textbf{496.40}}$|1491.02|13|$\color{green}{\textbf{zstd 1}}$|silesia.tar|
 |73216492|34.54%|59.12|1959.23|20|lzav 2|silesia.tar|
@@ -43,10 +43,10 @@
 |77385621|36.51%|14.66|3900.04|34|lz4 12|silesia.tar|
 |77819465|36.72%|266.89|465.14|43|igzip 2|silesia.tar|
 |79172278|37.35%|271.41|449.51|44|igzip 1|silesia.tar|
-|79354817|37.44%|290.35|742.15|41|zlib-ng 1|silesia.tar|
+|79354817|37.44%|309.37|767.45|41|zlib-ng 1|silesia.tar|
 |80028646|37.76%|14.80|$\color{green}{\textbf{4588.60}}$|39|$\color{green}{\textbf{misa77 5}}$|silesia.tar|
 |81441820|38.43%|130.63|3922.34|35|lz4 3|silesia.tar|
-|83147688|39.23%|426.90|2494.38|28|lzav 1|silesia.tar|
+|83147688|39.23%|426.90|2494.38|27|lzav 1|silesia.tar|
 |84774649|40.00%|172.35|$\color{green}{\textbf{7138.92}}$|29|$\color{green}{\textbf{zxc 5}}$|silesia.tar|
 |88245984|41.64%|$\color{green}{\textbf{735.18}}$|2678.03|26|$\color{green}{\textbf{minlz 4}}$|silesia.tar|
 |88773517|41.88%|442.33|452.61|45|igzip 0|silesia.tar|
