@@ -92,8 +92,7 @@ enum {
 #ifndef _BULATLZ
 #define _BULATLZ 0
 #endif
- P_BROTLI,
-
+ P_BULATLZ,
 #ifndef _BZ2_NG
 #define _BZ2_NG 0
 #endif
@@ -516,7 +515,6 @@ enum {
 #define _ULTRAZIP 0
 #endif
  P_ULTRAZIP,
- 
 #ifndef _WFLZ
 #define _WFLZ 0
 #endif
@@ -2384,7 +2382,7 @@ plugs_t plugs[] = {
   { P_TSQ,           "tsq",           _TSQ,       "",                     "turbosqueeze",                    "0,1,2,3,4,5,6,7" },
   { P_UNISHOX2,      "unishox2",      _UNISHOX2,  "Unishox",              "unishox2",                        "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16" },
   { P_UNISHOX3,      "unishox3",      _UNISHOX3,  "Unishox",              "unishox3",                        "" },
-  { P_ULTRAZIP,      "ultrazip",      _ULTRAZIP,  "ultrazip",             "ultrazip",                        "1,2,3,4,5,6,7,8,9" },
+  { P_ULTRAZIP,      "ultrazip",      _ULTRAZIP,  "ultrazip",             "ultrazip",                        "1,2,3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,19,23,24,25,26,27,28,29" },
   { P_VELO,          "velo",          _VELO,      "velo",                 "velo",                            "1,2,3,4,5,6,7,8,9,-1" },
   { P_WFLZ,          "wflz",          _WFLZ,      "wflz",                 "wfLZ",                            "1,2" },
   { P_WLZ4,          "wlz4",          _WZIP,      "WZIP",                 "wlz4",                            "" },
@@ -2513,12 +2511,16 @@ static ZSTD_CDict *zstd_cdict;
 static ZSTD_DDict *zstd_ddict;
   #endif
 
-  #ifdef _ZXC
+  #if _ZXC
 zxc_cctx *_zxc_cctx;
 zxc_dctx *_zxc_dctx;
   #endif
 
-static char _workmem[1<<16],*workmem=_workmem;
+  #if _ULTRAZIP
+UzContext *uz_ctx;
+  #endif 
+
+static char _workmem[1<<16], *workmem = _workmem;
 static int state_size,dstate_size, isa;
 static size_t workmemsize;
 
@@ -2669,6 +2671,10 @@ int codini(size_t insize, int codec, int lev, char *prm) {
     case P_TAMP: workmemsize = 1 << lev; break;
       #endif
 
+      #if _ULTRAZIP
+    case P_ULTRAZIP: { size_t seg_mb = (q = strchr(prm,'b'))?atoi(q+(q[1]=='='?2:1)):64; uz_ctx = uz_context_new(lev<=9?'t':(lev<=19?'b':'h'), lev>=20?lev-20:(lev>=10?lev-10:lev), seg_mb, lev<=9?2048:5000); }
+      #endif
+
       #if _WFLZ
     case P_WFLZ: workmemsize = wfLZ_GetWorkMemSize(); break;
       #endif
@@ -2759,6 +2765,10 @@ void codexit(int codec, int lev) {
       #endif    
       #if _ZSTD
     case P_ZSTD: if(zstd_cctx) ZSTD_freeCCtx(zstd_cctx); if(zstd_dctx) ZSTD_freeDCtx(zstd_dctx); zstd_cctx = (ZSTD_CCtx *)NULL; zstd_dctx = (ZSTD_DCtx *)NULL; break;
+      #endif
+
+     #if _ULTRAZIP
+    case P_ULTRAZIP: uz_context_free(uz_ctx);
       #endif
 
       #if _ZXC
@@ -3588,7 +3598,8 @@ unsigned codcomp(unsigned char *in, unsigned inlen, unsigned char *out, unsigned
       #endif
 
       #if _ULTRAZIP
-    case P_ULTRAZIP:  return uz_turbo_compress((const uint8_t *)in, inlen, out, outsize, lev, 0/*inlen<(64<<20)?inlen:(64<<20)*/ );
+    case P_ULTRAZIP:  
+      return uz_compress(uz_ctx, (const uint8_t *)in, inlen, out, outsize);
       #endif
 
 //=== V =============================================================================================================================
@@ -4762,7 +4773,7 @@ unsigned coddecomp(unsigned char *in, unsigned inlen, unsigned char *out, unsign
       #endif
 
       #if _ULTRAZIP
-    case P_ULTRAZIP:  return uz_turbo_decompress((const uint8_t *)in, inlen, out, outlen, lev, 0);
+    case P_ULTRAZIP:  return uz_decompress(uz_ctx, (const uint8_t *)in, inlen, out, outlen);
       #endif
 
 //=== V =============================================================================================================================
