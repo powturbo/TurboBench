@@ -1,11 +1,12 @@
-# SPDX-License-Identifier: Apache-2.0
 [package]
 name = "ultrazip-ffi"
-version = "0.1.0"
+#version.workspace = true
+#edition.workspace = true
 edition = "2024"
 rust-version = "1.95"
-license = "Apache-2.0"
-description = "In-memory C ABI for UltraZip v2 Turbo (cl)"
+#rust-version.workspace = true
+#license.workspace = true
+description = "In-memory C ABI of UltraZip Turbo, Balanced and High"
 publish = false
 
 [lib]
@@ -13,9 +14,15 @@ crate-type = ["rlib"]
 
 [dependencies]
 uz-kernels = { path = "../../ultrazip/crates/uz-kernels" }
-uz-container = {
-    path = "../../ultrazip/crates/uz-container",
-    default-features = false,
-    features = ["cl"]
-}
+uz-container = { path = "../../ultrazip/crates/uz-container", default-features = false, features = ["cl", "cb", "cc"] }
 
+# The rules of `uz-kernels`, which says why.
+[lints.clippy]
+undocumented_unsafe_blocks = "warn"
+missing_safety_doc = "warn"
+unwrap_used = "warn"
+expect_used = "warn"
+iter_over_hash_type = "warn"
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
