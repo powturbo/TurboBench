@@ -1368,12 +1368,12 @@ PLG_FLAGS+=-D_DAALA
 OB+=$(call obj,EC/daala_/daala.o)
 endif
 
-ifneq ($(wildcard EC/fastac/.),)
+ifneq ($(if $(wildcard EC/fastac/.),$(if $(filter 0,$(EC)),,1)),)
 PLG_FLAGS+=-D_FASTAC
 OB+=$(call obj,EC/fastac/arithmetic_codec.o)
 endif
 
-ifneq ($(wildcard EC/fasthf/.),)
+ifneq ($(if $(wildcard EC/fasthf/.),$(if $(filter 0,$(EC)),,1)),)
 PLG_FLAGS+=-D_FASTHF
 OB+=$(call obj,EC/fasthf/binary_codec.o)
 endif
@@ -1385,12 +1385,12 @@ PLG_FLAGS+=-D_FSE
 #OB+=$(call obj,$(LB)EC/FiniteStateEntropy/lib/fse_compress.o $(LB)EC/FiniteStateEntropy/lib/fse_decompress.o $(LB)EC/FiniteStateEntropy/lib/entropy_common.o)
 endif
 
-ifneq ($(wildcard EC/fpaq0p/.),)
+ifneq ($(if $(wildcard EC/fpaq0p/.),$(if $(filter 0,$(EC)),,1)),)
 PLG_FLAGS+=-D_FPAQ0P
 OB+=$(call obj,EC/fpaq0p/fpaq0p_sh.o)
 endif
 
-ifneq ($(wildcard EC/FPC/.),)
+ifneq ($(if $(wildcard EC/FPC/.),$(if $(filter 0,$(EC)),,1)),)
 PLG_FLAGS+=-D_FPC
 OB+=$(call obj,EC/FPC/fpc.o)
 endif
@@ -1460,7 +1460,7 @@ PLG_FLAGS+=-D_RECIPARITH
 OB+=$(call obj,EC/recip_arith_/reciparith.o)
 endif
 
-ifneq ($(wildcard EC/rgc/.),)
+ifneq ($(if $(wildcard EC/rgc/.),$(if $(filter 0,$(EC)),,1)),)
 PLG_FLAGS+=-D_RGC
 OB+=$(call obj,EC/rgc/src/rgc/rgc.o)
 endif
@@ -1479,7 +1479,7 @@ PLG_FLAGS+=-D_SUBOTIN
 OB+=$(call obj,EC/subotin_/subotin.o)
 endif
 
-ifneq ($(wildcard EC/vecrc/.),)
+ifneq ($(if $(wildcard EC/vecrc/.),$(if $(filter 0,$(EC)),,1)),)
 PLG_FLAGS+=-D_VECRC
 OB+=$(call obj,EC/vecrc/vector_rc.o)
 endif
@@ -1654,7 +1654,7 @@ PLG_FLAGS+=-D_SMAZ
 OB+=$(call obj,smaz/smaz.o)
 endif
 
-ifneq ($(wildcard snappy-c/.),)
+ifneq ($(if $(wildcard snappy-c/.),$(if $(filter 0,$(SNAPPY_C)),,1)),)
 PLG_FLAGS+=-D_SNAPPY_C
 OB+=$(call obj,snappy-c/snappy.o snappy-c/util.o)
 endif
